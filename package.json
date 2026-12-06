@@ -55,14 +55,14 @@
       "markdownlint-cli/smol-toml": "^1.9.0",
       "**/micromark-extension-math/katex": "^0.18.2",
       "**/re2js": "^2.8.7",
-      "**/minimatch": "^11.0.1"
+      "**/minimatch": "^11.0.10"
    },
    "homepage": "https://bridgepatcher.github.io/",
    "packageManager": "yarn@1.22.22",
    "dependencies": {
       "basic-ftp": "^6.2.6",
       "js-yaml": "^5.5.0",
-      "minimatch": "^11.0.9",
+      "minimatch": "^11.0.10",
       "smol-toml": "^1.9.1",
       "vite": "^8.4.0"
    }
