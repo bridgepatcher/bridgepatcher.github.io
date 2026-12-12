@@ -17,7 +17,7 @@ Hier wählen wir `OpenCore` und klicken auf `Install OpenCore`:
 
 ::: warning Warnung
 OpenCore-Konfigurationen sind hardwarespezifisch.
-Wenn du OpenCore für ein anderes Modell erstellst als das, auf dem du gerade arbeitest, musst du unbedingt das richtige Modell in den Einstellungen auswählen.
+Wenn du OpenCore für ein anderes Modell erstellst als das, auf dem du gerade arbeitest, musst du unbedingt das richtige Modell über die Schaltfläche **Model** im Hauptmenü auswählen.
 :::
 
 

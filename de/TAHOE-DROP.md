@@ -83,22 +83,16 @@ Wenn du OpenCore für einen dieser iMacs erstellst, fügt BridgePatcher [SimpleH
 
 * SimpleHDA ist nicht in BridgePatcher enthalten, weil seine Lizenz die Weitergabe nicht erlaubt. Es wird beim Erstellen von OpenCore aus den GitHub-Releases von laobamac heruntergeladen und nur verwendet, wenn seine Prüfsumme stimmt. Ohne Internetverbindung wird OpenCore ohne SimpleHDA erstellt, und der Root-Patch „Modern Audio“ bleibt verfügbar.
 * AppleALC und SimpleHDA werden nur unter macOS Tahoe geladen, ältere macOS-Versionen im Dual-Boot behalten also ihren nativen Ton.
-* Die Funktion ist standardmäßig aktiv und lässt sich unter Settings -> Extras -> „SimpleHDA Tahoe Audio“ abschalten. Die Einstellung wird nur angezeigt, wenn du für einen dieser iMacs erstellst.
+* Die Funktion ist standardmäßig aktiv und lässt sich unter OpenCore -> Extras -> „SimpleHDA Tahoe Audio“ abschalten. Die Einstellung wird nur angezeigt, wenn du für einen dieser iMacs erstellst.
 * Auf dem iMac19,2 wurde sie als funktionierend gemeldet. Der iMac19,1 ist noch ungetestet – bitte teile deine Ergebnisse in der [Diskussion](https://github.com/orgs/bridgepatcher/discussions/315).
 
 :::
 
 ### Dual-Socket-CPUs bei Mac Pro 2008 und Xserve 2008
 
-Wie schon bei macOS Sequoia führt das Booten von Tahoe auf einem Mac Pro 2008 (MacPro3,1) oder Xserve 2008 (Xserve2,1) mit mehr als 4 Kernen zu einer Kernel Panic. BridgePatcher deaktiviert die zusätzlichen Kerne automatisch.
+Wie schon bei macOS Sequoia führte das Booten von Tahoe auf einem Mac Pro 2008 (MacPro3,1) oder Xserve 2008 (Xserve2,1) mit mehr als 4 Kernen früher zu einer Kernel Panic, daher haben ältere Patcher-Versionen die zusätzlichen Kerne deaktiviert.
 
-**Wenn du OpenCore für ein älteres Betriebssystem erstellst, kann diese Einschränkung unter Settings -> Build -> „MacPro3,1/Xserve2,1 Workaround“ deaktiviert werden.**
-
-::: warning Hinweis
-
-Dual-Boot von Tahoe und älteren Versionen ist aus den oben genannten Gründen nicht mit allen aktivierten Kernen möglich. In diesem Fall bist du auf 4 Kerne beschränkt.
-
-:::
+BridgePatcher korrigiert stattdessen jetzt die Startreihenfolge der CPUs im Kernel, sodass unter Tahoe und beim Dual-Boot mit älteren macOS-Versionen alle Kerne nutzbar sind. Eine Einstellung ist nicht nötig.
 
 ### Unterstützung für USB 1.1 (OHCI/UHCI)
 

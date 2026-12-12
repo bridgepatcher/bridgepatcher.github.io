@@ -85,22 +85,16 @@ When you build OpenCore for one of these iMacs, BridgePatcher adds [SimpleHDA](h
 
 * SimpleHDA isn't bundled with BridgePatcher, because its license doesn't allow redistribution. It is downloaded from laobamac's GitHub releases while OpenCore is built, and only used if its checksum matches. Without an internet connection OpenCore is built without it, and the "Modern Audio" root patch stays available.
 * AppleALC and SimpleHDA only load on macOS Tahoe, so older macOS versions you dual boot keep their native audio.
-* It's on by default and can be turned off in Settings -> Extras -> "SimpleHDA Tahoe Audio". The setting is only shown when building for one of these iMacs.
+* It's on by default and can be turned off in OpenCore -> Extras -> "SimpleHDA Tahoe Audio". The setting is only shown when building for one of these iMacs.
 * It has been reported working on the iMac19,2. The iMac19,1 is untested so far, so please share your results in the [discussion](https://github.com/orgs/bridgepatcher/discussions/315).
 
 :::
 
 ### Dual socket CPUs with Mac Pro 2008 and Xserve 2008
 
-As with macOS Sequoia, booting Tahoe on Mac Pro 2008 (MacPro3,1) or Xserve 2008 (Xserve2,1) with more than 4 cores will cause a kernel panic. BridgePatcher will automatically disable additional cores.
+As with macOS Sequoia, Tahoe used to panic on Mac Pro 2008 (MacPro3,1) and Xserve 2008 (Xserve2,1) with more than 4 cores, so older patcher versions disabled the additional cores.
 
-**If building OpenCore for older OS, this limitation can be disabled in Settings -> Build -> "MacPro3,1/Xserve2,1 Workaround".**
-
-::: warning Note
-
-Dual booting Tahoe and older will not be possible with all cores enabled due to reasons described before. In these cases you will be limited to 4 cores.
-
-:::
+BridgePatcher now fixes the CPU startup ordering in the kernel instead, so all cores are usable on Tahoe and when dual booting older macOS versions. No setting is needed.
 
 ### USB 1.1 (OHCI/UHCI) Support
 

@@ -30,7 +30,7 @@ Dortania's OpenCore Legacy Patcher 2.0.0 supports Sequoia for the models below, 
 
 *Banner: based on Dortania's OpenCore Legacy Patcher documentation, with the models, version and icon changed to BridgePatcher's.*
 
-The MacBookAir8,x models listed above are not supported by BridgePatcher on Sequoia. Unsupported T2 Macs are only supported on macOS Tahoe. See [T2 security chip](#t2-security-chip) below.
+MacBook Air support on Sequoia ends with the 2017 models (MacBookAir7,x). The MacBookAir8,x models listed above are not supported by BridgePatcher on Sequoia. Unsupported T2 Macs are only supported on macOS Tahoe. See [T2 security chip](#t2-security-chip) below.
 
 ## Non-functional features
 
@@ -48,17 +48,9 @@ iPhone Mirroring requires T2 for attestation and Apple Intelligence requires an 
 
 ### Dual socket CPUs with Mac Pro 2008 and Xserve 2008
 
-Booting Sequoia on Mac Pro 2008 (MacPro3,1) or Xserve 2008 (Xserve2,1) with more than 4 cores will cause Sequoia to panic. BridgePatcher will automatically disable additional cores.
+Booting Sequoia on Mac Pro 2008 (MacPro3,1) or Xserve 2008 (Xserve2,1) with more than 4 cores used to cause a kernel panic, so older patcher versions disabled the additional cores.
 
-This is due to the dual socket nature of the machine, and likely some firmware/ACPI table incompatibility. 
-
-**If building OpenCore for older OS, this limitation can be disabled in Settings -> Build -> "MacPro3,1/Xserve2,1 Workaround".** 
-
-::: warning Note
-
-Dual booting Sequoia and older will not be possible with all cores enabled due to reasons described before. In these cases you will be limited to 4 cores.
-
-:::
+The panic comes from the order in which the CPUs of these dual socket machines start up. BridgePatcher now fixes that ordering in the kernel, so all cores are usable on Sequoia and when dual booting older macOS versions. No setting is needed.
 
 ### T2 security chip
 

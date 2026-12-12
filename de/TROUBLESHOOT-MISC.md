@@ -35,7 +35,7 @@ Erscheint das 🚫-Symbol jedoch erst, nachdem der Bootvorgang bereits begonnen 
 
 Standardmäßig installiert BridgePatcher OpenCore während der Installation nicht selbst auf dem internen Laufwerk.
 
-Nach der Installation von macOS sollte BridgePatcher dich automatisch auffordern, OpenCore auf dem internen Laufwerk zu installieren. Erscheint diese Aufforderung nicht, musst du OpenCore entweder [manuell](https://dortania.github.io/OpenCore-Post-Install/universal/oc2hdd.html) auf die EFI des internen Laufwerks übertragen oder erneut „Build and Install“ ausführen und dein internes Laufwerk auswählen.
+Nach der Installation von macOS sollte BridgePatcher dich automatisch auffordern, OpenCore auf dem internen Laufwerk zu installieren. Erscheint diese Aufforderung nicht, musst du OpenCore entweder [manuell](https://dortania.github.io/OpenCore-Post-Install/universal/oc2hdd.html) auf die EFI des internen Laufwerks übertragen oder im Hauptmenü auf **OpenCore** und dann erneut auf **Install OpenCore** klicken und dein internes Laufwerk auswählen.
 
 Denk daran, dass du OpenCore danach noch einmal im Bootpicker auswählen musst, damit sich deine Hardware diesen Eintrag merkt und ab dann automatisch davon bootet.
 
@@ -107,7 +107,7 @@ Da dieser Schritt je nach Laufwerksgeschwindigkeit einige Stunden oder länger d
 
 Vollständige Fehlermeldung: „Your Mac needs a firmware update in order to install to this Volume. Please select a Mac OS Extended (Journaled) volume instead.“
 
-Dieser Fehler tritt auf, wenn macOS feststellt, dass die aktuelle Firmware APFS nicht vollständig unterstützt. Um das zu beheben, öffne beim Installieren von OpenCore die „Patcher Settings“ und aktiviere „Moderate SMBIOS Patching“ oder höher. Dadurch meldet die Firmware volle APFS-Unterstützung.
+Dieser Fehler tritt auf, wenn macOS feststellt, dass die aktuelle Firmware APFS nicht vollständig unterstützt. Um das zu beheben, klicke im Hauptmenü auf **OpenCore**, öffne den Tab **SMBIOS**, setze „SMBIOS Spoof Level“ auf „Moderate“ oder höher und installiere OpenCore erneut. Dadurch meldet die Firmware volle APFS-Unterstützung.
 
 
 ## Neustart beim Wechsel in den Ruhezustand (`Sleep Wake Failure`)
@@ -132,14 +132,14 @@ Dieser Fehler bedeutet, dass das Betriebssystem erkennt, dass der Hash des Bootv
 
 * Beachte, dass dieser Fehler auch nativ unterstützte Macs betrifft und nicht auf nicht unterstützte Macs zurückzuführen ist: [OSX Daily: “Volume Hash Mismatch” Error in MacOS Monterey](https://osxdaily.com/2021/11/10/volume-hash-mismatch-error-in-macos-monterey/)
 
-Außerdem kann es helfen, FeatureUnlock unter Settings -> Misc Settings zu deaktivieren, da dieses Werkzeug Systeme mit weniger stabilem Arbeitsspeicher stark belasten kann.
+Außerdem kann es helfen, „FeatureUnlock“ unter OpenCore -> Advanced auf „Partial“ oder „Disabled“ zu stellen, da dieses Werkzeug Systeme mit weniger stabilem Arbeitsspeicher stark belasten kann.
 
 
 ## SIP lässt sich in recoveryOS nicht deaktivieren
 
 Mit BridgePatcher überschreibt der Patcher beim Booten immer den aktuellen SIP-Wert, damit Nutzer ihre Installation nach einem NVRAM-Reset nicht unbrauchbar machen. Wer SIP vollständig deaktivieren will, kann das aber ganz einfach tun.
 
-Öffne die Oberfläche, gehe zu den Patcher-Einstellungen und schalte die SIP-Bits aus, die du deaktivieren möchtest:
+Öffne BridgePatcher, klicke im Hauptmenü auf **OpenCore**, öffne den Tab **Security** und schalte die SIP-Bits aus, die du deaktivieren möchtest (auf T2-Macs nicht verfügbar):
 
 | SIP aktiviert | SIP gelockert (Root-Patching) | SIP deaktiviert |
 | :--- | :--- | :--- |

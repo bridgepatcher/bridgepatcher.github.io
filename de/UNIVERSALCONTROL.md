@@ -211,9 +211,9 @@ Bevor wir fortfahren: Bedenke, dass SMBIOS-Spoofing eine fortgeschrittene Funkti
 
 Starte zuerst BridgePatcher.
 
-Öffne dann **Settings** und den Tab **SMBIOS** und setze das SMBIOS Spoof Level auf **Moderate**. Setze als SMBIOS Spoof Model **das Modell, das in der Tabelle der Spoofing-Modelle unten neben deinem nativen Modell steht.**
+Klicke dann im Hauptmenü auf **OpenCore**, öffne den Tab **SMBIOS** und setze das SMBIOS Spoof Level auf **Moderate**. Setze als SMBIOS Spoof Model **das Modell, das in der Tabelle der Spoofing-Modelle unten neben deinem nativen Modell steht.**
 
-Beachte, dass „Allow native models“ und „Allow Native Spoofs“ – anders als unter Monterey – **NICHT** aktiviert sind. Das ist Absicht: Diese Optionen sind seit Sonoma nicht mehr relevant, und ihre Aktivierung führt zu Startproblemen.
+Beachte, dass „Allow native models“ und „Allow spoofing native Macs“ – anders als unter Monterey – **NICHT** aktiviert sind. Das ist Absicht: Diese Optionen sind seit Sonoma nicht mehr relevant, und ihre Aktivierung führt zu Startproblemen.
 
 | Hauptansicht der Einstellungen | SMBIOS-Einstellungen |
 | :--- | :--- |
@@ -243,9 +243,9 @@ Spoofing auf jedes Modell mit nativer Sequoia-Unterstützung sollte funktioniere
 
 Starte zuerst BridgePatcher.
 
-Öffne dann **Settings** und den Tab **SMBIOS** und setze das SMBIOS Spoof Level auf **Moderate**. Setze als SMBIOS Spoof Model **das Modell, das in der Tabelle der Spoofing-Modelle unten neben deinem nativen Modell steht.**
+Klicke dann im Hauptmenü auf **OpenCore**, öffne den Tab **SMBIOS** und setze das SMBIOS Spoof Level auf **Moderate**. Setze als SMBIOS Spoof Model **das Modell, das in der Tabelle der Spoofing-Modelle unten neben deinem nativen Modell steht.**
 
-Beachte, dass „Allow native models“ und „Allow Native Spoofs“ – anders als unter Monterey – **NICHT** aktiviert sind. Das ist Absicht: Diese Optionen sind unter Sonoma nicht mehr relevant, und ihre Aktivierung führt zu Startproblemen.
+Beachte, dass „Allow native models“ und „Allow spoofing native Macs“ – anders als unter Monterey – **NICHT** aktiviert sind. Das ist Absicht: Diese Optionen sind unter Sonoma nicht mehr relevant, und ihre Aktivierung führt zu Startproblemen.
 
 | Hauptansicht der Einstellungen | SMBIOS-Einstellungen |
 | :--- | :--- |
@@ -275,9 +275,9 @@ Spoofing auf jedes Modell mit nativer Sonoma-Unterstützung sollte funktionieren
 
 Starte zuerst BridgePatcher.
 
-Öffne dann **Settings** und den Tab **SMBIOS** und setze das SMBIOS Spoof Level auf **Moderate**. Setze als SMBIOS Spoof Model **das Modell, das in der Tabelle der Spoofing-Modelle unten neben deinem nativen Modell steht.**
+Klicke dann im Hauptmenü auf **OpenCore**, öffne den Tab **SMBIOS** und setze das SMBIOS Spoof Level auf **Moderate**. Setze als SMBIOS Spoof Model **das Modell, das in der Tabelle der Spoofing-Modelle unten neben deinem nativen Modell steht.**
 
-Beachte, dass „Allow native models“ und „Allow Native Spoofs“ – anders als unter Monterey – **NICHT** aktiviert sind. Das ist Absicht: Diese Optionen sind unter Ventura nicht mehr relevant, und ihre Aktivierung führt zu Startproblemen.
+Beachte, dass „Allow native models“ und „Allow spoofing native Macs“ – anders als unter Monterey – **NICHT** aktiviert sind. Das ist Absicht: Diese Optionen sind unter Ventura nicht mehr relevant, und ihre Aktivierung führt zu Startproblemen.
 
 | Hauptansicht der Einstellungen | SMBIOS-Einstellungen |
 | :--- | :--- |
@@ -305,9 +305,9 @@ Spoofing auf jedes Modell mit nativer Ventura-Unterstützung sollte funktioniere
 
 ::: details macOS Monterey
 
-Starte zuerst BridgePatcher. Öffne dann **Settings**, wechsle zum Tab **App** und hake **Allow native models** an.
+Starte zuerst BridgePatcher. Klicke dann im Hauptmenü auf **OpenCore** und hake im Tab **General** **Allow native models** an.
 
-[](../images/OCLP-App-Allow-Native-Models.png)
+![](../images/OCLP-App-Allow-Native-Models.png)
 
 Wechsle anschließend zum Tab **SMBIOS**, hake **Allow spoofing native Macs** an und setze das SMBIOS Spoof Level auf **Moderate**. Setze als SMBIOS Spoof Model **das Modell, das in der Tabelle der Spoofing-Modelle unten neben deinem nativen Modell steht.**
 
@@ -335,7 +335,7 @@ Jedes Modell nach den offiziell gesperrten Macs sollte unterstützt werden. Der 
 
 :::
 
-**Hinweis:** Sofern du OpenCore nicht auf einem anderen Gerät erstellst als dem Zielgerät, ändere das Modell in der Hauptansicht der Einstellungen **nicht**. Wichtig zu verstehen: BridgePatcher richtet sich nach diesem Modell, unabhängig davon, welches Modell du per Spoofing vorgibst – dein Mac ist weiterhin das, was das native SMBIOS anzeigt.
+**Hinweis:** Sofern du OpenCore nicht auf einem anderen Gerät erstellst als dem Zielgerät, ändere das Modell über die Schaltfläche **Model** im Hauptmenü **nicht**. Wichtig zu verstehen: BridgePatcher richtet sich nach diesem Modell, unabhängig davon, welches Modell du per Spoofing vorgibst – dein Mac ist weiterhin das, was das native SMBIOS anzeigt.
 
 Erstelle und installiere OpenCore abschließend erneut und starte wieder ins Betriebssystem. Aktiviere die universelle Steuerung wie im [Abschnitt „Universelle Steuerung aktivieren“](#universelle-steuerung-aktivieren) beschrieben.
 

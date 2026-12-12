@@ -49,7 +49,7 @@ BridgePatcher speichert die Einstellungen unter ```/Users/Shared/.com.bridgepatc
 
 Bei Problemen lösche die Datei und starte die App neu, um die Oberfläche auf die Standardeinstellungen zurückzusetzen. Erstelle OpenCore anschließend mit den neu konfigurierten Einstellungen neu.
 
-**Das bloße Anhaken von Optionen in den Einstellungen wendet diese erst an, wenn du „Install OpenCore“ erneut durchgeführt hast.** Dabei wird ein neues OpenCore mit den gewählten Einstellungen erstellt. Die angewendeten Einstellungen werden beim Erstellen in einer config.plist-Datei auf deiner EFI-Partition gespeichert.
+**Das bloße Anhaken von Optionen in den OpenCore-Einstellungen wendet diese erst an, wenn du „Install OpenCore“ erneut durchgeführt hast.** Dabei wird ein neues OpenCore mit den gewählten Einstellungen erstellt. Die angewendeten Einstellungen werden beim Erstellen in einer config.plist-Datei auf deiner EFI-Partition gespeichert.
 
 ::: warning Achtung
 
@@ -59,7 +59,7 @@ Berücksichtigt werden nur Einstellungen, die in BridgePatcher vorgenommen wurde
 
 ## Kann ich denselben USB-Installationsstick als universellen Installer verwenden?
 
-OpenCore-Konfigurationen sind gerätespezifisch, da verschiedene Systeme unterschiedliche Quirks benötigen. Wenn du OpenCore für ein anderes System erstellst als das, auf dem du gerade arbeitest, musst du vor dem Erstellen von OpenCore auf dem USB-Stick das Zielmodell in den Einstellungen auswählen.
+OpenCore-Konfigurationen sind gerätespezifisch, da verschiedene Systeme unterschiedliche Quirks benötigen. Wenn du OpenCore für ein anderes System erstellst als das, auf dem du gerade arbeitest, musst du vor dem Erstellen von OpenCore auf dem USB-Stick das Zielmodell über die Schaltfläche **Model** im Hauptmenü auswählen.
 
 Beim Erstellen von OpenCore auf einem anderen System kann BridgePatcher nicht die gesamte im Zielgerät verbaute Hardware kennen und verwendet daher sichere Standardwerte. Das ist aber möglicherweise nicht optimal, insbesondere bei nachgerüsteter Hardware. Daher wird empfohlen, OpenCore nach der Installation des Betriebssystems **auf dem Gerät selbst** neu zu erstellen, damit Einstellungen auf Basis der Hardwareerkennung angewendet werden.
 
@@ -131,7 +131,7 @@ Neuere Betriebssysteme sind anspruchsvoller und können sich langsamer anfühlen
 
 Wenn du in der Aktivitätsanzeige siehst, dass ```kernel_task``` viel CPU-Leistung beansprucht (auch hier ist Darstellung -> Alle Prozesse nötig), wird das System gedrosselt – meist aus folgenden Gründen:
 
-Bei Laptops drosselt macOS die CPU ziemlich stark, wenn der Akku fehlt oder in schlechtem Zustand ist, um weiterzulaufen, da das Netzteil allein nicht genug Leistung für die Spitzenleistung liefern kann. Du kannst versuchen, die Drosselung in den BridgePatcher-Einstellungen zu deaktivieren, das führt aber meist zu unerwarteten Abschaltungen unter Last, wenn das Netzteil nicht mehr genug Leistung liefern kann. Außerdem sind die Trackpad-Einstellungen auf Laptops ohne Akku nicht verfügbar.
+Bei Laptops drosselt macOS die CPU ziemlich stark, wenn der Akku fehlt oder in schlechtem Zustand ist, um weiterzulaufen, da das Netzteil allein nicht genug Leistung für die Spitzenleistung liefern kann. Du kannst versuchen, „Disable Firmware Throttling“ (Hauptmenü -> **OpenCore** -> Tab **Advanced**) anzuhaken, das führt aber meist zu unerwarteten Abschaltungen unter Last, wenn das Netzteil nicht mehr genug Leistung liefern kann. Außerdem sind die Trackpad-Einstellungen auf Laptops ohne Akku nicht verfügbar.
 
 Auch thermische Probleme können die CPU drosseln. In diesem Fall kann es sinnvoll sein, die Wärmeleitpaste zu erneuern.
 
@@ -203,7 +203,7 @@ Weitere Informationen findest du auf den folgenden Seiten:
 
 ## Was sind FeatureUnlock und mediaanalysisd?
 
-**Wichtig:** Diese Funktionen können an vielen Stellen Instabilität verursachen. Daher wurde entschieden, sie ab Dortanias OpenCore Legacy Patcher 2.1.0 standardmäßig zu deaktivieren (mediaanalysisd nur auf 3802-basierten* Systemen). Wenn du diese Funktionen trotz möglicher zusätzlicher Instabilität nutzen möchtest, kannst du sie in den BridgePatcher-Einstellungen aktivieren und OpenCore neu erstellen.
+**Wichtig:** Diese Funktionen können an vielen Stellen Instabilität verursachen. Daher wurde entschieden, sie ab Dortanias OpenCore Legacy Patcher 2.1.0 standardmäßig zu deaktivieren (mediaanalysisd nur auf 3802-basierten* Systemen). Wenn du diese Funktionen trotz möglicher zusätzlicher Instabilität nutzen möchtest, kannst du sie in den OpenCore-Einstellungen aktivieren (Hauptmenü -> **OpenCore**: „FeatureUnlock“ im Tab **Advanced**, „Disable mediaanalysisd service“ im Tab **Extras**) und OpenCore neu erstellen.
 
 FeatureUnlock kann außerdem bei manchen macOS-Versionen und Systemen wegen einer Race Condition beim Systemstart Probleme haben. Falls das bei dir auftritt, starte mehrmals neu oder probiere eine andere (ältere) macOS-Version, um zu sehen, ob das hilft.
 

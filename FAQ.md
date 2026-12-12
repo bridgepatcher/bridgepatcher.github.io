@@ -49,7 +49,7 @@ BridgePatcher saves the status of settings under ```/Users/Shared/.com.bridgepat
 
 In case of issues, delete the file and restart the application to revert the GUI to default settings, then rebuild OpenCore with newly configured settings.
 
-**Ticking the options in Settings alone will not apply the settings until the "Install OpenCore" process has been redone**, which rebuilds a new OpenCore with the selected settings. Applied settings are saved to a config.plist file inside your EFI partition by the building process.
+**Ticking the options in the OpenCore settings alone will not apply the settings until the "Install OpenCore" process has been redone**, which rebuilds a new OpenCore with the selected settings. Applied settings are saved to a config.plist file inside your EFI partition by the building process.
 
 ::: warning
 
@@ -59,7 +59,7 @@ Only settings made within BridgePatcher are accounted for, modifications made di
 
 ## Can I use the same USB install media as a universal installer?
 
-OpenCore configurations are device specific, due to different quirks needed for different systems. If you are building OpenCore for a different system that you're running, you will have to select the targeted model from Settings before building OpenCore on the USB media.
+OpenCore configurations are device specific, due to different quirks needed for different systems. If you are building OpenCore for a different system that you're running, you will have to select the targeted model with the **Model** button in the main menu before building OpenCore on the USB media.
 
 When building OpenCore on a different system, BridgePatcher cannot be aware of all the hardware installed in the target, meaning safe defaults will be used. However, this may not be the most optimal experience especially with custom hardware. As such it's recommended to rebuild OpenCore **on device** to apply settings that are based on hardware detection, after the OS has been installed.
 
@@ -131,7 +131,7 @@ Newer operating systems are harder to run and can appear more slow. If this is t
 
 If you see ```kernel_task``` hogging a lot of CPU resources in Activity Monitor (this also requires View -> All Processes), this means the system is being throttled mostly due to the following reasons:
 
-In laptops, if the battery is either missing or in bad condition, macOS will throttle the CPU quite hard in order to stay running as the charger cannot provide enough power for peak performance. You may try disabling throttling in BridgePatcher settings but this usually leads to unexpected shutdowns during load, when the charger runs out of power to provide. Additionally, trackpad settings will be unavailable on laptops if battery is not present.
+In laptops, if the battery is either missing or in bad condition, macOS will throttle the CPU quite hard in order to stay running as the charger cannot provide enough power for peak performance. You may try ticking "Disable Firmware Throttling" (main menu -> **OpenCore** -> **Advanced** tab) but this usually leads to unexpected shutdowns during load, when the charger runs out of power to provide. Additionally, trackpad settings will be unavailable on laptops if battery is not present.
 
 Thermal issues can also throttle the CPU, in this case it may be recommended to repaste the system.
 
@@ -203,7 +203,7 @@ Refer to the following pages for more information
 
 ## What are FeatureUnlock and mediaanalysisd?
 
-**Important:** These features have the potential to cause instability in many places and as such a decision has been made to disable them by default (mediaanalysisd only on 3802-based* systems) starting from Dortania's OpenCore Legacy Patcher 2.1.0.  If you want to enable these features at the risk of additional instability, you can do so in the BridgePatcher settings and rebuilding OpenCore.
+**Important:** These features have the potential to cause instability in many places and as such a decision has been made to disable them by default (mediaanalysisd only on 3802-based* systems) starting from Dortania's OpenCore Legacy Patcher 2.1.0.  If you want to enable these features at the risk of additional instability, you can do so in the OpenCore settings (main menu -> **OpenCore**: "FeatureUnlock" on the **Advanced** tab, "Disable mediaanalysisd service" on the **Extras** tab) and rebuilding OpenCore.
 
 FeatureUnlock may also have issues functioning with some OS versions and systems due to race condition during system bootup. If this happens to you, try rebooting multiple times or different (older) OS versions to see if it will remedy the issue.
 

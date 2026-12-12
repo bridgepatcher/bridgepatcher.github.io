@@ -17,7 +17,7 @@ Here we'll select `OpenCore` and click `Install OpenCore`:
 
 ::: warning
 OpenCore configurations are hardware specific.
-If you're building OpenCore for a different model than you're currently running, it is absolutely necessary to select the proper model from Settings.
+If you're building OpenCore for a different model than you're currently running, it is absolutely necessary to select the proper model with the **Model** button in the main menu.
 :::
 
 

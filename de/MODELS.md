@@ -69,9 +69,9 @@ Anhand der folgenden Tabellen kannst du bekannte Probleme eines bestimmten Model
 | MacBook Air (13 Zoll, Mitte 2013)<br>MacBook Air (13 Zoll, Anfang 2014) | `MacBookAir6,2` | ^^ |
 | MacBook Air (11 Zoll, Anfang 2015) | `MacBookAir7,1` | ^^ |
 | MacBook Air (13 Zoll, Anfang 2015)<br>MacBook Air (13 Zoll, 2017) | `MacBookAir7,2` | ^^ |
-| MacBook Air (Retina, 13 Zoll, 2018) | `MacBookAir8,1` | - Nativ unterstützt bis Sonoma<br>- [T2-Mac: macOS Tahoe funktioniert noch nicht](#t2-macs-und-macos-tahoe) |
+| MacBook Air (Retina, 13 Zoll, 2018) | `MacBookAir8,1` | - Nativ unterstützt bis Sonoma<br>- macOS Sequoia: von BridgePatcher nicht unterstützt<br>- [T2-Mac: macOS Tahoe im Alpha-Stadium](#t2-macs-und-macos-tahoe) |
 | MacBook Air (Retina, 13 Zoll, 2019) | `MacBookAir8,2` | ^^ |
-| MacBook Air (Retina, 13 Zoll, 2020) | `MacBookAir9,1` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe funktioniert noch nicht](#t2-macs-und-macos-tahoe) |
+| MacBook Air (Retina, 13 Zoll, 2020) | `MacBookAir9,1` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe im Alpha-Stadium](#t2-macs-und-macos-tahoe) |
 
 ### MacBook Pro
 
@@ -102,12 +102,12 @@ Anhand der folgenden Tabellen kannst du bekannte Probleme eines bestimmten Model
 | MacBook Pro (13 Zoll, 2017, 2 Thunderbolt 3 Anschlüsse) | `MacBookPro14,1` | - Native Grafikunterstützung |
 | MacBook Pro (13 Zoll, 2017, 4 Thunderbolt 3 Anschlüsse) | `MacBookPro14,2` | ^^ |
 | MacBook Pro (15 Zoll, 2017) | `MacBookPro14,3` | - [Legacy Metal (macOS 14+)](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/1008) |
-| MacBook Pro (13 Zoll, 2018, 4 Thunderbolt 3 Anschlüsse)<br>MacBook Pro (13 Zoll, 2019, 4 Thunderbolt 3 Anschlüsse) | `MacBookPro15,2` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe funktioniert noch nicht](#t2-macs-und-macos-tahoe) |
+| MacBook Pro (13 Zoll, 2018, 4 Thunderbolt 3 Anschlüsse)<br>MacBook Pro (13 Zoll, 2019, 4 Thunderbolt 3 Anschlüsse) | `MacBookPro15,2` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe im Alpha-Stadium](#t2-macs-und-macos-tahoe) |
 | MacBook Pro (15 Zoll, 2018)<br>MacBook Pro (15 Zoll, 2019) | `MacBookPro15,1`<br>`MacBookPro15,3` | ^^ |
 | MacBook Pro (13 Zoll, 2019, 2 Thunderbolt 3 Anschlüsse) | `MacBookPro15,4` | ^^ |
 | MacBook Pro (16 Zoll, 2019) | `MacBookPro16,1`<br>`MacBookPro16,4` | - Von Apple unterstützt |
 | MacBook Pro (13 Zoll, 2020, 4 Thunderbolt 3 Anschlüsse) | `MacBookPro16,2` | ^^ |
-| MacBook Pro (13 Zoll, 2020, 2 Thunderbolt 3 Anschlüsse) | `MacBookPro16,3` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe funktioniert noch nicht](#t2-macs-und-macos-tahoe) |
+| MacBook Pro (13 Zoll, 2020, 2 Thunderbolt 3 Anschlüsse) | `MacBookPro16,3` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe im Alpha-Stadium](#t2-macs-und-macos-tahoe) |
 
 ### Mac mini
 
@@ -118,7 +118,7 @@ Anhand der folgenden Tabellen kannst du bekannte Probleme eines bestimmten Model
 | Mac mini (Mitte 2011) | `Macmini5,1`<br>`Macmini5,2`<br>`Macmini5,3` | - [Nicht-Metal-GPU (macOS 11+)](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/108) |
 | Mac mini (Ende 2012) | `Macmini6,1`<br>`Macmini6,2` | - [Legacy Metal (macOS 13+)](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/1008) |
 | Mac mini (Ende 2014) | `Macmini7,1` | ^^ |
-| Mac mini (Ende 2018) | `Macmini8,1` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe funktioniert noch nicht](#t2-macs-und-macos-tahoe) |
+| Mac mini (Ende 2018) | `Macmini8,1` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe im Alpha-Stadium](#t2-macs-und-macos-tahoe) |
 
 ### iMac
 | Modellname | Kennung | Weitere Infos |
@@ -148,7 +148,7 @@ Anhand der folgenden Tabellen kannst du bekannte Probleme eines bestimmten Model
 | iMac (Retina 5K, 27 Zoll, 2019) | `iMac19,1` | - Nativ unterstützt bis Sequoia<br>- Native Grafikunterstützung |
 | iMac (Retina 4K, 21,5 Zoll, 2019) | `iMac19,2` | ^^ |
 | iMac (Retina 5K, 27 Zoll, 2020) | `iMac20,1`<br>`iMac20,2` | - Von Apple unterstützt |
-| iMac Pro (2017) | `iMacPro1,1` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe funktioniert noch nicht](#t2-macs-und-macos-tahoe) |
+| iMac Pro (2017) | `iMacPro1,1` | - Nativ unterstützt bis Sequoia<br>- [T2-Mac: macOS Tahoe im Alpha-Stadium](#t2-macs-und-macos-tahoe) |
 
 ### Mac Pro
 

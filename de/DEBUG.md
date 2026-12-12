@@ -4,11 +4,11 @@ Wenn du auf einen seltsamen Fehler gestoßen bist und nicht sicher bist, ob es s
 
 ## Selbst debuggen
 
-Am einfachsten debuggst du selbst über die Patcher-Einstellungen. Dort gibt es viele verschiedene Einstellungen, die drei wichtigsten Optionen sind jedoch:
+Am einfachsten debuggst du selbst über die OpenCore-Einstellungen: Klicke im Hauptmenü auf **OpenCore** und öffne den Tab **Debugging**. Dort gibt es viele verschiedene Einstellungen, die drei wichtigsten Optionen sind jedoch:
 
-* „Enable Verbose Mode“
-* „Enable OpenCore DEBUG“
-* „Enable Kext DEBUG“
+* „Verbose“
+* „OpenCore Debugging“
+* „Kext Debugging“
 
 <div align="left">
              <img src="../images/ocdebugimage.png" alt="BridgePatcher-Debug" width="600" />
@@ -19,7 +19,7 @@ Wenn du diese drei Optionen aktiviert hast, erstelle OpenCore neu und installier
 
 ## OpenCore-Logs vom Laufwerk holen
 
-Mit aktiviertem „Enable OpenCore DEBUG“ wird bei jedem Start eine .txt-Datei auf der EFI-Partition erzeugt. Um diese Logs zu holen, [lade MountEFI herunter und starte es](https://github.com/corpnewt/MountEFI):
+Mit aktiviertem „OpenCore Debugging“ wird bei jedem Start eine .txt-Datei auf der EFI-Partition erzeugt. Um diese Logs zu holen, [lade MountEFI herunter und starte es](https://github.com/corpnewt/MountEFI):
 
 <div align="left">
              <img src="../images/mountefi.png" alt="EFI einhängen" width="600" />
@@ -37,7 +37,7 @@ Sobald du die EFI-Partition des Laufwerks eingehängt hast, auf dem macOS instal
 
 ## Kernel-Logs aus macOS holen
 
-Mit aktiviertem „Enable Kext DEBUG“ werden bei jedem Start deutlich detailliertere Logs im Betriebssystem gespeichert. Um sie zu erhalten, führe einfach den folgenden Befehl aus:
+Mit aktiviertem „Kext Debugging“ werden bei jedem Start deutlich detailliertere Logs im Betriebssystem gespeichert. Um sie zu erhalten, führe einfach den folgenden Befehl aus:
 
 ```sh
 sudo dmesg > ~/Desktop/DMESG.txt

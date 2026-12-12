@@ -35,7 +35,7 @@ However, if the 🚫 Symbol only appears after the boot process has already star
 
 By default, BridgePatcher won't install OpenCore onto the internal drive itself during installs.
 
-After installing macOS, BridgePatcher should automatically prompt you to install OpenCore onto the internal drive. However, if it doesn't show the prompt, you'll need to either [manually transfer](https://dortania.github.io/OpenCore-Post-Install/universal/oc2hdd.html) OpenCore to the internal drive's EFI or Build and Install again and select your internal drive.
+After installing macOS, BridgePatcher should automatically prompt you to install OpenCore onto the internal drive. However, if it doesn't show the prompt, you'll need to either [manually transfer](https://dortania.github.io/OpenCore-Post-Install/universal/oc2hdd.html) OpenCore to the internal drive's EFI or click **OpenCore** in the main menu, then **Install OpenCore** again and select your internal drive.
 
 Reminder that once this is done, you'll need to select OpenCore in the boot picker again for your hardware to remember this entry and auto boot from then on.
 
@@ -107,7 +107,7 @@ Because this step can take a few hours or more depending on drive speeds, be pat
 
 Full error: "Your Mac needs a firmware update in order to install to this Volume. Please select a Mac OS Extended (Journaled) volume instead."
 
-This error occurs when macOS determines that the current firmware does not have full APFS support. To resolve this, when installing OpenCore, head to "Patcher Settings" and enable "Moderate SMBIOS Patching" or higher. This will ensure that the firmware reported will show support for full APFS capabilities.
+This error occurs when macOS determines that the current firmware does not have full APFS support. To resolve this, click **OpenCore** in the main menu, go to the **SMBIOS** tab, set "SMBIOS Spoof Level" to "Moderate" or higher and install OpenCore again. This will ensure that the firmware reported will show support for full APFS capabilities.
 
 
 ## Reboot when entering Hibernation (`Sleep Wake Failure`)
@@ -132,14 +132,14 @@ What this error signifies is that the OS detects that the boot volume's hash doe
 
 * Note that this bug affects native Macs as well and is not due to issues with unsupported Macs: [OSX Daily: “Volume Hash Mismatch” Error in MacOS Monterey](https://osxdaily.com/2021/11/10/volume-hash-mismatch-error-in-macos-monterey/)
 
-Additionally, it can help to disable FeatureUnlock in Settings -> Misc Settings as this tool can be strenuous on systems with weaker memory stability.
+Additionally, it can help to set "FeatureUnlock" to "Partial" or "Disabled" in OpenCore -> Advanced as this tool can be strenuous on systems with weaker memory stability.
 
 
 ## Cannot Disable SIP in recoveryOS
 
 With BridgePatcher, the patcher will always overwrite the current SIP value on boot to ensure that users don't brick an installation after an NVRAM reset. However, for users wanting to disable SIP entirely, this can be done easily.
 
-Head into the GUI, go to Patcher Settings, and toggle the bits you need disabled from SIP:
+Open BridgePatcher, click **OpenCore** in the main menu, go to the **Security** tab and toggle the bits you need disabled from SIP (not available for T2 Macs):
 
 | SIP Enabled | SIP Lowered (Root Patching) | SIP Disabled |
 | :--- | :--- | :--- |

@@ -130,7 +130,7 @@ AMD-Navi-GPUs (Serie RX 5000–6000) funktionieren in Mac Pros von 2008 bis 2012
 
 ## Keine DisplayPort-Ausgabe auf Mac Pros mit NVIDIA Kepler
 
-Wenn du Probleme mit der DisplayPort-Ausgabe auf Mac Pros hast, aktiviere unter Settings -> SMBIOS Settings die Option „Minimal Spoofing“ und erstelle/installiere OpenCore neu. Dadurch glauben die macOS-Treiber, du hättest einen neueren MacPro7,1, und das Problem ist behoben.
+Wenn du Probleme mit der DisplayPort-Ausgabe auf Mac Pros hast, setze unter OpenCore -> SMBIOS „SMBIOS Spoof Level“ auf „Minimal“ und erstelle/installiere OpenCore neu. Dadurch glauben die macOS-Treiber, du hättest einen neueren MacPro7,1, und das Problem ist behoben.
 
 
 <div align="left">
@@ -152,16 +152,9 @@ Deshalb empfehlen wir, einen USB-2.0-/3.0-Hub zwischen deine Geräte und den Ans
 
 ## Zweite CPU auf MacPro3,1/Xserve2,1 nicht sichtbar
 
-Ab macOS Sequoia muss BridgePatcher die zweite CPU in diesen Systemen deaktivieren, um eine Kernel Panic zu vermeiden. Das bedeutet auch, dass standardmäßig selbst unter älteren Versionen nur eine CPU nutzbar ist. Um unter älteren Versionen wieder beide CPUs zu aktivieren, gehe so vor:
+Ältere Patcher-Versionen mussten die zweite CPU in diesen Systemen ab macOS Sequoia deaktivieren, um eine Kernel Panic zu vermeiden. BridgePatcher korrigiert stattdessen jetzt die Startreihenfolge der CPUs, sodass beide CPUs und alle Threads unter jeder macOS-Version nutzbar sind, auch bei Multiboot. Eine Einstellung dafür gibt es nicht mehr.
 
-1. Öffne Settings -> Tab `Build`.
-2. Deaktiviere `MacPro3,1/Xserve2,1 Workaround`.
-3. Erstelle OpenCore neu.
-4. Starte neu.
-
-**Ist Sequoia oder neuer installiert, können unter keinen Umständen beide CPUs aktiviert werden, auch nicht bei Multiboot. Andernfalls bootet Sequoia nicht mehr.**
-
-[Weitere Informationen hier](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/1136#:~:text=we%20cannot%20verify.-,MacPro3%2C1%20Dual%20Socket%20Support,-Currently%20on%20macOS)
+Wenn nur eine CPU angezeigt wird, aktualisiere BridgePatcher, erstelle und installiere OpenCore neu und starte neu.
 
 ## Keine Beschleunigung nach dem Wechsel auf eine Metal-GPU im Mac Pro
 
@@ -298,7 +291,7 @@ Ist bei deinem Gerät die dGPU jedoch nicht per NVRAM deaktiviert, landest du in
     * Drücke Cmd+S im OpenCore-Menü, wenn du den Mac einschaltest
 2. Wenn die Eingabeaufforderung erscheint, gib das Argument zum Deaktivieren der dGPU ein (siehe unten)
 3. Starte neu – das gepatchte macOS sollte jetzt normal funktionieren
-4. Wenn du die dGPU trotzdem nutzen möchtest, starte BridgePatcher und aktiviere in den Einstellungen die TS2-Beschleunigung. Gehe zu `Settings -> Root Patching -> TeraScale 2 Acceleration` und führe das Root-Patching erneut aus.
+4. Wenn du die dGPU trotzdem nutzen möchtest, starte BridgePatcher und aktiviere unter macOS Configuration die TS2-Beschleunigung. Gehe zu `macOS Configuration -> Graphics -> TeraScale 2 Acceleration` und führe das Root-Patching erneut aus.
 5. Setze entweder den NVRAM zurück oder setze `gpu-power-prefs` auf Nullen, um die dGPU wieder zu aktivieren
 
 ```sh

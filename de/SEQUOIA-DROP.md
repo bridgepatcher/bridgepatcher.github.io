@@ -30,7 +30,7 @@ Dortanias OpenCore Legacy Patcher 2.0.0 unterstützt Sequoia auf den unten aufge
 
 *Banner: basiert auf der Dokumentation von Dortanias OpenCore Legacy Patcher, Modelle, Version und Symbol durch die von BridgePatcher ersetzt.*
 
-Die oben aufgeführten MacBookAir8,x-Modelle werden von BridgePatcher unter Sequoia nicht unterstützt. Nicht unterstützte T2-Macs werden nur unter macOS Tahoe unterstützt. Siehe unten unter [T2-Sicherheitschip](#t2-sicherheitschip).
+Unter Sequoia reicht die MacBook-Air-Unterstützung nur bis zu den Modellen von 2017 (MacBookAir7,x). Die oben aufgeführten MacBookAir8,x-Modelle werden von BridgePatcher unter Sequoia nicht unterstützt. Nicht unterstützte T2-Macs werden nur unter macOS Tahoe unterstützt. Siehe unten unter [T2-Sicherheitschip](#t2-sicherheitschip).
 
 ## Nicht funktionierende Funktionen
 
@@ -48,17 +48,9 @@ iPhone Mirroring benötigt den T2 zur Attestierung und Apple Intelligence eine N
 
 ### Dual-Socket-CPUs bei Mac Pro 2008 und Xserve 2008
 
-Das Booten von Sequoia auf einem Mac Pro 2008 (MacPro3,1) oder Xserve 2008 (Xserve2,1) mit mehr als 4 Kernen führt zu einer Kernel Panic. BridgePatcher deaktiviert die zusätzlichen Kerne automatisch.
+Das Booten von Sequoia auf einem Mac Pro 2008 (MacPro3,1) oder Xserve 2008 (Xserve2,1) mit mehr als 4 Kernen führte früher zu einer Kernel Panic, daher haben ältere Patcher-Versionen die zusätzlichen Kerne deaktiviert.
 
-Das liegt an der Dual-Socket-Bauweise dieser Geräte und wahrscheinlich an einer Inkompatibilität in Firmware bzw. ACPI-Tabellen.
-
-**Wenn du OpenCore für ein älteres Betriebssystem erstellst, kann diese Einschränkung unter Settings -> Build -> „MacPro3,1/Xserve2,1 Workaround“ deaktiviert werden.**
-
-::: warning Hinweis
-
-Dual-Boot von Sequoia und älteren Versionen ist aus den oben genannten Gründen nicht mit allen aktivierten Kernen möglich. In diesem Fall bist du auf 4 Kerne beschränkt.
-
-:::
+Die Panic entsteht durch die Reihenfolge, in der die CPUs dieser Dual-Socket-Geräte starten. BridgePatcher korrigiert diese Reihenfolge jetzt im Kernel, sodass unter Sequoia und beim Dual-Boot mit älteren macOS-Versionen alle Kerne nutzbar sind. Eine Einstellung ist nicht nötig.
 
 ### T2-Sicherheitschip
 

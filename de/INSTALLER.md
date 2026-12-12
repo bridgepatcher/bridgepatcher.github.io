@@ -1,6 +1,6 @@
 # macOS-Installer erstellen
 
-In diesem Dokument geht es darum, den macOS-Installer herunterzuladen und auf einen USB-Stick zu schreiben. Wenn du macOS auf einem anderen System installieren möchtest als dem, auf dem du gerade arbeitest, wähle am besten jetzt schon vor dem Fortfahren das Mac-Modell in den Einstellungen aus, damit das automatische Root-Patching später korrekt funktioniert.
+In diesem Dokument geht es darum, den macOS-Installer herunterzuladen und auf einen USB-Stick zu schreiben. Wenn du macOS auf einem anderen System installieren möchtest als dem, auf dem du gerade arbeitest, wähle am besten jetzt schon vor dem Fortfahren das Mac-Modell über die Schaltfläche **Model** im Hauptmenü aus, damit das automatische Root-Patching später korrekt funktioniert.
 
 * Hinweis: Ein 32-GB-Stick wird empfohlen – bei neueren Versionen von Sonoma und Sequoia passen Installer und Patches nicht mehr auf einen 16-GB-Stick. Für ältere Versionen kann ein 16-GB-Stick funktionieren.
 

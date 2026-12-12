@@ -11,7 +11,7 @@
 Once you've installed macOS through OpenCore, you can boot up and go through the regular install process. To boot without the USB drive plugged in is quite simple:
 
 * Download BridgePatcher
-* Change Patcher settings as you'd like
+* Change the OpenCore settings (**OpenCore** in the main menu) as you'd like
 * Build OpenCore again
 * Install OpenCore to internal drive
 * Reboot holding Option, and select the internal EFI
@@ -22,7 +22,7 @@ If you're having issues with undetected internal disk, refer to [Internal disk m
 
 ## Booting seamlessly without Boot Picker
 
-To do this, run BridgePatcher and head to Patcher Settings, then uncheck "Show OpenCore Bootpicker" on the Build tab:
+To do this, run BridgePatcher and click **OpenCore** in the main menu, then uncheck "Show OpenCore Boot Picker" on the **General** tab:
 
 
 <div align="left">
@@ -62,7 +62,7 @@ If someone on the internet (in a Discord server, a forum, a YouTube comment or a
 
 `0xFFF` turns off every SIP protection at once. Ordinary apps don't need SIP lowered at all. Legitimate tools that do need it, like BridgePatcher, tell you exactly which protections they lower and why. Malware asks for it because with SIP off it can change system files, load its own kernel extensions and hide itself from you.
 
-If you have already done it: don't run that app, set SIP back to BridgePatcher's default in the Security tab, rebuild OpenCore, and ask in BridgePatcher's [Discussions](/discussions/) if you're unsure whether your Mac is affected.
+If you have already done it: don't run that app, set SIP back to BridgePatcher's default on the **Security** tab of the OpenCore settings, rebuild OpenCore, and ask in BridgePatcher's [Discussions](/discussions/) if you're unsure whether your Mac is affected.
 
 :::
 
@@ -75,7 +75,7 @@ The guide in the dropdown below explains how the SIP settings work in BridgePatc
 
 ::: details Configuring SIP manually (click to expand)
 
-SIP settings can be accessed from the Security tab shown in the images. To change SIP settings, make the changes here, return in main menu and rebuild OpenCore using the first option.
+SIP settings can be accessed by clicking **OpenCore** in the main menu and opening the **Security** tab shown in the images. To change SIP settings, make the changes here, then click **Install OpenCore** to rebuild OpenCore. Customizing SIP is not available for T2 Macs.
 
 In the cases where SIP can be enabled, manually enabling it is needed. 
 

@@ -4,11 +4,11 @@ For those who've hit an odd bug and are unsure if it's user error or within the 
 
 ## Debugging yourself
 
-The easiest way to debug yourself is via Patcher Settings. Here there are many different settings, however, the 3 main options that will help are:
+The easiest way to debug yourself is via the OpenCore settings: click **OpenCore** in the main menu and open the **Debugging** tab. Here there are many different settings, however, the 3 main options that will help are:
 
-* "Enable Verbose Mode"
-* "Enable OpenCore DEBUG"
-* "Enable Kext DEBUG"
+* "Verbose"
+* "OpenCore Debugging"
+* "Kext Debugging"
 
 <div align="left">
              <img src="./images/ocdebugimage.png" alt="BridgePatcher debug" width="600" />
@@ -19,7 +19,7 @@ When you've enabled these 3 options, rebuild OpenCore and install to your drive.
 
 ## Obtaining OpenCore logs from disk
 
-With "Enable OpenCore DEBUG" set, on every boot there will be a .txt file generated on the EFI Partition. To grab these logs, [download and run MountEFI](https://github.com/corpnewt/MountEFI):
+With "OpenCore Debugging" set, on every boot there will be a .txt file generated on the EFI Partition. To grab these logs, [download and run MountEFI](https://github.com/corpnewt/MountEFI):
 
 <div align="left">
              <img src="./images/mountefi.png" alt="Mount EFI" width="600" />
@@ -37,7 +37,7 @@ Once you've mounted the EFI Partition of the drive you have macOS on, you should
 
 ## Obtaining Kernel logs from macOS
 
-With "Enable Kext DEBUG" set, every boot will now have much more detailed logs stored in the OS. To get these logs, simply run the below command:
+With "Kext Debugging" set, every boot will now have much more detailed logs stored in the OS. To get these logs, simply run the below command:
 
 ```sh
 sudo dmesg > ~/Desktop/DMESG.txt

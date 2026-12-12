@@ -6,7 +6,7 @@ Diese Anleitung erklärt, wie du App, Bootloader und Patches vollständig auf de
 
 Beim Öffnen prüft die App, ob eine neuere Version verfügbar ist. Wird ein Update gefunden, lädt die App es automatisch herunter und installiert es – ohne Rückfrage.
 
-* Du kannst auch jederzeit über die Schaltfläche `Check for updates` in den Einstellungen nach Updates suchen.
+* Du kannst auch jederzeit über die Schaltfläche `Check for updates` unter `Settings -> App` nach Updates suchen.
 * Automatische Updates sind deaktiviert, wenn die App aus dem Quellcode oder als Spezial-Build ausgeführt wird.
 
 [Die neueste Version kannst du auch hier manuell herunterladen.](https://github.com/bridgepatcher/BridgePatcher/releases)
@@ -25,7 +25,7 @@ Nach dem Update fragt die App, ob du OpenCore und die Root-Patches aktualisieren
 
 #### BridgePatcher- und OpenCore-Version prüfen
 
-Um zu prüfen, welche Version des OpenCore-Bootloaders und des Patchers du gerade nutzt, öffne die BridgePatcher-App, gehe zu `Settings -> App` und suche nach „Booted Information“. Alternativ kannst du die Version mit den folgenden Befehlen im Terminal prüfen.
+Um zu prüfen, welche Version des OpenCore-Bootloaders und des Patchers du gerade nutzt, öffne die BridgePatcher-App, gehe zu `Settings -> Statistics` und suche nach „Booted Information“. Alternativ kannst du die Version mit den folgenden Befehlen im Terminal prüfen.
 
 Status und Version der Root-Patches siehst du im Hauptmenü im Bereich `Post Install Volume Patch`.
 

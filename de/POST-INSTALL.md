@@ -11,7 +11,7 @@
 Nachdem du macOS über OpenCore installiert hast, kannst du booten und die normale Einrichtung durchlaufen. Ohne eingesteckten USB-Stick zu booten, ist ganz einfach:
 
 * Lade BridgePatcher herunter
-* Passe die Patcher-Einstellungen nach Wunsch an
+* Passe die OpenCore-Einstellungen (**OpenCore** im Hauptmenü) nach Wunsch an
 * Erstelle OpenCore erneut
 * Installiere OpenCore auf dem internen Laufwerk
 * Starte neu, halte dabei die Wahltaste (Option) gedrückt und wähle die interne EFI
@@ -22,11 +22,11 @@ Falls dein internes Laufwerk nicht erkannt wird, findest du Hilfe unter [Interne
 
 ## Nahtlos ohne Bootpicker booten
 
-Starte dazu BridgePatcher, öffne die Patcher-Einstellungen und deaktiviere im Tab „Build“ die Option „Show OpenCore Bootpicker“:
+Starte dazu BridgePatcher, klicke im Hauptmenü auf **OpenCore** und deaktiviere im Tab **General** die Option „Show OpenCore Boot Picker“:
 
 
 <div align="left">
-             <img src="../images/OCLP-GUI-Settings-ShowPicker.png" alt="Einstellung „Show OpenCore Bootpicker“" width="600" />
+             <img src="../images/OCLP-GUI-Settings-ShowPicker.png" alt="Einstellung „Show OpenCore Boot Picker“" width="600" />
 </div>
 
 Nachdem du die Option deaktiviert hast, erstelle deine OpenCore-EFI erneut und installiere sie auf das gewünschte Laufwerk. Um den OpenCore-Picker trotzdem anzuzeigen, halte einfach die Taste „ESC“ gedrückt, während du auf „EFI Boot“ klickst, und lass sie los, sobald du oben links den Mauszeiger siehst.
@@ -62,7 +62,7 @@ Wenn dir jemand im Internet (auf einem Discord-Server, in einem Forum, in YouTub
 
 `0xFFF` schaltet alle SIP-Schutzfunktionen auf einmal ab. Gewöhnliche Apps brauchen überhaupt kein gelockertes SIP. Seriöse Werkzeuge, die es brauchen, wie BridgePatcher, sagen dir genau, welche Schutzfunktionen sie lockern und warum. Malware verlangt es, weil sie mit abgeschaltetem SIP Systemdateien verändern, eigene Kernel-Erweiterungen laden und sich vor dir verstecken kann.
 
-Falls du es schon getan hast: Starte die App nicht, setze SIP im Tab „Security“ wieder auf den BridgePatcher-Standard, erstelle OpenCore neu und frag in den [Discussions](/de/discussions/) von BridgePatcher nach, wenn du unsicher bist, ob dein Mac betroffen ist.
+Falls du es schon getan hast: Starte die App nicht, setze SIP im Tab **Security** der OpenCore-Einstellungen wieder auf den BridgePatcher-Standard, erstelle OpenCore neu und frag in den [Discussions](/de/discussions/) von BridgePatcher nach, wenn du unsicher bist, ob dein Mac betroffen ist.
 
 :::
 
@@ -75,7 +75,7 @@ Die Anleitung im aufklappbaren Bereich unten erklärt, wie die SIP-Einstellungen
 
 ::: details SIP manuell konfigurieren (zum Aufklappen klicken)
 
-Die SIP-Einstellungen findest du im Tab „Security“, wie in den Bildern gezeigt. Um sie zu ändern, nimm hier die Änderungen vor, kehre ins Hauptmenü zurück und erstelle OpenCore über die erste Option neu.
+Die SIP-Einstellungen findest du, indem du im Hauptmenü auf **OpenCore** klickst und den Tab **Security** öffnest, wie in den Bildern gezeigt. Um sie zu ändern, nimm hier die Änderungen vor und klicke anschließend auf **Install OpenCore**, um OpenCore neu zu erstellen. Auf T2-Macs lässt sich SIP nicht anpassen.
 
 Wo SIP aktiviert werden kann, musst du es manuell aktivieren.
 
