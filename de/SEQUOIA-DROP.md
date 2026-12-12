@@ -18,6 +18,10 @@ BridgePatcher basiert auf Dortanias OpenCore Legacy Patcher. Versionsnummern wie
 * MacBookAir8,1 :       MacBook Air (2018)
 * MacBookAir8,2 :       MacBook Air (2019)
 
+::: warning Unter Sequoia nicht unterstützt
+BridgePatcher unterstützt diese beiden T2-Macs auch unter macOS Sequoia nicht. Sie werden nur unter macOS Tahoe unterstützt. Details findest du auf der [Seite zu macOS Tahoe](TAHOE-DROP.md).
+:::
+
 ## Aktueller Stand
 
 Dortanias OpenCore Legacy Patcher 2.0.0 unterstützt Sequoia auf den unten aufgeführten Modellen, einige Herausforderungen bleiben jedoch bestehen. Informationen dazu findest du weiter unten auf dieser Seite.
@@ -26,7 +30,7 @@ Dortanias OpenCore Legacy Patcher 2.0.0 unterstützt Sequoia auf den unten aufge
 
 *Banner: basiert auf der Dokumentation von Dortanias OpenCore Legacy Patcher, Modelle, Version und Symbol durch die von BridgePatcher ersetzt.*
 
-Die T2-bezogene AppleKeyStore-Panic, die die kürzlich fallen gelassenen MacBookAir8,x-Modelle (und andere nicht unterstützte T2-Macs) am Booten über OpenCorePkg gehindert hat, wurde in BridgePatcher behoben. Die T2-Unterstützung befindet sich aber noch im Alpha-Stadium: Die Installation wird noch nicht abgeschlossen. Den aktuellen Stand findest du unten unter [T2-Sicherheitschip](#t2-sicherheitschip).
+Die oben aufgeführten MacBookAir8,x-Modelle werden von BridgePatcher unter Sequoia nicht unterstützt. Nicht unterstützte T2-Macs werden nur unter macOS Tahoe unterstützt. Siehe unten unter [T2-Sicherheitschip](#t2-sicherheitschip).
 
 ## Nicht funktionierende Funktionen
 
@@ -67,9 +71,7 @@ Das Booten von T2-Macs wie der MacBookAir8,x-Reihe (2018/19) über OpenCorePkg e
 panic(cpu 0 caller 0xffffff801cd12509): "AppleSEPManager panic for "AppleKeyStore": sks request timeout" @AppleSEPManagerIntel.cpp:809
 ```
 
-**Diese Panic tritt nicht mehr auf.** BridgePatcher kommt auf nicht unterstützten T2-Macs inzwischen an den AppleKeyStore-Timeouts vorbei, sodass die Geräte in den Installer booten.
-
-Die T2-Unterstützung befindet sich jedoch noch im **Alpha**-Stadium. Inzwischen läuft auch die Installation vollständig durch, und nicht unterstützte T2-Macs starten bis zum Schreibtisch. Rechne mit Fehlern und fehlenden Funktionen, während an den verbleibenden Problemen weiter gearbeitet wird.
+BridgePatcher hat diese Panic behoben, allerdings nur für macOS Tahoe. **MacBookAir8,1 und MacBookAir8,2 werden von BridgePatcher unter Sequoia nicht unterstützt**: Nicht unterstützte T2-Macs werden nur unter Tahoe unterstützt, wo sich die T2-Unterstützung noch im **Alpha**-Stadium befindet. Den aktuellen Stand findest du auf der [Seite zu macOS Tahoe](TAHOE-DROP.md#t2-sicherheitschip).
 
 Wenn du beim Testen helfen oder Ergebnisse teilen möchtest, nutze bitte die [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
 
