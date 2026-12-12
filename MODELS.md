@@ -25,10 +25,10 @@ macOS 26 Tahoe natively supports only these Intel Macs: MacBook Pro (16-inch, 20
 * Mac mini (Late 2018)
 * iMac Pro (2017)
 
-::: danger Alpha: research is still ongoing
-Bringing macOS Tahoe to these T2 Macs is the main goal of BridgePatcher, and research is still ongoing. At the moment, the Tahoe installer stops with "Failed to install a software update" when sealing the root volume, so these models cannot run Tahoe yet.
+::: danger Alpha: Tahoe now reaches the desktop
+BridgePatcher can now install macOS Tahoe on these T2 Macs and boot it to the desktop. Bringing Tahoe to these Macs is still the main goal of BridgePatcher, and work continues on the remaining issues.
 
-We hope to have these Macs booting to the desktop soon. Until then, BridgePatcher is considered alpha software.
+Expect bugs and missing features. Until these Macs run Tahoe reliably, BridgePatcher is still considered alpha software.
 :::
 
 The below tables can be used to reference issues with a particular model, and see which OS would work best on your machine.
