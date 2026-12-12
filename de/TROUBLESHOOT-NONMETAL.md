@@ -8,7 +8,6 @@ Diese Seite richtet sich an Nutzer, die allgemein Probleme mit macOS Big Sur und
 * [Apps können keine Sonderberechtigungen erteilt werden (z. B. Kamerazugriff für Zoom)](#apps-konnen-keine-sonderberechtigungen-erteilt-werden-z-b-kamerazugriff-fur-zoom)
 * [Probleme mit den Apps Fotos und Karten](#probleme-mit-den-apps-fotos-und-karten)
 * [„Fertig“ lässt sich beim Bearbeiten eines Widgets in der Seitenleiste nicht drücken](#„fertig-lasst-sich-beim-bearbeiten-eines-widgets-in-der-seitenleiste-nicht-drucken)
-* [Safari-Erweiterungen lassen sich nicht erlauben](#safari-erweiterungen-lassen-sich-nicht-erlauben)
 
 
 ## Firefox und Thunderbird funktionieren nicht (HD 3000)
@@ -85,12 +84,3 @@ Wegen des Metal-Backends scheint die erweiterte Farbausgabe dieser Apps die Bedi
 ## „Fertig“ lässt sich beim Bearbeiten eines Widgets in der Seitenleiste nicht drücken
 
 Workaround: Drücke Tab, Tab und dann Shift-Tab oder nur Shift-Tab (ggf. mehrmals), bis die Schaltfläche „Fertig“ hervorgehoben ist. Drücke dann die Leertaste, um sie auszulösen – genau wie in jedem anderen Dialog mit einer hervorgehobenen Schaltfläche.
-
-
-## Safari-Erweiterungen lassen sich nicht erlauben
-
-Wegen eines Fehlers in den Legacy-Beschleunigungs-Patches können Safari-Erweiterungen nicht aktiviert werden.
-
-Mit folgendem Werkzeug lässt sich das Problem umgehen:
-
-* [Non-Metal Safari Extensions](https://github.com/moosethegoose2213/Non-Metal-Safari-Extensions/)

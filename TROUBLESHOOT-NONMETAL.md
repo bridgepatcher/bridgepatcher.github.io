@@ -8,7 +8,6 @@ The below page is for users experiencing issues with their overall usage of macO
 * [Unable to grant special permissions to apps (ie. Camera Access to Zoom)](#unable-to-grant-special-permissions-to-apps-ie-camera-access-to-zoom)
 * [Photos and Maps app issues](#photos-and-maps-app-issues)
 * [Cannot press "Done" when editing a Sidebar Widget](#cannot-press-done-when-editing-a-sidebar-widget)
-* [Unable to allow Safari Extensions](#unable-to-allow-safari-extensions)
 
 
 ## Broken Firefox and Thunderbird (HD 3000)
@@ -85,13 +84,3 @@ Due to the Metal Backend, the enhanced color output of these apps seems to heavi
 ## Cannot press "Done" when editing a Sidebar Widget
 
 Workaround: Press some combination of Tab, or Tab and then Shift-Tab, or just Shift-Tab until the "Done" button is highlighted. Then press spacebar to activate the button, the same as in any other dialog with a highlighted button halo.
-
-
-## Unable to allow Safari Extensions
-
-Due to a bug in the legacy acceleration patches, users won't be able to enable Safari Extensions.
-
-The following tool can be used to work-around this issue:
-
-* [Non-Metal Safari Extensions](https://github.com/moosethegoose2213/Non-Metal-Safari-Extensions/)
-
