@@ -6,7 +6,6 @@ import AnnouncementList from './components/AnnouncementList.vue'
 import AnnouncementPage from './components/AnnouncementPage.vue'
 import HomeAnnouncements from './components/HomeAnnouncements.vue'
 import NotifyButton from './components/NotifyButton.vue'
-import MarketShare from './components/MarketShare.vue'
 import { startNotifyChecks } from './notify'
 import './custom.css'
 
@@ -27,7 +26,6 @@ export default {
         app.component('AnnouncementPage', AnnouncementPage)
         app.component('HomeAnnouncements', HomeAnnouncements)
         app.component('NotifyButton', NotifyButton)
-        app.component('MarketShare', MarketShare)
     },
     setup() {
         const route = useRoute()

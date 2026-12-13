@@ -17,7 +17,6 @@
       "preview": "vitepress preview",
       "announcements": "python3 ./scripts/fetch_announcements.py",
       "download-link": "python3 ./scripts/fetch_download.py",
-      "marketshare": "python3 ./scripts/fetch_marketshare.py",
       "fix-lint": "run-script-os",
       "fix-lint:default": "(echo Attempting to fix lint... && markdownlint -c .markdownlint.json -p .markdownlintignore '**/*.md' -f && echo Fixed successfully, please commit.) || (echo Fix failed! && exit 1)",
       "fix-lint:win32": "(echo Attempting to fix lint... && markdownlint -c .markdownlint.json -p .markdownlintignore **/*.md -f && echo Fixed successfully, please commit.) || (echo Fix failed! && exit 1)",
