@@ -18,6 +18,7 @@ const titles = {
     "SONOMA-DROP": "macOS Sonoma",
     "VENTURA-DROP": "macOS Ventura",
     "MONTEREY-DROP": "macOS Monterey",
+    "MARKETSHARE": "OS market share",
     "UPDATE": "Updating",
     "UNINSTALL": "Uninstall",
     "PROCESS": "Background process",
@@ -51,6 +52,7 @@ const titlesDe = {
     "SONOMA-DROP": "macOS Sonoma",
     "VENTURA-DROP": "macOS Ventura",
     "MONTEREY-DROP": "macOS Monterey",
+    "MARKETSHARE": "Marktanteile der Betriebssysteme",
     "UPDATE": "Aktualisieren",
     "UNINSTALL": "Deinstallation",
     "PROCESS": "Hintergrundprozess",
@@ -385,7 +387,7 @@ export default defineConfig({
                     '/de/': [
                         groupDe('Einführung', ['START', 'MODELS', 'FAQ']),
                         groupDe('Installation', ['INSTALLER', 'BUILD', 'T2', 'BOOT', 'POST-INSTALL']),
-                        groupDe('macOS-Unterstützung', ['TAHOE-DROP', 'SEQUOIA-DROP', 'SONOMA-DROP', 'VENTURA-DROP', 'MONTEREY-DROP']),
+                        groupDe('macOS-Unterstützung', ['TAHOE-DROP', 'SEQUOIA-DROP', 'SONOMA-DROP', 'VENTURA-DROP', 'MONTEREY-DROP', 'MARKETSHARE']),
                         groupDe('Anwendung', ['UPDATE', 'UNINSTALL', 'PROCESS']),
                         groupDe('Fehlerbehebung', ['TROUBLESHOOT-APP', 'TROUBLESHOOT-MISC', 'TROUBLESHOOT-NONMETAL', 'TROUBLESHOOT-HARDWARE', 'DEBUG']),
                         groupDe('Sonstiges', ['TIMEMACHINE', 'ICNS', 'WINDOWS', 'UNIVERSALCONTROL']),
@@ -484,7 +486,7 @@ export default defineConfig({
             '/': [
                 group('Introduction', ['START', 'MODELS', 'FAQ']),
                 group('How to install', ['INSTALLER', 'BUILD', 'T2', 'BOOT', 'POST-INSTALL']),
-                group('macOS Support', ['TAHOE-DROP', 'SEQUOIA-DROP', 'SONOMA-DROP', 'VENTURA-DROP', 'MONTEREY-DROP']),
+                group('macOS Support', ['TAHOE-DROP', 'SEQUOIA-DROP', 'SONOMA-DROP', 'VENTURA-DROP', 'MONTEREY-DROP', 'MARKETSHARE']),
                 group('Application', ['UPDATE', 'UNINSTALL', 'PROCESS']),
                 group('Troubleshooting', ['TROUBLESHOOT-APP', 'TROUBLESHOOT-MISC', 'TROUBLESHOOT-NONMETAL', 'TROUBLESHOOT-HARDWARE', 'DEBUG']),
                 group('Misc', ['TIMEMACHINE', 'ICNS', 'WINDOWS', 'UNIVERSALCONTROL']),

@@ -165,6 +165,25 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # Last good StatCounter data, so the market share page keeps its numbers
+      # when StatCounter can't be reached. A new cache entry is saved per run
+      # (cache keys are immutable); restore-keys picks the newest one.
+      - name: Restore market share cache
+        if: steps.license.outputs.offline != 'true'
+        uses: actions/cache@v4
+        with:
+          path: .vitepress/marketshare.json
+          key: marketshare-${{ github.run_id }}
+          restore-keys: |
+            marketshare-
+
+      # Writes .vitepress/marketshare.json: desktop OS and macOS version market
+      # share from StatCounter Global Stats for the MARKETSHARE page. On failure
+      # the cached file is kept (or the page shows a "data unavailable" note).
+      - name: Fetch StatCounter market share
+        if: steps.license.outputs.offline != 'true'
+        run: python3 scripts/fetch_marketshare.py
+
       - name: Build with VitePress
         if: steps.license.outputs.offline != 'true'
         run: yarn run build
