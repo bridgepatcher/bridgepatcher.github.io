@@ -15,4 +15,8 @@ pinned ones first, then the newest. To comment or report a new problem, use GitH
 
 Want to be notified? Subscribe to the <a href="/issues.xml" target="_blank" rel="noreferrer">RSS feed</a>.
 
-<AnnouncementList kind="issues" />
+<script setup>
+import { data } from '../.vitepress/theme/issues.data'
+</script>
+
+<AnnouncementList :items="data" kind="issues" />

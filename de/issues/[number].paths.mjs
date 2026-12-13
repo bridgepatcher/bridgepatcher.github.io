@@ -1,4 +1,4 @@
-import { loadIssues } from '../../.vitepress/announcements'
+import { loadIssues } from '../../.vitepress/announcements.mjs'
 
 // German version (same data, German UI). One page per open issue: /de/issues/<issue number>.html
 export default {

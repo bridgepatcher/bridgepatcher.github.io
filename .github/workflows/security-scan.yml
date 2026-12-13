@@ -5,7 +5,7 @@ name: CI - Security Scan
 #
 # - dependencies: OSV-Scanner checks yarn.lock against the OSV database
 #   (GitHub Advisories, npm, ...). Vulnerable packages are raised to the
-#   nearest fixed version (scripts/security-fix.mjs), the site is test-built,
+#   nearest fixed version (scripts/security_fix.py), the site is test-built,
 #   and only if that build succeeds the fix is pushed to main and deployed.
 # - code-alerts: CodeQL itself runs through GitHub's default setup
 #   (Settings > Code security > CodeQL analysis), which scans every push to
@@ -48,7 +48,7 @@ jobs:
     permissions:
       contents: write    # push the fix to main
       actions: write     # start build-site.yml afterwards
-      discussions: read  # fetch-announcements.mjs during the test build
+      discussions: read  # fetch_announcements.py during the test build
     env:
       OSV_SCANNER_VERSION: v2.7.0
     steps:
@@ -94,7 +94,7 @@ jobs:
           }
 
           scan "$RUNNER_TEMP/osv.json"
-          if node scripts/security-fix.mjs "$RUNNER_TEMP/osv.json" > "$RUNNER_TEMP/found.md"; then
+          if python3 scripts/security_fix.py "$RUNNER_TEMP/osv.json" > "$RUNNER_TEMP/found.md"; then
             echo "## Dependencies: no known vulnerabilities" >> "$GITHUB_STEP_SUMMARY"
             echo "remaining=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -106,10 +106,10 @@ jobs:
 
           # Two passes: a fixed version can pull in another vulnerable package.
           for pass in 1 2; do
-            node scripts/security-fix.mjs "$RUNNER_TEMP/osv.json" --apply > "$RUNNER_TEMP/applied-$pass.md" || true
+            python3 scripts/security_fix.py "$RUNNER_TEMP/osv.json" --apply > "$RUNNER_TEMP/applied-$pass.md" || true
             yarn install --ignore-scripts --non-interactive
             scan "$RUNNER_TEMP/osv.json"
-            if node scripts/security-fix.mjs "$RUNNER_TEMP/osv.json" > "$RUNNER_TEMP/left.md"; then
+            if python3 scripts/security_fix.py "$RUNNER_TEMP/osv.json" > "$RUNNER_TEMP/left.md"; then
               break
             fi
           done
@@ -119,7 +119,7 @@ jobs:
             cat "$RUNNER_TEMP"/applied-*.md
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if node scripts/security-fix.mjs "$RUNNER_TEMP/osv.json" > "$RUNNER_TEMP/left.md"; then
+          if python3 scripts/security_fix.py "$RUNNER_TEMP/osv.json" > "$RUNNER_TEMP/left.md"; then
             echo "remaining=false" >> "$GITHUB_OUTPUT"
             echo "## All dependency vulnerabilities fixed" >> "$GITHUB_STEP_SUMMARY"
           else
@@ -148,7 +148,7 @@ jobs:
       # Same as in build-site.yml, so the test build sees the real content
       - name: Fetch announcements from GitHub Discussions
         if: steps.diff.outputs.changed == 'true'
-        run: node scripts/fetch-announcements.mjs
+        run: python3 scripts/fetch_announcements.py
         env:
           GITHUB_TOKEN: ${{ secrets.ANNOUNCEMENTS_TOKEN || github.token }}
           ANNOUNCEMENTS_CATEGORY: announcements

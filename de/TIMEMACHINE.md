@@ -32,7 +32,7 @@ Jetzt sollten dein Benutzerprofil, deine Programme und Einstellungen wiederherge
 
 
 1. Stelle bei der Ersteinrichtung (Systemassistent) das Backup nicht wieder her. Nimm stattdessen alle Einstellungen so vor, als würdest du neu anfangen.
-2. Sobald du den Schreibtisch erreichst, öffne die BridgePatcher-Anwendung und entferne die Root-Patches im Bereich „Post Install Volume Patches“.
+2. Sobald du den Schreibtisch erreichst, öffne die BridgePatcher-Anwendung und entferne die Root-Patches unter **macOS Configuration → Root Patching**.
 3. Starte deinen Mac neu.
    * Hinweis: Dein Mac wird sich mangels Grafiktreibern langsam anfühlen, und die Auflösung kann falsch sein. WLAN ist in den meisten Fällen ebenfalls nicht verfügbar – liegt dein Backup auf einem Netzlaufwerk, verwende Ethernet.
 4. Melde dich an und starte den Migrationsassistenten.

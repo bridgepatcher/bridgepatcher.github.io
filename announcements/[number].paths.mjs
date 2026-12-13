@@ -1,6 +1,6 @@
-import { loadAnnouncements } from '../../.vitepress/announcements'
+import { loadAnnouncements } from '../.vitepress/announcements.mjs'
 
-// German version (same data, German UI). One page per announcement: /de/announcements/<discussion number>.html
+// One page per announcement: /announcements/<discussion number>.html
 export default {
     paths() {
         return loadAnnouncements().map((announcement) => ({

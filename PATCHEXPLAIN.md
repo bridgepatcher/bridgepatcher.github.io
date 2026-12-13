@@ -153,7 +153,7 @@ Below is a rundown of the main logic that BridgePatcher uses to gain native supp
 
 :::
 
-## Injected Kext
+## Injected Kexts
 
 Below is an explanation of what Kexts BridgePatcher will inject into memory on boot-up.
 

@@ -196,7 +196,7 @@ UPSTREAM_NAME_OK_RE = re.compile(
     r"(?i)dortania|©|\(c\)\s*\d|copyright|contributors|mitwirkende"
     r"|OpenCore Legacy Patcher(?: and BridgePatcher)? Licen[sc]e|Lizenz von OpenCore Legacy Patcher"
     r"|\b(?:based on|fork of|forked from|derived from|basiert auf|Fork von|abgeleitet von)\b")
-OLD_NAME_EXT = (".md", ".markdown", ".html", ".htm", ".vue", ".mts", ".ts", ".js", ".json", ".webmanifest", ".xsl")
+OLD_NAME_EXT = (".md", ".markdown", ".html", ".htm", ".vue", ".mts", ".ts", ".mjs", ".js", ".json", ".webmanifest", ".xsl")
 # URLs and Markdown link/image targets are removed before the name rules below are matched:
 # Dortania's repo and file names (./images/OCLP-GUI-...png) keep their names.
 URL_RE = re.compile(r"https?://[^\s\"'<>)\]]+|\]\([^)\s]*\)|\bsrc=\"[^\"]*\"")
@@ -286,7 +286,7 @@ VIDEO_DISCLOSURE_RE = re.compile(
 # and every footer that has a "copyright" must also have a "message" that resolves to it (a string literal
 # or a const holding it). The homepage frontmatter "footer:" key is a VuePress leftover VitePress ignores.
 ACKNOWLEDGEMENT = "This product includes software developed by Dortania and OpenCore Legacy Patcher contributors."
-SITE_CONFIG = ".vitepress/config.mts"
+SITE_CONFIGS = (".vitepress/config.mjs", ".vitepress/config.mts")
 FOOTER_RE = re.compile(r"\bfooter\s*:\s*\{([^{}]*)\}")
 FOOTER_MESSAGE_RE = re.compile(r"\bmessage\s*:\s*(?:(['\"`])(.*?)\1|([A-Za-z_$][\w$]*))", re.S)
 CONST_RE = r"\b(?:const|let|var)\s+{}\s*(?::\s*\w+\s*)?=\s*(['\"`])(.*?)\1"
@@ -315,7 +315,7 @@ COMMUNITY_RE = re.compile(
 OWN_CHANNEL_RE = re.compile(
     r"(?i)github\.com/bridgepatcher/|(?:^|[\s(\"':])/(?:de/)?(?:discussions|issues|announcements)/")
 COMMUNITY_LINK_LINES = 3
-VOICE_EXT = (".md", ".markdown", ".html", ".htm", ".vue", ".mts", ".ts", ".js", ".json", ".webmanifest", ".xsl", ".yml")
+VOICE_EXT = (".md", ".markdown", ".html", ".htm", ".vue", ".mts", ".ts", ".mjs", ".js", ".json", ".webmanifest", ".xsl", ".yml")
 
 # Dortania's images used directly from their repo or website (e.g. the old README logo).
 HOTLINK_RE = re.compile(
@@ -1061,17 +1061,24 @@ def scan_artwork(head, add):
 
 def check_acknowledgement(head, add):
     """BSD condition 3: the site's footer must display Dortania's acknowledgement (see ACKNOWLEDGEMENT)."""
-    try:
-        text = git("show", f"{head}:{SITE_CONFIG}")
-    except subprocess.CalledProcessError:
-        add("violation", SITE_CONFIG, "Acknowledgement required by Dortania's licence not shown (BSD condition 3)",
-            [f"  {SITE_CONFIG} not found, so the footer can't be checked."])
+    site_config = None
+    text = None
+    for candidate in SITE_CONFIGS:
+        try:
+            text = git("show", f"{head}:{candidate}")
+            site_config = candidate
+            break
+        except subprocess.CalledProcessError:
+            continue
+    if text is None or site_config is None:
+        add("violation", SITE_CONFIGS[0], "Acknowledgement required by Dortania's licence not shown (BSD condition 3)",
+            [f"  None of {', '.join(SITE_CONFIGS)} found, so the footer can't be checked."])
         return
     want = " ".join(ACKNOWLEDGEMENT.split())
     problems = []
     footers = [m for m in FOOTER_RE.finditer(text) if re.search(r"\bcopyright\s*:", m.group(1))]
     if want not in " ".join(text.split()):
-        problems.append(f"  The sentence isn't in {SITE_CONFIG} at all.")
+        problems.append(f"  The sentence isn't in {site_config} at all.")
     if not footers:
         problems.append("  No footer with a copyright line found.")
     for m in footers:
@@ -1086,7 +1093,7 @@ def check_acknowledgement(head, add):
         if value is None or want not in " ".join(value.split()):
             problems.append(f"  line {line}: footer without the acknowledgement as its message")
     if problems:
-        add("violation", SITE_CONFIG, "Acknowledgement required by Dortania's licence not shown (BSD condition 3)",
+        add("violation", site_config, "Acknowledgement required by Dortania's licence not shown (BSD condition 3)",
             problems + ["  This site mentions the patcher's features, so it is advertising material: every footer",
                         f"  must show, word for word: \"{ACKNOWLEDGEMENT}\"",
                         "  e.g. footer: { message: ACKNOWLEDGEMENT, copyright: COPYRIGHT }."])

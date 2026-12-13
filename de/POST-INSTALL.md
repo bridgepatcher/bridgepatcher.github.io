@@ -79,7 +79,7 @@ Die SIP-Einstellungen findest du, indem du im Hauptmenü auf **OpenCore** klicks
 
 Wo SIP aktiviert werden kann, musst du es manuell aktivieren.
 
-Am einfachsten prüfst du im Bereich „Post Install Root Patch“, ob du SIP vollständig aktivieren kannst: Wenn dort steht, dass dein System keine Patches benötigt (oder du die Patches nicht installierst, z. B. weil du auf einem Mac Pro mit aufgerüsteter GPU unter Monterey kein WLAN brauchst), kannst du davon ausgehen, dass vollständiges SIP aktiviert werden kann.
+Am einfachsten prüfst du unter **macOS Configuration → Root Patching**, ob du SIP vollständig aktivieren kannst: Wenn dort steht, dass dein System keine Patches benötigt (oder du die Patches nicht installierst, z. B. weil du auf einem Mac Pro mit aufgerüsteter GPU unter Monterey kein WLAN brauchst), kannst du davon ausgehen, dass vollständiges SIP aktiviert werden kann.
 
 **Ventura und neuer**
 
@@ -100,6 +100,10 @@ Nicht-Metal-Systeme benötigen weiterhin gelockertes SIP.
 
 ## Post-Install-Volume-Patches anwenden
 
+::: tip T2-Macs unter macOS Tahoe
+Nicht unterstützte T2-Macs, bei denen WLAN, Grafik und T2-Audio bereits mit den eingebauten Tahoe-Treibern funktionieren (etwa `BCM4364`-Modelle wie `MacBookPro15,1` / `15,2` und `Macmini8,1`, oder `MacBookAir8,1` / `8,2` mit `--stage_t2_wifi_firmware`), benötigen **kein** Post-Install-Root-Patching. So bleibt das signierte System-Volume (SSV) versiegelt. Details siehe [macOS Tahoe: T2-Sicherheitschip](TAHOE-DROP.md#t2-sicherheitschip).
+:::
+
 Post-Install-Volume-Patches, manchmal auch Root-Patches genannt, sind Patches, die auf dem Laufwerk installiert werden müssen, damit einige ältere Macs ihre Funktionen zurückerhalten.
 
 Dazu gehören zum Beispiel:
@@ -116,7 +120,7 @@ BridgePatcher patcht dein System automatisch, wenn der USB-Installationsstick mi
 
 **Root-Patches werden durch macOS-Updates entfernt und müssen nach jedem Update erneut installiert werden.** BridgePatcher fordert dich nach macOS-Updates oder immer dann, wenn keine Patches auf dem System erkannt werden, zur Installation auf. Du kannst künftige Updates auch über den USB-Installer installieren; dabei greift das automatische Patchen, und du sparst dir das manuelle Patchen, das beim Aktualisieren über die Systemeinstellungen nötig ist.
 
-Im Post-Install-Menü siehst du, ob die passenden Patches installiert sind, einschließlich Datum und Version, mit der das System gepatcht wurde.
+Unter **macOS Configuration → Root Patching** siehst du, ob die passenden Patches installiert sind, einschließlich Datum und Version, mit der das System gepatcht wurde.
 
 ::: warning Wichtig
 

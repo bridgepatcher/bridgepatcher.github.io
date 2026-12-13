@@ -26,16 +26,15 @@ Due to limitations with Apple's `createinstallmedia` tool used for installer cre
 * **High Sierra 10.13** to make installers for macOS Sonoma and Sequoia.
 * **Catalina 10.15** to make installers for macOS Tahoe.
 
-The patcher is designed to target **macOS Big Sur 11.x to macOS Sequoia 26.x**.
+The patcher is designed to target **macOS Big Sur 11.x to macOS Tahoe 26.x**.
 
 ## Application versioning
 
-This patcher's versioning number looks like this:
+Release tags stay purely numeric so the built-in updater can compare versions reliably, while the human-readable name (alpha, beta, or stable) comes from `CHANGELOG.md`:
 
-4.0.0 - the latest big version
-everything after the last zero, is the build version of the patcher
-4.0.0.190001 means 4.0.0 alpha 19.1
-If you see something like 19.1.1, it's a small bug fix or a security update mostly.
+* `4.0.0` is the major release line.
+* The numeric build segment after it orders pre-releases monotonically (for example, `4.0.0.2001000` is displayed as `4.0.0 beta 1 (4.0.0.2001000)`, and earlier builds such as `4.0.0.2000006.2` map to `4.0.0 alpha 20.6.2`).
+* Extra trailing segments typically indicate small bug fixes or security updates.
 
 ## How do I make sure I'm all up to date?
 

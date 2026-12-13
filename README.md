@@ -17,15 +17,19 @@ hero:
     # Direct download of the newest release that has BridgePatcher.pkg, so it
     # also works in old Safari versions that can't render github.com pages.
     # At build time this link is replaced by the newest release that still has
-    # the .pkg (scripts/fetch-download.mjs), since /releases/latest/download/
+    # the .pkg (scripts/fetch_download.py), since /releases/latest/download/
     # 404s while the newest release has none.
     - theme: alt
       text: Download latest version
       link: https://github.com/bridgepatcher/BridgePatcher/releases/latest/download/BridgePatcher.pkg
 
 features:
+  - title: T2 & macOS Tahoe support
+    details: "Built to bring macOS 26 Tahoe to dropped Intel and Apple T2 Macs without modifying firmware, keeping the Signed System Volume sealed where native drivers apply."
+    link: /TAHOE-DROP
+    linkText: View Tahoe status
   - title: Near-native OTA updates
-    details: "Install updates from System Settings, with just couple more additional steps compared to native."
+    details: "Install updates from System Settings, with just a couple of additional steps compared to native."
   - title: Zero firmware patching
     details: "Using the capabilities of the OpenCore boot manager, our protocol upgrades are done in memory and are never permanent."
   - title: Supporting more hardware

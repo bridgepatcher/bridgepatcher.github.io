@@ -11,11 +11,11 @@ When you open the app, it checks for a newer version. If an update is detected, 
 
 [You can also manually download the latest release here.](https://github.com/bridgepatcher/BridgePatcher/releases)
 
-After the update, the application asks if you want to update OpenCore and root patches. 
+After the app updates, BridgePatcher updates OpenCore automatically by default and notifies you once the EFI partition has been updated (restart your Mac for the updated OpenCore to take effect), and only asks before restarting for root patches. You can turn off automatic OpenCore or root patch updates in `Settings -> App` (*Turn Off Auto OpenCore Updates* / *Turn Off Auto Root Patch Updates*).
 
-* If you do not need to change any settings, click "Yes" on the patch update question and follow the procedure to update OpenCore and root patches automatically.
-   * If you do want to change settings, select "No" and do your settings.
-   * In case you selected "No", you will have to manually build and install OpenCore and then manually install new root patches to ensure you're running on the latest OpenCore with your settings and the fixes for on-disk patches. However, some updates are only security fixes and then if you install a security-only update, then rebuilding OpenCore will likely change nothing.
+* When automatic patch updates are turned off, the app asks whether you want to update OpenCore and root patches:
+  * If you do not need to change any settings, click "Yes" and follow the prompt to update OpenCore and root patches.
+  * If you want to change settings first, select "No", adjust your settings, then manually rebuild OpenCore (**OpenCore → Install OpenCore**) and install root patches (**macOS Configuration → Root Patching**). Some updates are security-only fixes where rebuilding OpenCore may not change anything.
 
 
 | Update available (with auto updates turned off) | App update success, patch update question |
@@ -27,7 +27,7 @@ After the update, the application asks if you want to update OpenCore and root p
 
 To check what version of OpenCore bootloader and the Patcher you're currently running, open the BridgePatcher application and navigate to `Settings -> Statistics` and look for "Booted Information". Alternatively you can check the version from Terminal using the following commands.
 
-Check the status and version of root patches from `Post Install Volume Patch` section in the main menu.
+Check the status and version of root patches under `macOS Configuration -> Root Patching`.
 
 ```bash
 # OpenCore Version

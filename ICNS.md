@@ -6,7 +6,7 @@ For users who want to customize their setup to be more personal, OpenCore does a
 * [Custom Mac Boot Picker icons](#custom-mac-boot-picker-icons)
 * [Installing updated icons](#installing-updated-icons)
 
-# Custom OpenCore icons
+## Custom OpenCore icons
 
 To generate custom OpenCore icons, you'll need the following:
 
@@ -48,7 +48,7 @@ Once done, you'll see your custom icon generated in `icnspack`'s folder:
 
 *Screenshot: Dortania's OpenCore Legacy Patcher documentation, with folder and user names changed.*
 
-# Custom Mac Boot Picker icons
+## Custom Mac Boot Picker icons
 
 Custom boot picker icons are much more complicated on Legacy Macs. On late 2013+ Macs, the [Custom OpenCore icons](#custom-opencore-icons) method will work just fine. However, on many 2012 and older Macs, the icons generated will be incompatible with the firmware.
 
@@ -76,9 +76,9 @@ Now run the app and simply drag the images to each section as so:
 
 Now save and export the new icns file.
 
-# Installing updated icons
+## Installing updated icons
 
-To install, please ensure that Vault was disabled when you built OpenCore. If you're unsure, simply rebuild OpenCore with the Patcher setting "Vault" set to false.
+To install, please ensure that OpenCore Vaulting was disabled when you built OpenCore. If you're unsure, open **OpenCore → General**, make sure **OpenCore Vaulting** is unchecked, and rebuild OpenCore.
 
 * <span style="color:red"> Warning</span>: Editing your OpenCore EFI incorrectly can result in a bricked install. Please ensure you have a natively supported version of macOS installed to boot into in case of issues.
 

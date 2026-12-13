@@ -128,4 +128,6 @@ Falls dein Mac nach dem ersten Neustart immer wieder zum Anfang der Einrichtung 
 :::
 
 
-# Sobald macOS installiert ist und bootet, geht es weiter mit [Nach der Installation](./POST-INSTALL.md)
+::: tip Nächster Schritt
+Sobald macOS installiert ist und bootet, geht es weiter mit [Nach der Installation](./POST-INSTALL.md).
+:::

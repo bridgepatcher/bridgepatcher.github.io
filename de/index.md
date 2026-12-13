@@ -20,6 +20,10 @@ hero:
       link: https://github.com/bridgepatcher/BridgePatcher/releases/latest/download/BridgePatcher.pkg
 
 features:
+  - title: T2- & macOS-Tahoe-Unterstützung
+    details: "Entwickelt, um macOS 26 Tahoe auf nicht mehr unterstützte Intel- und Apple-T2-Macs zu bringen – ohne Firmware-Änderungen und mit versiegeltem System-Volume, wo native Treiber funktionieren."
+    link: /de/TAHOE-DROP
+    linkText: Tahoe-Status ansehen
   - title: Nahezu native OTA-Updates
     details: "Installiere Updates über die Systemeinstellungen – mit nur ein paar zusätzlichen Schritten im Vergleich zu einem nativ unterstützten Mac."
   - title: Kein Patchen der Firmware

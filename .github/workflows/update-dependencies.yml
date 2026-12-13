@@ -35,7 +35,7 @@ jobs:
     permissions:
       contents: write    # push the update commit to main
       actions: write     # start build-site.yml afterwards
-      discussions: read  # fetch-announcements.mjs during the test build
+      discussions: read  # fetch_announcements.py during the test build
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -145,7 +145,7 @@ jobs:
       # Same as in build-site.yml, so the test build sees the real content
       - name: Fetch announcements from GitHub Discussions
         if: steps.diff.outputs.changed == 'true'
-        run: node scripts/fetch-announcements.mjs
+        run: python3 scripts/fetch_announcements.py
         env:
           GITHUB_TOKEN: ${{ secrets.ANNOUNCEMENTS_TOKEN || github.token }}
           ANNOUNCEMENTS_CATEGORY: announcements

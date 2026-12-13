@@ -1,18 +1,17 @@
-<script setup lang="ts">
+<script setup>
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import type { Announcement } from '../../announcements'
 import { formatDate } from '../formatDate'
-import { useStrings, type Kind } from '../i18n'
+import { useStrings } from '../i18n'
 
-// Filled in by announcements/, discussions/ and issues/[number].paths.mts
+// Filled in by announcements/, discussions/ and issues/[number].paths.mjs
 const { params } = useData()
-const a = computed(() => params.value as unknown as Announcement & { kind?: string })
+const a = computed(() => params.value || {})
 const isIssue = computed(() => a.value.kind === 'issues')
 const isDiscussion = computed(() => a.value.kind === 'discussions')
 
 const t = useStrings()
-const kind = computed<Kind>(() => (isIssue.value ? 'issues' : isDiscussion.value ? 'discussions' : 'announcements'))
+const kind = computed(() => (isIssue.value ? 'issues' : isDiscussion.value ? 'discussions' : 'announcements'))
 const commentsLabel = computed(() => t.value.commentCount(a.value.comments))
 </script>
 

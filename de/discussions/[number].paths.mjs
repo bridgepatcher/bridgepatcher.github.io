@@ -1,6 +1,6 @@
-import { loadDiscussions } from '../.vitepress/announcements'
+import { loadDiscussions } from '../../.vitepress/announcements.mjs'
 
-// One page per open discussion: /discussions/<discussion number>.html
+// German version (same data, German UI). One page per open discussion: /de/discussions/<discussion number>.html
 export default {
     paths() {
         return loadDiscussions().map((discussion) => ({
