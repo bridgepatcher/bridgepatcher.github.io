@@ -18,6 +18,10 @@ Questions, ideas and everything else from the community are under [Discussions](
 Want to be notified? Subscribe to the <a href="/announcements.xml" target="_blank" rel="noreferrer">RSS feed</a>
 or turn on browser notifications:
 
+<script setup>
+import { data } from '../.vitepress/theme/announcements.data'
+</script>
+
 <NotifyButton />
 
-<AnnouncementList />
+<AnnouncementList :items="data" />

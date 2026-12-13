@@ -6,5 +6,5 @@ prev: false
 next: false
 ---
 
-<!-- Generated from GitHub Discussions, see scripts/fetch-announcements.mjs -->
+<!-- Generated from GitHub Discussions, see scripts/fetch_announcements.py -->
 <AnnouncementPage />

@@ -2,14 +2,16 @@
 //
 // The site is static (GitHub Pages), so nothing can push to the browser.
 // Instead this service worker compares /notify.json (written by
-// scripts/fetch-announcements.mjs on every hourly build) with the
+// scripts/fetch_announcements.py on every hourly build) with the
 // announcements it has already seen and shows a notification for each new one.
 // It checks whenever a page of the site is open and, where the browser
 // supports Periodic Background Sync (Chrome/Edge with the site installed as an
 // app), also in the background. It does not intercept any requests.
-const STATE_CACHE = 'oclp-t2-notify'
+const STATE_CACHE = 'bridgepatcher-notify'
+const LEGACY_STATE_CACHE = 'oclp-t2-notify'
 const STATE_URL = '/__notify-state'
-const SYNC_TAG = 'oclp-t2-announcements'
+const SYNC_TAG = 'bridgepatcher-announcements'
+const LEGACY_SYNC_TAG = 'oclp-t2-announcements'
 const MAX_AT_ONCE = 3
 
 const TEXT = {
@@ -24,7 +26,13 @@ async function loadState() {
   try {
     const cache = await caches.open(STATE_CACHE)
     const res = await cache.match(STATE_URL)
-    return res ? await res.json() : null
+    if (res) return await res.json()
+    if (await caches.has(LEGACY_STATE_CACHE)) {
+      const legacy = await caches.open(LEGACY_STATE_CACHE)
+      const legacyRes = await legacy.match(STATE_URL)
+      if (legacyRes) return await legacyRes.json()
+    }
+    return null
   } catch {
     return null
   }
@@ -35,6 +43,7 @@ async function saveState(state) {
   await cache.put(STATE_URL, new Response(JSON.stringify(state), {
     headers: { 'Content-Type': 'application/json' },
   }))
+  await caches.delete(LEGACY_STATE_CACHE)
 }
 
 async function fetchLatest() {
@@ -54,6 +63,23 @@ async function enable(lang) {
 
 async function disable() {
   await caches.delete(STATE_CACHE)
+  await caches.delete(LEGACY_STATE_CACHE)
+}
+
+const PAIR_WINDOW_MS = 48 * 60 * 60 * 1000
+
+function filterForLang(items, lang) {
+  if (lang === 'en') return items.filter((a) => a.lang !== 'de')
+  const deTimes = items
+    .filter((a) => a.lang === 'de')
+    .map((a) => Date.parse(a.createdAt))
+    .filter((t) => !Number.isNaN(t))
+  return items.filter((a) => {
+    if (a.lang === 'de') return true
+    const ts = Date.parse(a.createdAt)
+    if (Number.isNaN(ts)) return true
+    return !deTimes.some((deTs) => Math.abs(ts - deTs) <= PAIR_WINDOW_MS)
+  })
 }
 
 async function check(lang) {
@@ -62,7 +88,7 @@ async function check(lang) {
   if (lang) state.lang = normLang(lang)
   const items = await fetchLatest() // newest first
   const seen = new Set(state.seen)
-  const fresh = items.filter((a) => !seen.has(a.number))
+  const fresh = filterForLang(items, state.lang).filter((a) => !seen.has(a.number))
   const t = TEXT[state.lang] ?? TEXT.en
   // At most a few at once (e.g. after a long time offline), oldest first.
   for (const a of fresh.slice(0, MAX_AT_ONCE).reverse()) {
@@ -78,7 +104,7 @@ async function check(lang) {
 }
 
 self.addEventListener('periodicsync', (event) => {
-  if (event.tag === SYNC_TAG) event.waitUntil(check())
+  if (event.tag === SYNC_TAG || event.tag === LEGACY_SYNC_TAG) event.waitUntil(check())
 })
 
 self.addEventListener('message', (event) => {

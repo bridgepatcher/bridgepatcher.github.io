@@ -20,6 +20,10 @@ Die Beiträge selbst werden so angezeigt, wie sie auf GitHub verfasst wurden (me
 Möchtest du benachrichtigt werden? Abonniere den <a href="/announcements.xml" target="_blank" rel="noreferrer">RSS-Feed</a>
 oder aktiviere Browser-Benachrichtigungen:
 
+<script setup>
+import { data } from '../../.vitepress/theme/announcements.data'
+</script>
+
 <NotifyButton />
 
-<AnnouncementList />
+<AnnouncementList :items="data" />

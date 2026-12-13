@@ -1,5 +1,5 @@
 // UI strings of the custom components (announcement lists and pages) per
-// locale. The keys match the `locales` in .vitepress/config.mts: "root" is
+// locale. The keys match the `locales` in .vitepress/config.mjs: "root" is
 // English, "de" is German. Mirrored GitHub content itself is not translated.
 import { computed } from 'vue'
 import { useData } from 'vitepress'
@@ -23,7 +23,7 @@ const strings = {
         by: 'by',
         edited: 'edited',
         comments: 'Comments',
-        commentCount: (n: number) => (n === 0 ? 'No comments yet' : n === 1 ? '1 comment' : `${n} comments`),
+        commentCount: (n) => (n === 0 ? 'No comments yet' : n === 1 ? '1 comment' : `${n} comments`),
         onGitHub: {
             announcements: 'Discuss this announcement on GitHub',
             discussions: 'Join this discussion on GitHub',
@@ -31,7 +31,9 @@ const strings = {
         },
         latestAnnouncements: 'Latest announcements',
         allAnnouncements: 'All announcements →',
-        lang: 'en' as const,
+        showAllLanguages: (hidden) => `Show all languages (${hidden} more)`,
+        showLocaleOnly: 'Show English only',
+        lang: 'en',
         notify: {
             enable: 'Get browser notifications',
             hintOff: 'Your browser shows a notification when a new announcement is posted. No account and no tracking, and you can turn it off at any time.',
@@ -63,7 +65,7 @@ const strings = {
         by: 'von',
         edited: 'bearbeitet',
         comments: 'Kommentare',
-        commentCount: (n: number) => (n === 0 ? 'Noch keine Kommentare' : n === 1 ? '1 Kommentar' : `${n} Kommentare`),
+        commentCount: (n) => (n === 0 ? 'Noch keine Kommentare' : n === 1 ? '1 Kommentar' : `${n} Kommentare`),
         onGitHub: {
             announcements: 'Diese Ankündigung auf GitHub diskutieren',
             discussions: 'An dieser Diskussion auf GitHub teilnehmen',
@@ -71,7 +73,9 @@ const strings = {
         },
         latestAnnouncements: 'Neueste Ankündigungen',
         allAnnouncements: 'Alle Ankündigungen →',
-        lang: 'de' as const,
+        showAllLanguages: (hidden) => `Alle Sprachen anzeigen (${hidden} weitere)`,
+        showLocaleOnly: 'Nur passende Sprache anzeigen',
+        lang: 'de',
         notify: {
             enable: 'Browser-Benachrichtigungen erhalten',
             hintOff: 'Dein Browser zeigt eine Benachrichtigung, sobald eine neue Ankündigung veröffentlicht wird. Ohne Konto und ohne Tracking, jederzeit abschaltbar.',
@@ -87,9 +91,7 @@ const strings = {
     },
 }
 
-export type Kind = 'announcements' | 'discussions' | 'issues'
-
 export function useStrings() {
     const { localeIndex } = useData()
-    return computed(() => strings[localeIndex.value as keyof typeof strings] ?? strings.root)
+    return computed(() => strings[localeIndex.value] ?? strings.root)
 }

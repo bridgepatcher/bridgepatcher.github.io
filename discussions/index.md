@@ -17,4 +17,8 @@ pinned ones first, then the newest. Official news from the maintainers is under
 
 Want to be notified? Subscribe to the <a href="/discussions.xml" target="_blank" rel="noreferrer">RSS feed</a>.
 
-<AnnouncementList kind="discussions" />
+<script setup>
+import { data } from '../.vitepress/theme/discussions.data'
+</script>
+
+<AnnouncementList :items="data" kind="discussions" />

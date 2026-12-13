@@ -85,7 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           BRANCH=$(gh api "repos/$UPSTREAM_REPO" --jq .default_branch)
-          git fetch --no-tags "https://github.com/$UPSTREAM_REPO.git" "+refs/heads/$BRANCH:refs/remotes/upstream/$BRANCH"
+          git fetch --depth=1 --no-tags "https://github.com/$UPSTREAM_REPO.git" "+refs/heads/$BRANCH:refs/remotes/upstream/$BRANCH"
           python3 .github/scripts/license_guard.py "upstream/$BRANCH:docs..HEAD" > /dev/null
           V=$(grep -m1 '^violations=' "$GITHUB_OUTPUT" | cut -d= -f2)
           if [ -n "${V:-}" ] && [ "$V" != "0" ]; then
@@ -151,7 +151,7 @@ jobs:
       # otherwise the job's own token.
       - name: Fetch announcements from GitHub Discussions
         if: steps.license.outputs.offline != 'true'
-        run: node scripts/fetch-announcements.mjs
+        run: python3 scripts/fetch_announcements.py
         env:
           GITHUB_TOKEN: ${{ secrets.ANNOUNCEMENTS_TOKEN || github.token }}
           ANNOUNCEMENTS_CATEGORY: announcements
@@ -161,7 +161,7 @@ jobs:
       # /releases/latest/download/ if the releases can't be read).
       - name: Resolve download link
         if: steps.license.outputs.offline != 'true'
-        run: node scripts/fetch-download.mjs
+        run: python3 scripts/fetch_download.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

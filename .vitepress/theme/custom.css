@@ -26,11 +26,70 @@
     z-index: 100;
 }
 
+/* Keep wide documentation tables (MODELS.md, screenshot comparisons) readable
+   on narrow screens via horizontal scroll instead of squishing columns into
+   1-word-per-line vertical strips. */
+.vp-doc table {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+    .vp-doc table {
+        font-size: 13.5px;
+    }
+
+    .vp-doc th,
+    .vp-doc td {
+        padding: 8px 10px;
+        vertical-align: top;
+    }
+
+    .vp-doc th:first-child,
+    .vp-doc td:first-child {
+        min-width: 150px;
+    }
+
+    .vp-doc th:nth-child(2):not(:last-child),
+    .vp-doc td:nth-child(2):not(:last-child) {
+        min-width: 145px;
+    }
+
+    .vp-doc th:last-child,
+    .vp-doc td:last-child {
+        min-width: 240px;
+    }
+
+    .vp-doc td:has(img) {
+        min-width: 240px;
+    }
+}
+
 /* Announcements (mirrored from GitHub Discussions) */
 .announcement-list {
     display: grid;
     gap: 12px;
     margin-top: 16px;
+}
+
+.announcement-filter-bar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.announcement-filter-toggle {
+    padding: 4px 12px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 6px;
+    background-color: var(--vp-c-bg-soft);
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.announcement-filter-toggle:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-text-1);
 }
 
 .vp-doc a.announcement-card,
@@ -227,9 +286,10 @@ a.announcement-button:hover {
 
 /* Opt-in browser notifications (components/NotifyButton.vue) */
 .notify-box {
-    margin: 16px 0 24px;
-    padding: 16px 20px;
-    border-radius: 8px;
+    margin: 12px 0 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 10px;
     background-color: var(--vp-c-bg-soft);
 }
 
@@ -283,7 +343,14 @@ a.announcement-button:hover {
     cursor: default;
 }
 
+.notify-icon {
+    flex-shrink: 0;
+}
+
 .notify-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-weight: 600;
 }
 
@@ -364,8 +431,8 @@ svg.t2-fig .term {
 
 /* Homepage direct download of the macOS .pkg (README.md / de/index.md):
    hidden on Windows, Android, iOS, iPadOS and watchOS, where the class is set by HIDE_MAC_DOWNLOAD
-   in config.mts. Matched by the file name, since the link points either to
-   /releases/latest/download/ or to a specific release (see fetch-download.mjs). The :has() rule also removes the empty gap; the second rule
+   in config.mjs. Matched by the file name, since the link points either to
+   /releases/latest/download/ or to a specific release (see fetch_download.py). The :has() rule also removes the empty gap; the second rule
    is the fallback for browsers without :has(). */
 html.hide-mac-download .VPHero .action:has(a[href$="/BridgePatcher.pkg"]),
 html.hide-mac-download .VPHero a[href$="/BridgePatcher.pkg"] {

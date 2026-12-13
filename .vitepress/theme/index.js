@@ -9,12 +9,13 @@ import NotifyButton from './components/NotifyButton.vue'
 import { startNotifyChecks } from './notify'
 import './custom.css'
 
-// Same key as the language redirect script in .vitepress/config.mts.
-const LANG_KEY = 'oclp-t2-lang'
+// Same keys as the language redirect script in .vitepress/config.mjs.
+const LANG_KEY = 'bridgepatcher-lang'
+const LEGACY_LANG_KEY = 'oclp-t2-lang'
 
 // Pages that exist in English and German: the guide pages plus the mirrored
 // announcements, discussions and issues (German UI, original text).
-const isTranslatedPage = (path: string) =>
+const isTranslatedPage = (path) =>
     /^\/(de\/)?([A-Za-z0-9-]+(\.html)?)?$/.test(path)
     || /^\/(de\/)?(announcements|discussions|issues)\//.test(path)
 
@@ -38,6 +39,7 @@ export default {
             if (!inBrowser || !isTranslatedPage(route.path)) return
             try {
                 localStorage.setItem(LANG_KEY, route.path.startsWith('/de/') ? 'de' : 'en')
+                localStorage.removeItem(LEGACY_LANG_KEY)
             } catch {
                 // Storage can be unavailable (private mode); nothing to remember then.
             }
@@ -45,7 +47,7 @@ export default {
         onMounted(() => {
             initZoom()
             rememberLanguage()
-            // Opt-in browser notifications (see notify.ts): check for new
+            // Opt-in browser notifications (see notify.js): check for new
             // announcements while the site is open.
             startNotifyChecks(() => (route.path.startsWith('/de/') ? 'de' : 'en'))
         })

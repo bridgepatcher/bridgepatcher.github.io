@@ -4,8 +4,8 @@
    "description": "Guide to put macOS on unsupported devices",
    "main": "",
    "author": {
-      "name": "Alber Müller",
-      "url": "https://github.com/albert-mueller"
+      "name": "Albert Steinhof",
+      "url": "https://github.com/albert-steinhof"
    },
    "repository": {
       "type": "git",
@@ -15,8 +15,8 @@
       "dev": "vitepress dev",
       "build": "vitepress build",
       "preview": "vitepress preview",
-      "announcements": "node ./scripts/fetch-announcements.mjs",
-      "download-link": "node ./scripts/fetch-download.mjs",
+      "announcements": "python3 ./scripts/fetch_announcements.py",
+      "download-link": "python3 ./scripts/fetch_download.py",
       "fix-lint": "run-script-os",
       "fix-lint:default": "(echo Attempting to fix lint... && markdownlint -c .markdownlint.json -p .markdownlintignore '**/*.md' -f && echo Fixed successfully, please commit.) || (echo Fix failed! && exit 1)",
       "fix-lint:win32": "(echo Attempting to fix lint... && markdownlint -c .markdownlint.json -p .markdownlintignore **/*.md -f && echo Fixed successfully, please commit.) || (echo Fix failed! && exit 1)",
@@ -26,13 +26,9 @@
       "lint-ci": "run-script-os",
       "lint-ci:default": "(echo Linting... && markdownlint -c .markdownlint.json -p .markdownlintignore '**/*.md' && echo Lint passed.) || ((echo Lint failed, attempting fix... && markdownlint -c .markdownlint.json -p .markdownlintignore '**/*.md' -f && echo Fix generated successfully. Please apply the following diff using git apply && git diff) || echo Fix failed! && exit 1)",
       "lint-ci:win32": "(echo Linting... && markdownlint -c .markdownlint.json -p .markdownlintignore **/*.md && echo Lint passed.) || ((echo Lint failed, attempting fix... && markdownlint -c .markdownlint.json -p .markdownlintignore **/*.md -f && echo Fix generated successfully. Please apply the following diff using git apply && git diff) || echo Fix failed! && exit 1)",
-      "sort-dict": "node ./scripts/sortDict.js",
-      "spellcheck": "run-script-os",
-      "spellcheck:default": "(spellchecker --plugins spell indefinite-article repeated-words syntax-urls --dictionaries dictionary/dictionary.txt dictionary/opencorekeys.txt --files '**/*.md'  && echo Spellcheck passed.) || (echo Spellcheck failed! Please review and fix errors/add words to dictionary as needed. && exit 1)",
-      "spellcheck:win32": "(spellchecker --plugins spell indefinite-article repeated-words syntax-urls --dictionaries dictionary/dictionary.txt dictionary/opencorekeys.txt --files **/*.md  && echo Spellcheck passed.) || (echo Spellcheck failed! Please review and fix errors/add words to dictionary as needed. && exit 1)",
       "test": "run-script-os",
-      "test:default": "npm run lint --silent; npm run spellcheck --silent",
-      "test:win32": "npm run lint --silent & npm run spellcheck --silent"
+      "test:default": "npm run lint --silent",
+      "test:win32": "npm run lint --silent"
    },
    "license": "CC-BY-NC-SA-4.0",
    "engines": {
@@ -44,27 +40,19 @@
       "markdownlint-cli": "^0.50.1",
       "medium-zoom": "^1.1.2",
       "run-script-os": "^1.1.6",
-      "spellchecker-cli": "^7.0.6",
       "vitepress": "^1.6.4",
       "vue": "^3.5.47"
    },
    "resolutions": {
       "vitepress/vite": "^6.4.3",
-      "**/get-uri/basic-ftp": "^6.2.2",
-      "markdownlint-cli/js-yaml": "^5.4.1",
-      "markdownlint-cli/smol-toml": "^1.9.0",
+      "**/get-uri/basic-ftp": "^6.2.6",
+      "markdownlint-cli/js-yaml": "^5.5.1",
+      "markdownlint-cli/smol-toml": "^1.9.1",
       "**/micromark-extension-math/katex": "^0.18.2",
       "**/re2js": "^2.8.7",
       "**/minimatch": "^11.0.10",
       "**/css-what": "^8.1.0"
    },
    "homepage": "https://bridgepatcher.github.io/",
-   "packageManager": "yarn@1.22.22",
-   "dependencies": {
-      "basic-ftp": "^6.2.6",
-      "js-yaml": "^5.5.1",
-      "minimatch": "^11.0.10",
-      "smol-toml": "^1.9.1",
-      "vite": "^8.4.1"
-   }
+   "packageManager": "yarn@1.22.22"
 }

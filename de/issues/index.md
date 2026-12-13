@@ -17,4 +17,8 @@ Die Beiträge selbst werden so angezeigt, wie sie auf GitHub verfasst wurden (me
 
 Möchtest du benachrichtigt werden? Abonniere den <a href="/issues.xml" target="_blank" rel="noreferrer">RSS-Feed</a>.
 
-<AnnouncementList kind="issues" />
+<script setup>
+import { data } from '../../.vitepress/theme/issues.data'
+</script>
+
+<AnnouncementList :items="data" kind="issues" />
