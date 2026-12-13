@@ -54,6 +54,13 @@ export default {
         watch(() => route.path, () => {
             nextTick(initZoom)
             rememberLanguage()
+            // VitePress changes pages without reloading, so StatCounter's
+            // counter.js only sees the first page on its own.
+            try {
+                window._statcounter?.record_pageview?.()
+            } catch {
+                // Blocked or not loaded yet (ad blocker, offline): nothing to record.
+            }
         })
     },
 }

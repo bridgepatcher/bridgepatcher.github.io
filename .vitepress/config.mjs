@@ -92,6 +92,9 @@ const COPYRIGHT_DE = 'Copyright © Dortania 2020–2025 · BridgePatcher © 2026
 // localStorage key holding the visitor's language choice ('en' or 'de').
 // Shared with .vitepress/theme/index.js. LEGACY_LANG_KEY keeps existing
 // visitors' saved preference across the rename from oclp-t2.
+// StatCounter project of this site (public values from StatCounter's install code).
+const STATCOUNTER = { project: 13381472, security: '4653bfa7' }
+
 const LANG_KEY = 'bridgepatcher-lang'
 const LEGACY_LANG_KEY = 'oclp-t2-lang'
 
@@ -217,6 +220,11 @@ export default defineConfig({
     head: [
         ['script', {}, LANG_REDIRECT],
         ['script', {}, HIDE_MAC_DOWNLOAD],
+        // StatCounter (project "BridgePatcher", invisible counter): shares the
+        // visitors' OS, browser and screen with StatCounter Global Stats.
+        // Page changes inside the site are recorded in .vitepress/theme/index.js.
+        ['script', {}, `var sc_project=${STATCOUNTER.project};var sc_invisible=1;var sc_security=${JSON.stringify(STATCOUNTER.security)};`],
+        ['script', { src: 'https://www.statcounter.com/counter/counter.js', async: '' }],
         ['link', { rel: 'icon', href: '/favicon.ico?v=2' }],
         // Lets the site be installed as an app (needed for background checks of
         // the browser notifications, and for notifications at all on iOS).
