@@ -32,7 +32,7 @@ Now you should be restored with your user profile, applications and settings.
 
 
 1. In first time settings (Setup Assistant), do not restore the backup. Instead do all settings like you would want to start fresh.
-2. Once you reach desktop, open the BridgePatcher application and revert root patches in the Post Install Volume Patches section.
+2. Once you reach desktop, open the BridgePatcher application and revert root patches under **macOS Configuration → Root Patching**.
 3. Restart your machine.
    * Note: Your Mac will feel slow due to lack of graphics drivers and resolution may be wrong. WiFi will also be unavailable in most cases, if your backup is on a network drive, use Ethernet.
 4. Login and start Migration Assistant.

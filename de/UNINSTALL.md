@@ -21,7 +21,7 @@ Die manuelle Deinstallation von BridgePatcher besteht aus drei Teilen: der Anwen
 
 ### Root-Patches entfernen
 
-Öffne die BridgePatcher-Anwendung, gehe in das Menü „Post Install Root Patch“ und wähle „Revert Root Patches“.
+Öffne die BridgePatcher-Anwendung, gehe zu **macOS Configuration → Root Patching** und wähle **Revert Root Patches**.
 
 *  **Unterstützt ab Monterey. Big Sur unterstützt das Zurücksetzen von Snapshots nicht und erfordert eine Neuinstallation. Diese kann ohne Löschen erfolgen, wenn die verwendete macOS-Installer-Version gleich oder neuer ist.**
 

@@ -6,7 +6,7 @@
 
 macOS 26 Tahoe ist das letzte große macOS-Release, das Apple für Intel-Macs ausliefert. Es lässt eine große Zahl von Intel-Macs fallen, die meisten davon mit T2-Sicherheitschip – deshalb ist es der Hauptfokus von BridgePatcher.
 
-Die Unterstützung für macOS Tahoe in BridgePatcher befindet sich derzeit im **Alpha**-Stadium. Rechne mit Fehlern und melde sie bitte in den [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+Die Unterstützung für macOS Tahoe in BridgePatcher befindet sich derzeit im **Beta**-Stadium (`4.0.0 beta 1` / `4.0.0.2001000`). Rechne mit Fehlern, sichere vorher deine Daten und melde Probleme bitte in den [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
 
 
 ## Neu fallen gelassene Hardware
@@ -28,9 +28,22 @@ Die einzigen Intel-Macs, auf denen Tahoe noch nativ läuft, sind das MacBook Pro
 
 ## Aktueller Stand
 
-Auf Macs **ohne** T2-Chip kann BridgePatcher macOS Tahoe installieren und Root-Patches anwenden, einige Herausforderungen bleiben jedoch bestehen. Informationen dazu findest du weiter unten auf dieser Seite.
+BridgePatcher unterstützt die Installation und den Start von macOS Tahoe auf den folgenden Intel-Mac-Familien, wobei einige Hardware- und Upgrade-Einschränkungen bestehen (Details weiter unten auf dieser Seite):
 
-Auf **T2-Macs** funktioniert Tahoe noch nicht. Den aktuellen Stand findest du unten unter [T2-Sicherheitschip](#t2-sicherheitschip) sowie unter [T2-Macs und macOS Tahoe](MODELS.md#t2-macs-und-macos-tahoe).
+| Modellfamilie | Kennungen | Hinweise |
+| :--- | :--- | :--- |
+| MacBook (2008–2017) | `MacBook5,1` – `MacBook10,1` | Non-Metal-/Legacy-Metal-Root-Patches (native Grafik auf `MacBook10,1`) |
+| MacBook Air (2008–2020) | `MacBookAir2,1` – `MacBookAir9,1` | `MacBookAir8,1`–`9,1` sind T2-Macs (Beta) |
+| MacBook Pro (2008–2020) | `MacBookPro4,1` – `MacBookPro15,4`, `MacBookPro16,3` | `MacBookPro15,x` & `16,3` sind T2-Macs (Beta); `16,1`, `16,2`, `16,4` laufen nativ mit Tahoe |
+| Mac mini (2009–2018) | `Macmini3,1` – `Macmini8,1` | `Macmini8,1` ist ein T2-Mac (Beta) |
+| iMac (2007–2019) | `iMac7,1` – `iMac19,2` | `iMac20,1` / `20,2` laufen nativ mit Tahoe |
+| iMac Pro (2017) | `iMacPro1,1` | T2-Mac (Beta); keine Vega-Grafikbeschleunigung |
+| Mac Pro (2008–2013) | `MacPro3,1` – `MacPro6,1` | `MacPro7,1` läuft nativ mit Tahoe |
+| Xserve (2008–2009) | `Xserve2,1` – `Xserve3,1` | Non-Metal-Root-Patches |
+
+Auf Macs **ohne** T2-Chip kann BridgePatcher macOS Tahoe installieren und Root-Patches anwenden, einige Herausforderungen bleiben jedoch bestehen (siehe unten).
+
+Auf **T2-Macs** kann BridgePatcher (ab `4.0.0 beta 1`) macOS Tahoe installieren und bis zum Schreibtisch starten. In-Place-Upgrades über Sequoia funktionieren noch nicht zuverlässig – installiere Tahoe stattdessen auf einem **separaten APFS-Volume**. Den aktuellen Stand und modellspezifische Hinweise findest du unten unter [T2-Sicherheitschip](#t2-sicherheitschip) sowie unter [T2-Macs und macOS Tahoe](MODELS.md#t2-macs-und-macos-tahoe).
 
 ## Nicht funktionierende Funktionen
 
@@ -60,7 +73,17 @@ panic(cpu 0 caller 0xffffff801cd12509): "AppleSEPManager panic for "AppleKeyStor
 
 **Diese Panic tritt nicht mehr auf.** BridgePatcher kommt auf nicht unterstützten T2-Macs inzwischen an den AppleKeyStore-Timeouts vorbei, sodass die Geräte in den Tahoe-Installer booten.
 
-Inzwischen läuft auch die Installation vollständig durch, und nicht unterstützte T2-Macs starten bis zum Schreibtisch. Rechne mit Fehlern und fehlenden Funktionen, während an den verbleibenden Problemen weiter gearbeitet wird.
+Inzwischen läuft auch die Installation vollständig durch, und nicht unterstützte T2-Macs starten bis zum Schreibtisch (einschließlich Softwareupdate- und Cryptex-Updates ab `T2TahoeFixup 1.1.8` in `4.0.0 beta 1`). Rechne weiterhin mit Fehlern, während an den verbleibenden Problemen gearbeitet wird.
+
+::: warning Separates APFS-Volume empfohlen
+In-Place-Upgrades über ein bestehendes macOS-Sequoia-Volume funktionieren auf T2-Macs noch nicht zuverlässig. Lege im Festplattendienstprogramm ein neues APFS-Volume (im bestehenden Container) an, damit deine Sequoia-Installation unberührt bleibt, und sichere vorher wichtige Daten.
+:::
+
+**WLAN und Root-Patching auf T2-Macs:**
+
+* **`BCM4364`-Modelle (`MacBookPro15,1`, `MacBookPro15,2`, `MacBookPro15,3`, `Macmini8,1`, `iMacPro1,1`):** WLAN, Bluetooth und T2-Audio funktionieren nativ mit den eingebauten Tahoe-Treibern (Vega-Grafikbeschleunigung steht weiterhin nicht zur Verfügung; siehe unten). **Führe auf diesen Modellen kein Post-Install-Root-Patching aus**, damit das signierte System-Volume (SSV) versiegelt bleibt.
+* **`BCM4355`-Modelle (`MacBookAir8,1`, `MacBookAir8,2`):** Ab `4.0.0 beta 1` (`4.0.0.2001000`) stellt OpenCore das WLAN ohne Änderung am System-Volume über `T2WLANInjector`, `T2WLANHashstore` und `T2TahoeFixup 1.1.8` wieder her. Starte BridgePatcher mit `--stage_t2_wifi_firmware`, um geprüfte WLAN-Firmware aus einer vorhandenen macOS-12–15-Installation nach `/usr/local/share/firmware/wifi` zu kopieren.
+* **`BCM4377b`-Modelle (`MacBookPro15,4`, `MacBookPro16,3`, `MacBookAir9,1`):** Prüfsumme und Tests der WLAN-Firmware laufen noch; die WLAN-Kexts werden für diese Modelle noch nicht geladen.
 
 Wenn du beim Testen helfen oder Ergebnisse teilen möchtest, nutze bitte die [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
 
@@ -70,7 +93,7 @@ macOS Tahoe enthält AppleHDA.kext nicht mehr, den Treiber für die eingebaute A
 
 #### iMac (2019): Ton ohne Root-Patching
 
-Ab BridgePatcher **4.0.0.2000003.3**, und in der aktuellen Version 4.0.0.2000003.4, wird der Ton auf dem iMac (Retina 5K, 27", 2019) und dem iMac (Retina 4K, 21,5", 2019) (`iMac19,1` und `iMac19,2`) von OpenCore statt vom Root-Patch „Modern Audio“ wiederhergestellt. Auf diesen Macs ließ sich der Root-Patch unter Umständen nicht installieren, oder der Mac blieb nach dem Neustart beim Verbotszeichen hängen.
+Ab BridgePatcher **4.0.0.2000003.3** wird der Ton auf dem iMac (Retina 5K, 27", 2019) und dem iMac (Retina 4K, 21,5", 2019) (`iMac19,1` und `iMac19,2`) von OpenCore statt vom Root-Patch „Modern Audio“ wiederhergestellt. Auf diesen Macs ließ sich der Root-Patch unter Umständen nicht installieren, oder der Mac blieb nach dem Neustart beim Verbotszeichen hängen.
 
 Wenn du OpenCore für einen dieser iMacs erstellst, fügt BridgePatcher [SimpleHDA](https://github.com/laobamac/SimpleHDA) von laobamac zusammen mit AppleALC (Layout `alcid=7`) hinzu – die Methode, die ein Community-Mitglied [auf einem iMac19,2 gefunden und getestet hat](https://github.com/orgs/bridgepatcher/discussions/315). Am System-Volume ändert sich nichts, für den Ton sind also kein Root-Patching, kein Kernel Debug Kit und keine SIP-Änderung nötig.
 

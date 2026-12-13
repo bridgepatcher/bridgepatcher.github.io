@@ -2,7 +2,7 @@
 
 Bei BridgePatcher verwenden wir viele verschiedene Begriffe, um Hardware zu beschreiben, etwa `SSE4.1`, `32-Bit-Firmware` usw. Diese Seite soll dir helfen zu verstehen, was all diese verwirrenden Begriffe bedeuten.
 
-# Begriffe
+## Begriffe
 
 Begriff | Beschreibung
 --- | ---

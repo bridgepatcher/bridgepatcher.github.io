@@ -2,7 +2,7 @@
 
 With BridgePatcher, we use a lot of different terms to refer to hardware including `SSE4.1`, `32-Bit Firmware`, etc. This page is to help users understand what all these confusing words mean.
 
-# Terminology
+## Terminology
 
 Term | Description
 --- | ---

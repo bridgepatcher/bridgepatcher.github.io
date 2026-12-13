@@ -79,7 +79,7 @@ SIP settings can be accessed by clicking **OpenCore** in the main menu and openi
 
 In the cases where SIP can be enabled, manually enabling it is needed. 
 
-Easiest way to check whether you can fully enable SIP is the "Post Install Root Patch" section, if that section tells your system doesn't need patches (or you don't install the patches e.g. in case you don't need WiFi on a Mac Pro with upgraded GPU running Monterey) then it is safe to assume full SIP can be enabled.
+Easiest way to check whether you can fully enable SIP is under **macOS Configuration → Root Patching**: if it tells you your system doesn't need patches (or you don't install the patches e.g. in case you don't need WiFi on a Mac Pro with upgraded GPU running Monterey) then it is safe to assume full SIP can be enabled.
 
 **Ventura and newer**
 
@@ -100,6 +100,10 @@ Non-Metal systems still require lowered SIP.
 
 ## Applying Post Install Volume Patches
 
+::: tip T2 Macs on macOS Tahoe
+Unsupported T2 Macs whose Wi-Fi, graphics, and T2 audio already work on stock Tahoe drivers (such as `BCM4364` models like `MacBookPro15,1` / `15,2` and `Macmini8,1`, or `MacBookAir8,1` / `8,2` using `--stage_t2_wifi_firmware`) do **not** need Post-Install Root Patching. Skipping root patches keeps the Signed System Volume sealed. See [macOS Tahoe: T2 security chip](TAHOE-DROP.md#t2-security-chip) for details.
+:::
+
 Post Install Volume Patches, sometimes also called root patches, are patches that have to be installed to disk for some older Macs to gain back functionality.
 
 These patches include things such as:
@@ -116,7 +120,7 @@ BridgePatcher will automatically root patch your system if the USB install media
 
 **Root patches will be wiped by macOS updates and have to be reinstalled after each update.** BridgePatcher will prompt to install these patches after macOS updates or whenever patches are not detected on the system. The USB installer method can also be used to install future updates, utilizing the autopatching process and avoiding the manual patching which is required when updating through System Settings.
 
-In the Post-Install Menu, you can see whether applicable patches have been installed, including the date and version the system was root patched with.
+Under **macOS Configuration → Root Patching**, you can see whether applicable patches have been installed, including the date and version the system was root patched with.
 
 ::: warning Important
 

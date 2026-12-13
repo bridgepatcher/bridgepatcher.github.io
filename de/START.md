@@ -1,18 +1,27 @@
-# Was ist OpenCore?
+# Erste Schritte
 
-OpenCore ist ein ausgefeilter Bootloader, der Daten im Arbeitsspeicher statt auf der Festplatte einschleust und patcht. Dadurch können wir auf vielen nicht unterstützten Macs ein nahezu natives Erlebnis erreichen.
+BridgePatcher nutzt **OpenCore**, einen Bootmanager, der Daten im Arbeitsspeicher einschleust und patcht, statt die Firmware deines Macs zu verändern. Dadurch können nicht unterstützte Intel-Macs – einschließlich T2-Macs – neuere macOS-Versionen nahezu nativ starten und ausführen.
 
-Bei Fragen empfehlen wir einen Blick auf die Seite [BridgePatcher-Terminologie](./TERMS.md).
+## Ablauf im Überblick
 
-Zur Fehlerbehebung sieh dir unsere Fehlerbehebungsseiten unten an oder frag in unseren [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+Sichere vor dem Start deine Daten und stelle sicher, dass dein Mac auf seiner neuesten nativen macOS-Version läuft, damit die Firmware aktuell ist.
 
-- [Fehlerbehebung: Anwendung](./TROUBLESHOOT-APP.md)
-- [Fehlerbehebung: Booten, Installer und Sonstiges](./TROUBLESHOOT-MISC.md)
-- [Fehlerbehebung: Non-Metal](./TROUBLESHOOT-NONMETAL.md)
-- [Fehlerbehebung: Hardware](./TROUBLESHOOT-HARDWARE.md)
+1. **Kompatibilität und Anforderungen prüfen** – Prüfe dein Modell auf der Seite [Unterstützte Modelle](./MODELS.md) und lies die [FAQ](./FAQ.md). Wenn du macOS 26 Tahoe installieren möchtest, lies außerdem die Statusseite zu [macOS Tahoe](./TAHOE-DROP.md).
+2. **macOS-Installer auf USB erstellen** – Folge der Anleitung [macOS-Installer erstellen](./INSTALLER.md) (ein USB-Stick mit mindestens 32 GB wird empfohlen).
+3. **OpenCore erstellen und installieren** – Folge [OpenCore erstellen und installieren](./BUILD.md), um OpenCore auf dein Installationsmedium zu schreiben.
+4. **Nur für T2-Macs** – Bevor OpenCore booten kann, deaktiviere in der macOS-Wiederherstellung den sicheren Start und SIP gemäß der [Anleitung für T2-Macs](./T2.md). Installiere macOS Tahoe auf einem T2-Mac auf einem **separaten APFS-Volume**, statt Sequoia direkt zu aktualisieren.
+5. **OpenCore und macOS booten** – Folge der Anleitung [OpenCore und macOS booten](./BOOT.md).
+6. **Nach der Installation** – Folge [Nach der Installation](./POST-INSTALL.md), um OpenCore auf das interne Laufwerk zu installieren und bei Bedarf Root-Patches anzuwenden (nicht unterstützte T2-Macs, deren Treiber unter Tahoe nativ laufen, sollten das Root-Patching überspringen, damit das System-Volume versiegelt bleibt).
 
-## Wie fange ich an?
+## Hilfe benötigt?
 
-1. Lies die [FAQ](./FAQ.md) für die Anforderungen der Anwendung und weitere Informationen.
-2. Prüfe auf der Seite [Unterstützte Modelle](./MODELS.md), ob dein Modell unterstützt wird.
-3. Sobald du sichergestellt hast, dass dein Modell unterstützt wird, kannst du mit [macOS-Installer herunterladen und erstellen](./INSTALLER.md) loslegen.
+Falls dir Begriffe unbekannt sind, hilft die Seite [BridgePatcher-Terminologie](./TERMS.md). Zur Fehlerbehebung sieh dir die folgenden Seiten an oder frag in den [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions):
+
+* [Probleme mit der Anwendung](./TROUBLESHOOT-APP.md)
+* [Booten, Installer und Sonstiges](./TROUBLESHOOT-MISC.md)
+* [Non-Metal-Probleme](./TROUBLESHOOT-NONMETAL.md)
+* [Hardware-Probleme](./TROUBLESHOOT-HARDWARE.md)
+
+::: tip Nächster Schritt
+Prüfe zunächst auf [Unterstützte Modelle](./MODELS.md), ob dein Mac unterstützt wird.
+:::

@@ -6,7 +6,7 @@ Für alle, die ihr Setup persönlicher gestalten möchten, erlaubt OpenCore eige
 * [Eigene Symbole für den Mac-Bootpicker](#eigene-symbole-fur-den-mac-bootpicker)
 * [Aktualisierte Symbole installieren](#aktualisierte-symbole-installieren)
 
-# Eigene OpenCore-Symbole
+## Eigene OpenCore-Symbole
 
 Um eigene OpenCore-Symbole zu erzeugen, brauchst du Folgendes:
 
@@ -48,7 +48,7 @@ Danach findest du dein erzeugtes Symbol im Ordner von `icnspack`:
 
 *Screenshot: Dokumentation von Dortanias OpenCore Legacy Patcher, Ordner- und Benutzernamen geändert.*
 
-# Eigene Symbole für den Mac-Bootpicker
+## Eigene Symbole für den Mac-Bootpicker
 
 Eigene Bootpicker-Symbole sind auf älteren Macs deutlich komplizierter. Auf Macs ab Ende 2013 funktioniert die Methode unter [Eigene OpenCore-Symbole](#eigene-opencore-symbole) problemlos. Auf vielen Macs von 2012 und älter sind die so erzeugten Symbole jedoch nicht mit der Firmware kompatibel.
 
@@ -76,9 +76,9 @@ Starte jetzt die App und ziehe die Bilder einfach in die jeweiligen Bereiche:
 
 Speichere und exportiere anschließend die neue icns-Datei.
 
-# Aktualisierte Symbole installieren
+## Aktualisierte Symbole installieren
 
-Stelle vor der Installation sicher, dass Vault beim Erstellen von OpenCore deaktiviert war. Wenn du unsicher bist, erstelle OpenCore einfach neu und setze dabei die Patcher-Einstellung „Vault“ auf „false“.
+Stelle vor der Installation sicher, dass **OpenCore Vaulting** beim Erstellen von OpenCore deaktiviert war. Wenn du unsicher bist, öffne **OpenCore → General**, stelle sicher, dass **OpenCore Vaulting** nicht aktiviert ist, und erstelle OpenCore neu.
 
 * <span style="color:red"> Warnung</span>: Fehlerhafte Änderungen an deinem OpenCore-EFI können die Installation unbrauchbar machen. Stelle sicher, dass eine nativ unterstützte macOS-Version installiert ist, in die du bei Problemen booten kannst.
 

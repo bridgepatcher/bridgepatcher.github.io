@@ -11,11 +11,11 @@ Beim Öffnen prüft die App, ob eine neuere Version verfügbar ist. Wird ein Upd
 
 [Die neueste Version kannst du auch hier manuell herunterladen.](https://github.com/bridgepatcher/BridgePatcher/releases)
 
-Nach dem Update fragt die App, ob du OpenCore und die Root-Patches aktualisieren möchtest.
+Nach einem App-Update aktualisiert BridgePatcher OpenCore standardmäßig automatisch und benachrichtigt dich, sobald die EFI-Partition aktualisiert wurde (starte deinen Mac neu, damit die neue OpenCore-Version aktiv wird); vor einem Neustart für Root-Patches wirst du weiterhin gefragt. Du kannst automatische OpenCore- oder Root-Patch-Updates unter `Settings -> App` (*Turn Off Auto OpenCore Updates* / *Turn Off Auto Root Patch Updates*) abschalten.
 
-* Wenn du keine Einstellungen ändern musst, klicke bei der Frage zum Patch-Update auf „Yes“ und folge dem Ablauf, um OpenCore und die Root-Patches automatisch zu aktualisieren.
-   * Wenn du Einstellungen ändern möchtest, wähle „No“ und nimm deine Einstellungen vor.
-   * Wenn du „No“ gewählt hast, musst du OpenCore manuell erstellen und installieren und anschließend die neuen Root-Patches manuell installieren, damit du das neueste OpenCore mit deinen Einstellungen und die Fehlerbehebungen für die Patches auf dem Laufwerk nutzt. Manche Updates enthalten allerdings nur Sicherheitskorrekturen – nach einem reinen Sicherheitsupdate ändert das Neuerstellen von OpenCore vermutlich nichts.
+* Sind automatische Patch-Updates deaktiviert, fragt die App nach dem Update, ob du OpenCore und die Root-Patches aktualisieren möchtest:
+  * Wenn du keine Einstellungen ändern musst, klicke auf „Yes“ und folge dem Ablauf, um OpenCore und die Root-Patches zu aktualisieren.
+  * Wenn du zuerst Einstellungen ändern möchtest, wähle „No“, passe deine Einstellungen an und installiere OpenCore (**OpenCore → Install OpenCore**) sowie die Root-Patches (**macOS Configuration → Root Patching**) manuell neu. Manche Updates enthalten allerdings nur Sicherheitskorrekturen – nach einem reinen Sicherheitsupdate ändert das Neuerstellen von OpenCore vermutlich nichts.
 
 
 | Update verfügbar (bei deaktivierten automatischen Updates) | App-Update erfolgreich, Frage zum Patch-Update |
@@ -27,7 +27,7 @@ Nach dem Update fragt die App, ob du OpenCore und die Root-Patches aktualisieren
 
 Um zu prüfen, welche Version des OpenCore-Bootloaders und des Patchers du gerade nutzt, öffne die BridgePatcher-App, gehe zu `Settings -> Statistics` und suche nach „Booted Information“. Alternativ kannst du die Version mit den folgenden Befehlen im Terminal prüfen.
 
-Status und Version der Root-Patches siehst du im Hauptmenü im Bereich `Post Install Volume Patch`.
+Status und Version der Root-Patches siehst du unter `macOS Configuration -> Root Patching`.
 
 ```bash
 # OpenCore-Version
