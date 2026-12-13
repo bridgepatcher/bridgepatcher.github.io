@@ -115,6 +115,69 @@ const HIDE_MAC_DOWNLOAD = `(function () {
   } catch (e) {}
 })();`
 
+// Runs in <head>: on a Mac older than macOS 10.13.6 (the oldest release the
+// patcher app runs on, see FAQ.md "Application requirements") it shows a
+// banner at the top of every page asking the visitor to update first.
+// The version comes from the user agent. Browsers freeze it at 10.15.7 only
+// on newer releases, so every release older than 10.13.6 is reported as is
+// (Safari/Chrome "10_12_6", Firefox "10.12"). Firefox leaves out the patch
+// version, so "10.13" without one is not flagged. Plain DOM and ES5 instead
+// of a Vue component: the site's JavaScript bundle needs a newer Safari than
+// these Macs can run, so a component would never appear there. The banner
+// reserves its height through --vp-layout-top-height, which the default
+// theme uses to move the nav bar, sidebar and content down.
+const OLD_MACOS_BANNER = `(function () {
+  try {
+    var m = (navigator.userAgent || '').match(/Mac OS X (\\d+)[._](\\d+)(?:[._](\\d+))?/);
+    if (!m) return;
+    var major = +m[1], minor = +m[2], patch = m[3] === undefined ? null : +m[3];
+    var old = major < 10 || (major === 10 && (minor < 13 || (minor === 13 && patch !== null && patch < 6)));
+    if (!old) return;
+    try { if (sessionStorage.getItem('bridgepatcher-old-macos-dismissed')) return; } catch (e) {}
+    var version = major + '.' + minor + (patch !== null ? '.' + patch : '');
+    var show = function () {
+      if (document.getElementById('old-macos-banner')) return;
+      var de = /^\\/de(\\/|$)/.test(location.pathname);
+      var t = de ? {
+        text: 'Auf deinem Mac l\\u00e4uft macOS ' + version + '. BridgePatcher ben\\u00f6tigt macOS High Sierra 10.13.6 oder neuer \\u2013 bitte aktualisiere auf macOS 10.13.6, um diesen Patcher zu verwenden.',
+        link: 'Mehr erfahren', href: '/de/FAQ.html#anforderungen-der-app', close: 'Hinweis schlie\\u00dfen'
+      } : {
+        text: 'Your Mac is running macOS ' + version + '. BridgePatcher requires macOS High Sierra 10.13.6 or later \\u2013 please update to macOS 10.13.6 to use this patcher.',
+        link: 'Learn more', href: '/FAQ.html#application-requirements', close: 'Dismiss notice'
+      };
+      var root = document.documentElement;
+      var bar = document.createElement('div');
+      bar.id = 'old-macos-banner';
+      bar.setAttribute('role', 'alert');
+      var p = document.createElement('p');
+      p.appendChild(document.createTextNode(t.text + ' '));
+      var a = document.createElement('a');
+      a.href = t.href;
+      a.appendChild(document.createTextNode(t.link));
+      p.appendChild(a);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', t.close);
+      btn.title = t.close;
+      btn.appendChild(document.createTextNode('\\u00d7'));
+      bar.appendChild(p);
+      bar.appendChild(btn);
+      document.body.insertBefore(bar, document.body.firstChild);
+      var fit = function () { root.style.setProperty('--vp-layout-top-height', bar.offsetHeight + 'px'); };
+      fit();
+      window.addEventListener('resize', fit);
+      btn.onclick = function () {
+        window.removeEventListener('resize', fit);
+        bar.parentNode.removeChild(bar);
+        root.style.removeProperty('--vp-layout-top-height');
+        try { sessionStorage.setItem('bridgepatcher-old-macos-dismissed', '1'); } catch (e) {}
+      };
+    };
+    if (document.body) show();
+    else document.addEventListener('DOMContentLoaded', show);
+  } catch (e) {}
+})();`
+
 // Runs in <head> before the page renders: on a device whose preferred language
 // is German, open the German version of the current page, unless the
 // visitor has already picked a language with the language switcher.
@@ -220,6 +283,7 @@ export default defineConfig({
     head: [
         ['script', {}, LANG_REDIRECT],
         ['script', {}, HIDE_MAC_DOWNLOAD],
+        ['script', {}, OLD_MACOS_BANNER],
         // StatCounter (project "BridgePatcher", invisible counter): shares the
         // visitors' OS, browser and screen with StatCounter Global Stats.
         // Page changes inside the site are recorded in .vitepress/theme/index.js.
