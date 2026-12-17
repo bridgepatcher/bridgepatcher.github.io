@@ -6,7 +6,7 @@
 
 macOS 26 Tahoe is the last major macOS release that Apple ships for Intel Macs. It drops a large number of Intel Macs, most of them with a T2 security chip, which makes it the main focus of BridgePatcher.
 
-Support for macOS Tahoe in BridgePatcher is currently in **beta** (`4.0.0 beta 1` / `4.0.0.2001000`). Expect bugs, back up your data first, and please report issues on [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+Support for macOS Tahoe in BridgePatcher is currently in **beta** (`4.0.0 beta 9` / `4.0.0.2009000`). Expect bugs, back up your data first, and please report issues on [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
 
 
 ## Newly dropped hardware
@@ -34,16 +34,16 @@ BridgePatcher supports installing and booting macOS Tahoe on the Intel Mac famil
 | :--- | :--- | :--- |
 | MacBook (2008–2017) | `MacBook5,1` – `MacBook10,1` | Non-Metal / Legacy Metal root patches (native graphics on `MacBook10,1`) |
 | MacBook Air (2008–2020) | `MacBookAir2,1` – `MacBookAir9,1` | `MacBookAir8,1`–`9,1` are T2 Macs (beta) |
-| MacBook Pro (2008–2020) | `MacBookPro4,1` – `MacBookPro15,4`, `MacBookPro16,3` | `MacBookPro15,x` & `16,3` are T2 Macs (beta); `16,1`, `16,2`, `16,4` run Tahoe natively |
-| Mac mini (2009–2018) | `Macmini3,1` – `Macmini8,1` | `Macmini8,1` is a T2 Mac (beta) |
+| MacBook Pro (2008–2020) | `MacBookPro4,1` – `MacBookPro15,4`, `MacBookPro16,3` | `MacBookPro13,2`/`13,3`/`14,2`/`14,3` (T1) have default Touch ID + iCloud + Watch Unlock on Tahoe (`4.0.0 beta 9+`); `15,x` & `16,3` are T2 Macs (beta; `15,3` Vega 16/20 untested); `16,1`, `16,2`, `16,4` run Tahoe natively |
+| Mac mini (2009–2018) | `Macmini3,1` – `Macmini8,1` | `Macmini8,1` is a T2 Mac (beta; verified on hardware) |
 | iMac (2007–2019) | `iMac7,1` – `iMac19,2` | `iMac20,1` / `20,2` run Tahoe natively |
-| iMac Pro (2017) | `iMacPro1,1` | T2 Mac (beta); Vega GPU acceleration not provided |
+| iMac Pro (2017) | `iMacPro1,1` | T2 Mac (beta); verified on hardware (native Radeon Pro Vega 56 Metal 3 & `BCM4364B2` Wi-Fi) |
 | Mac Pro (2008–2013) | `MacPro3,1` – `MacPro6,1` | `MacPro7,1` runs Tahoe natively |
 | Xserve (2008–2009) | `Xserve2,1` – `Xserve3,1` | Non-Metal root patches |
 
 For Macs **without** a T2 chip, BridgePatcher can install macOS Tahoe and apply root patches, though some challenges remain (see below).
 
-For **T2 Macs**, BridgePatcher (`4.0.0 beta 1` and newer) can install macOS Tahoe and boot it to the desktop. In-place upgrades over Sequoia are not working reliably yet—install to a **separate APFS volume** instead. See [T2 security chip](#t2-security-chip) below and [T2 Macs and macOS Tahoe](MODELS.md#t2-macs-and-macos-tahoe) for per-model notes.
+For **T2 Macs**, BridgePatcher (`4.0.0 beta 9` / `4.0.0.2009000`) installs macOS Tahoe, boots to the desktop, supports incremental Software Updates, and provides SSV-safe Wi-Fi across all 10 Tahoe-dropped T2 models. Installing to a **separate APFS volume** instead of upgrading Sequoia in place is still recommended so your native macOS and Recovery remain intact. See [T2 security chip](#t2-security-chip) below and [T2 Macs and macOS Tahoe](MODELS.md#t2-macs-and-macos-tahoe) for per-model notes.
 
 ## Non-functional features
 
@@ -54,6 +54,7 @@ iPhone Mirroring requires T2 for attestation and Apple Intelligence requires an 
 ## Issues
 
 * [T2 Security chip](#t2-security-chip)
+* [T1 Security chip (Touch Bar MacBook Pro 2016–2017)](#t1-security-chip-touch-bar-macbook-pro-2016-2017)
 * [Audio support](#audio-support)
 * [Dual socket CPUs with Mac Pros and Xserve](#dual-socket-cpus-with-mac-pro-2008-and-xserve-2008)
 * [USB 1.1 (OHCI/UHCI) Support](#usb-1-1-ohci-uhci-support)
@@ -73,19 +74,50 @@ panic(cpu 0 caller 0xffffff801cd12509): "AppleSEPManager panic for "AppleKeyStor
 
 **This panic no longer occurs.** BridgePatcher now gets past the AppleKeyStore timeouts on unsupported T2 Macs, so the machines boot into the Tahoe installer.
 
-The installation now completes as well, and unsupported T2 Macs boot to the desktop (including Software Update / Cryptex updates starting with `T2TahoeFixup 1.1.8` in `4.0.0 beta 1`). Expect bugs while work continues on remaining issues.
+The installation now completes as well, and unsupported T2 Macs boot to the desktop with Software Update / Cryptex support (`T2TahoeFixup 1.2.0`, `T2WLANInjector 1.2.0`, and `T2WLANHashstore 1.2.0` starting in `4.0.0 beta 6`, fixing incremental update `BuildManifest.plist` hash verification and automatic reboot after a kernel panic). Expect bugs while work continues on remaining issues.
 
 ::: warning Separate APFS volume recommended
-In-place upgrades over an existing macOS Sequoia volume are not working reliably yet on T2 Macs. Create a new APFS volume in Disk Utility (inside your existing container) to keep your Sequoia install intact, and back up important data before starting.
+Create a new APFS volume in Disk Utility (inside your existing container) instead of doing an in-place upgrade over macOS Sequoia. This keeps your native macOS and native macOS Recovery intact, and back up important data before starting.
 :::
+
+**Hardware status on Tahoe-dropped T2 Macs (`4.0.0 beta 9` — 9 of 10 models confirmed booting to desktop):**
+
+| Identifier | Model | Graphics | Wi-Fi on Tahoe | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `MacBookAir8,1` | MacBook Air (Retina, 13-inch, 2018) | Intel UHD 617 (native) | `BCM4355` (SSV-safe staging) | Verified desktop boot (`BCM4355` Wi-Fi staging supported) |
+| `MacBookAir8,2` | MacBook Air (Retina, 13-inch, 2019) | Intel UHD 617 (native) | `BCM4355` (SSV-safe staging) | Verified on hardware (internal SSD + EFI, Wi-Fi, BT coex, sleep/wake) |
+| `MacBookAir9,1` | MacBook Air (Retina, 13-inch, 2020) | Intel Iris Plus (native) | `BCM4377b` (SSV-safe staging) | Verified on hardware (desktop boot & `BCM4377b` Wi-Fi confirmed) |
+| `MacBookPro15,1` | MacBook Pro (15-inch, 2018–2019, Polaris) | Intel UHD 630 + Radeon Pro 555X/560X (native) | `BCM4364` (native) | Verified on hardware (internal SSD, dual-GPU Metal, Touch ID, FileVault) |
+| `MacBookPro15,2` | MacBook Pro (13-inch, 2018–2019, 4 TB3) | Intel Iris Plus 655 (native) | `BCM4364` (native) | Verified on hardware (separate APFS volume, native drivers) |
+| `MacBookPro15,3` | MacBook Pro (15-inch, 2018–2019, Vega) | Intel UHD 630 + AMD Vega 16/20 (untested) | `BCM4364` (native) | Untested (no confirmed hardware report yet) |
+| `MacBookPro15,4` | MacBook Pro (13-inch, 2019, 2 TB3) | Intel Iris Plus 645 (native) | `BCM4377b` (SSV-safe staging) | Verified on hardware (desktop boot, `BCM4377b` Wi-Fi + BT confirmed) |
+| `MacBookPro16,3` | MacBook Pro (13-inch, 2020, 2 TB3) | Intel Iris Plus 645 (native) | `BCM4377b` (SSV-safe staging) | Verified desktop boot (`BCM4377b` Wi-Fi shipped; awaiting `16,3` Wi-Fi report) |
+| `Macmini8,1` | Mac mini (Late 2018) | Intel UHD 630 (native) | `BCM4364` (native) | Verified on hardware (internal SSD + EFI, UHD 630, sleep/wake) |
+| `iMacPro1,1` | iMac Pro (2017) | Radeon Pro Vega 56/64/64X (native Metal 3 on Vega 56) | `BCM4364B2` (native) | Verified on hardware (5K Vega 56 Metal 3, Wi-Fi, 10GbE, FileVault, sealed SSV) |
 
 **Wi-Fi and root patching on T2 Macs:**
 
-* **`BCM4364` models (`MacBookPro15,1`, `MacBookPro15,2`, `MacBookPro15,3`, `Macmini8,1`, `iMacPro1,1`):** Wi-Fi, Bluetooth, and T2 audio work natively on stock Tahoe drivers (Vega GPU acceleration is still unavailable; see below). **Do not run Post-Install Root Patching** on these models so your Signed System Volume stays sealed.
-* **`BCM4355` models (`MacBookAir8,1`, `MacBookAir8,2`):** Starting with `4.0.0 beta 1` (`4.0.0.2001000`), OpenCore restores Wi-Fi without touching the system volume using `T2WLANInjector`, `T2WLANHashstore`, and `T2TahoeFixup 1.1.8`. Run BridgePatcher with `--stage_t2_wifi_firmware` to copy verified Wi-Fi firmware from an existing macOS 12–15 installation into `/usr/local/share/firmware/wifi`.
-* **`BCM4377b` models (`MacBookPro15,4`, `MacBookPro16,3`, `MacBookAir9,1`):** Wi-Fi firmware verification and testing are still in progress; Wi-Fi kexts are not yet injected for these models.
+* **`BCM4364` models (`MacBookPro15,1`, `MacBookPro15,2`, `MacBookPro15,3`, `Macmini8,1`, `iMacPro1,1`):** Wi-Fi, Bluetooth, T2 audio, and stock GPU drivers work natively on Tahoe (including Radeon Pro Vega 56 Metal 3 on `iMacPro1,1`; `MacBookPro15,3` Vega 16/20 remains untested). **Do not run Post-Install Root Patching** on these models so your Signed System Volume stays sealed.
+* **`BCM4355` (`MacBookAir8,1`, `MacBookAir8,2`) and `BCM4377b` (`MacBookPro15,4`, `MacBookPro16,3`, `MacBookAir9,1`) models:** Both chipsets are supported without touching `/System` via `T2WLANInjector 1.2.0`, `T2WLANHashstore 1.2.0`, and `T2TahoeFixup 1.2.0`. In `4.0.0 beta 8` and newer, open BridgePatcher → **macOS** (or **Post-Install Root Patch**) → **Stage T2 Wi-Fi Firmware** and click **Fetch from Apple (~60 MB)** to download only the verified firmware files directly from Apple's update server, **Choose Installer...** to extract them from a local macOS 12–15 installer (`.app`, `InstallAssistant.pkg`, `SharedSupport.dmg`, or update `.zip`), or point to a mounted macOS 12–15 volume or folder. CLI users can run `--stage_t2_wifi_firmware --t2_wifi_fetch_apple` or `--stage_t2_wifi_firmware --t2_wifi_source <path>`. Do not run Post-Install Root Patching after staging Wi-Fi firmware so SSV stays sealed.
+
+**SIP on T2 Macs (`4.0.0 beta 9` and newer):**
+
+* BridgePatcher defaults T2 SIP to `0x803` (`ALLOW_UNAUTHENTICATED_ROOT`, required so macOS Tahoe installs and Software Updates do not fail with Error -81).
+* SIP is now adjustable on T2 Macs under **OpenCore → Security** (**Reset SIP** returns to `0x803`). You can enable full SIP (`0x0`) after installing Tahoe, then turn `ALLOW_UNAUTHENTICATED_ROOT` back on before future Tahoe updates.
+
+**Recovering from `AppleKeyStore: sks timeout strike` after an unclean shutdown:**
+
+* If a T2 Mac shuts down uncleanly (forced power-off, freeze, kernel panic, or empty battery), the T2 Secure Enclave can stay wedged and the next Tahoe boot may panic with `sks timeout strike`.
+* **Just boot native macOS Recovery (`⌘` + `R`, without OpenCore) and choose Apple menu › Restart.** No `nvram -c` or NVRAM reset (`⌥` + `⌘` + `P` + `R`) is needed, so your Wi-Fi, audio, and boot settings stay intact. Hold `⌥` (Option) and select **EFI Boot** if OpenCore does not start automatically afterward. OpenCore's own **Reset NVRAM** and **Shut Down** entries do not clear this wedged state. Only fall back to `nvram -c` in Recovery Terminal if plain Recovery boot and restart does not clear it.
+* On some T2 MacBooks (such as `MacBookPro15,1`), deep sleep can occasionally trigger a BridgeOS power-state desync (`AppleSSM`) reboot on wake; investigation is ongoing.
 
 If you want to help test or share results, please use [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+
+### T1 security chip (Touch Bar MacBook Pro 2016–2017)
+
+Starting with `4.0.0 beta 9` (`4.0.0.2009000`), BridgePatcher always enables T1 Touch ID support on macOS Tahoe for `MacBookPro13,2`, `MacBookPro13,3`, `MacBookPro14,2`, and `MacBookPro14,3`—no setting toggle is required.
+
+Nine in-memory OpenCore kernel patches for the bundled `AppleKeyStore-Tahoe 1.2.0` and `AppleCredentialManager 1.0.0` fix the earlier Class C keystore conflicts so Touch ID, iCloud Keychain, iCloud Photos, admin password prompts, and Apple Watch Auto Unlock work together on Tahoe (hardware-verified on `MacBookPro14,3` with FileVault enabled). If you are upgrading from an earlier beta, rebuild and install OpenCore, reboot, then revert and reapply root patches.
 
 ### Audio support
 
@@ -136,8 +168,8 @@ This build includes both Legacy Metal and non-Metal patches for macOS Tahoe, bas
 * [Legacy Metal](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/1008)
 * [Non-Metal](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/108)
 
-::: warning AMD Vega on T2 Macs
+::: info AMD Vega on T2 Macs
 
-Graphics acceleration for the AMD Vega GPUs in the iMac Pro (2017) and the Vega-equipped MacBook Pro (15-inch, 2018 and 2019) is currently not provided on Tahoe.
+Native Radeon Pro Vega 56 Metal 3 acceleration on the 5K display is hardware-verified on the iMac Pro (2017, `iMacPro1,1`) on macOS Tahoe with a sealed system volume. Vega 16/20 graphics on the MacBook Pro (15-inch, 2018 and 2019, `MacBookPro15,3`) have not yet been verified on hardware.
 
 :::

@@ -29,7 +29,7 @@ Starte dazu BridgePatcher, klicke im Hauptmenü auf **OpenCore** und deaktiviere
              <img src="../images/OCLP-GUI-Settings-ShowPicker.png" alt="Einstellung „Show OpenCore Boot Picker“" width="600" />
 </div>
 
-Nachdem du die Option deaktiviert hast, erstelle deine OpenCore-EFI erneut und installiere sie auf das gewünschte Laufwerk. Um den OpenCore-Picker trotzdem anzuzeigen, halte einfach die Taste „ESC“ gedrückt, während du auf „EFI Boot“ klickst, und lass sie los, sobald du oben links den Mauszeiger siehst.
+Nachdem du die Option deaktiviert hast, erstelle deine OpenCore-EFI erneut und installiere sie auf das gewünschte Laufwerk. Um den OpenCore-Picker trotzdem anzuzeigen, halte `ESC` (oder `0` auf Touch-Bar-Macs ohne physische Esc-Taste) gedrückt, während OpenCore startet, und lass die Taste los, sobald du oben links den Mauszeiger siehst.
 
 ## SIP-Einstellungen
 
@@ -75,7 +75,7 @@ Die Anleitung im aufklappbaren Bereich unten erklärt, wie die SIP-Einstellungen
 
 ::: details SIP manuell konfigurieren (zum Aufklappen klicken)
 
-Die SIP-Einstellungen findest du, indem du im Hauptmenü auf **OpenCore** klickst und den Tab **Security** öffnest, wie in den Bildern gezeigt. Um sie zu ändern, nimm hier die Änderungen vor und klicke anschließend auf **Install OpenCore**, um OpenCore neu zu erstellen. Auf T2-Macs lässt sich SIP nicht anpassen.
+Die SIP-Einstellungen findest du, indem du im Hauptmenü auf **OpenCore** klickst und den Tab **Security** öffnest, wie in den Bildern gezeigt. Um sie zu ändern, nimm hier die Änderungen vor und klicke anschließend auf **Install OpenCore**, um OpenCore neu zu erstellen. Auf T2-Macs (ab `4.0.0 beta 9`) lässt sich SIP hier ebenfalls anpassen: BridgePatcher setzt standardmäßig `0x803` (`ALLOW_UNAUTHENTICATED_ROOT`, nötig, damit Installationen und Updates von macOS Tahoe nicht mit Fehler -81 fehlschlagen), und **Reset SIP** stellt `0x803` wieder her. Wenn du nach der Installation von Tahoe volles SIP (`0x0`) aktivierst, schalte `ALLOW_UNAUTHENTICATED_ROOT` vor künftigen Tahoe-Updates wieder ein.
 
 Wo SIP aktiviert werden kann, musst du es manuell aktivieren.
 
@@ -101,7 +101,7 @@ Nicht-Metal-Systeme benötigen weiterhin gelockertes SIP.
 ## Post-Install-Volume-Patches anwenden
 
 ::: tip T2-Macs unter macOS Tahoe
-Nicht unterstützte T2-Macs, bei denen WLAN, Grafik und T2-Audio bereits mit den eingebauten Tahoe-Treibern funktionieren (etwa `BCM4364`-Modelle wie `MacBookPro15,1` / `15,2` und `Macmini8,1`, oder `MacBookAir8,1` / `8,2` mit `--stage_t2_wifi_firmware`), benötigen **kein** Post-Install-Root-Patching. So bleibt das signierte System-Volume (SSV) versiegelt. Details siehe [macOS Tahoe: T2-Sicherheitschip](TAHOE-DROP.md#t2-sicherheitschip).
+Nicht unterstützte T2-Macs, bei denen WLAN, Grafik und T2-Audio bereits mit den eingebauten Tahoe-Treibern funktionieren (`BCM4364`-Modelle: `MacBookPro15,1`, `15,2`, `15,3`, `Macmini8,1`, `iMacPro1,1`) oder über das SSV-sichere Firmware-Staging (`BCM4355`-Modelle: `MacBookAir8,1`, `8,2`; `BCM4377b`-Modelle: `MacBookAir9,1`, `MacBookPro15,4`, `16,3` über **Stage T2 Wi-Fi Firmware** → **Fetch from Apple (~60 MB)** oder **Choose Installer...**), benötigen **kein** Post-Install-Root-Patching. So bleibt das signierte System-Volume (SSV) versiegelt. Details siehe [macOS Tahoe: T2-Sicherheitschip](TAHOE-DROP.md#t2-sicherheitschip).
 :::
 
 Post-Install-Volume-Patches, manchmal auch Root-Patches genannt, sind Patches, die auf dem Laufwerk installiert werden müssen, damit einige ältere Macs ihre Funktionen zurückerhalten.
