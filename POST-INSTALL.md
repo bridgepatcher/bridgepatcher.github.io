@@ -29,7 +29,7 @@ To do this, run BridgePatcher and click **OpenCore** in the main menu, then unch
              <img src="./images/OCLP-GUI-Settings-ShowPicker.png" alt="GUI Settings ShowPicker" width="600" />
 </div>
 
-Once you've toggled it off, build your OpenCore EFI once again and install to your desired drive. Now to show the OpenCore selector, you can simply hold down the "ESC" key while clicking on EFI boot, and then you can release the "ESC" key when you see the cursor arrow at the top left.
+Once you've toggled it off, build your OpenCore EFI once again and install to your desired drive. Now to show the OpenCore selector, hold down `ESC` (or `0` on Touch Bar Macs without a physical Esc key) while OpenCore starts, and release it once you see the cursor arrow at the top left.
 
 ## SIP settings
 
@@ -75,7 +75,7 @@ The guide in the dropdown below explains how the SIP settings work in BridgePatc
 
 ::: details Configuring SIP manually (click to expand)
 
-SIP settings can be accessed by clicking **OpenCore** in the main menu and opening the **Security** tab shown in the images. To change SIP settings, make the changes here, then click **Install OpenCore** to rebuild OpenCore. Customizing SIP is not available for T2 Macs.
+SIP settings can be accessed by clicking **OpenCore** in the main menu and opening the **Security** tab shown in the images. To change SIP settings, make the changes here, then click **Install OpenCore** to rebuild OpenCore. On T2 Macs (`4.0.0 beta 9` and newer), SIP is adjustable here as well: BridgePatcher defaults to `0x803` (`ALLOW_UNAUTHENTICATED_ROOT`, required so macOS Tahoe installs and updates do not fail with Error -81), and **Reset SIP** restores `0x803`. If you enable full SIP (`0x0`) after installing Tahoe, turn `ALLOW_UNAUTHENTICATED_ROOT` back on before installing future Tahoe updates.
 
 In the cases where SIP can be enabled, manually enabling it is needed. 
 
@@ -101,7 +101,7 @@ Non-Metal systems still require lowered SIP.
 ## Applying Post Install Volume Patches
 
 ::: tip T2 Macs on macOS Tahoe
-Unsupported T2 Macs whose Wi-Fi, graphics, and T2 audio already work on stock Tahoe drivers (such as `BCM4364` models like `MacBookPro15,1` / `15,2` and `Macmini8,1`, or `MacBookAir8,1` / `8,2` using `--stage_t2_wifi_firmware`) do **not** need Post-Install Root Patching. Skipping root patches keeps the Signed System Volume sealed. See [macOS Tahoe: T2 security chip](TAHOE-DROP.md#t2-security-chip) for details.
+Unsupported T2 Macs whose Wi-Fi, graphics, and T2 audio already work on stock Tahoe drivers (`BCM4364` models: `MacBookPro15,1`, `15,2`, `15,3`, `Macmini8,1`, `iMacPro1,1`) or through SSV-safe firmware staging (`BCM4355` models: `MacBookAir8,1`, `8,2`; `BCM4377b` models: `MacBookAir9,1`, `MacBookPro15,4`, `16,3` via **Stage T2 Wi-Fi Firmware** → **Fetch from Apple (~60 MB)** or **Choose Installer...**) do **not** need Post-Install Root Patching. Skipping root patches keeps the Signed System Volume sealed. See [macOS Tahoe: T2 security chip](TAHOE-DROP.md#t2-security-chip) for details.
 :::
 
 Post Install Volume Patches, sometimes also called root patches, are patches that have to be installed to disk for some older Macs to gain back functionality.

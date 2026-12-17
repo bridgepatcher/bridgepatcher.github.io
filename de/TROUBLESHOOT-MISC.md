@@ -7,6 +7,7 @@
 * [Endlosschleife beim Booten in die Recovery](#endlosschleife-beim-booten-in-die-recovery)
 * [Hängt beim Booten nach dem Root-Patching](#hangt-beim-booten-nach-dem-root-patching)
 * [Recovery über BridgePatcher booten](#recovery-uber-bridgepatcher-booten)
+* [T2-Mac hängt bei AppleKeyStore-Timeout (`sks timeout strike`)](#t2-mac-hangt-bei-applekeystore-timeout-sks-timeout-strike)
 * [Schwarzer Bildschirm auf dem MacBookPro11,3 unter macOS Monterey](#schwarzer-bildschirm-auf-dem-macbookpro11-3-unter-macos-monterey)
 
 #### Installer
@@ -81,6 +82,16 @@ Wenn du mit der normalen Tastenkombination (cmd+R) in die Recovery bootest, ersc
 
 Um die Recovery zu erreichen, musst du sie über OpenCore im Bootpicker starten. Standardmäßig blendet der Patcher zusätzliche Bootoptionen wie die Recovery aus. Um sie anzuzeigen, drücke im Bootpicker von OpenCore die `Leertaste`; dann werden alle Bootoptionen aufgelistet, und du kannst die Recovery für die passende macOS-Version auswählen.
 
+## T2-Mac hängt bei AppleKeyStore-Timeout (`sks timeout strike`)
+
+Auf einem T2-Mac unter macOS Tahoe kann ein unsauberes Ausschalten (erzwungenes Ausschalten, Einfrieren, Kernel Panic oder leerer Akku) die Secure Enclave des T2 in einem hängenden Zustand zurücklassen, sodass der nächste Start `AppleKeyStore: sks timeout strike 1..20` ausgibt und in einer Panic oder einem Abschalten endet.
+
+1. Schalte den Mac aus, schalte ihn wieder ein und halte sofort `⌘` + `R` gedrückt, um die **native macOS-Wiederherstellung** direkt ohne OpenCore zu starten.
+2. Sobald die Wiederherstellung geladen ist, wähle einfach **Apple-Menü › Neustart** – du musst **weder** `nvram -c` ausführen noch den NVRAM zurücksetzen (`⌥` + `⌘` + `P` + `R`), sodass deine WLAN-, Audio- und Boot-Einstellungen erhalten bleiben.
+3. Startet OpenCore danach nicht automatisch, halte beim Einschalten `⌥` (Wahltaste) gedrückt, wähle **EFI Boot** und starte Tahoe.
+
+OpenCores eigene Einträge **Reset NVRAM** und **Shut Down** beheben diesen hängenden Zustand nicht. Nur wenn der Start in die native Wiederherstellung mit anschließendem Neustart das Problem nicht löst (z. B. durch alte NVRAM-Schlüssel einer früheren BridgePatcher-Version), starte erneut die native Wiederherstellung, sichere `nvram -p` unter **Dienstprogramme › Terminal** (vor dem Teilen iCloud-/Bluetooth-Token entfernen), führe `nvram -c` aus und starte neu. Falls ein nativ unterstütztes macOS (etwa Sequoia) installiert ist, setzt auch ein Start über Apples `⌥`-Bootmenü und **Ausschalten** am Anmeldebildschirm den T2-Zustand zurück.
+
 ## Schwarzer Bildschirm auf dem MacBookPro11,3 unter macOS Monterey
 
 Da Apple die Unterstützung für NVIDIA Kepler in macOS Monterey eingestellt hat, [hat der GMUX des MacBookPro11,3 Schwierigkeiten, zurück auf die iGPU zu wechseln, um macOS korrekt anzuzeigen.](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/522) Um das zu umgehen, boote das MacBookPro11,3 im sicheren Modus und führe nach der Installation von macOS die Post-Install-Root-Patches von BridgePatcher aus, um die GPU-Beschleunigung für die dedizierte NVIDIA-GPU zu aktivieren.
@@ -139,7 +150,7 @@ Außerdem kann es helfen, „FeatureUnlock“ unter OpenCore -> Advanced auf „
 
 Mit BridgePatcher überschreibt der Patcher beim Booten immer den aktuellen SIP-Wert, damit Nutzer ihre Installation nach einem NVRAM-Reset nicht unbrauchbar machen. Wer SIP vollständig deaktivieren will, kann das aber ganz einfach tun.
 
-Öffne BridgePatcher, klicke im Hauptmenü auf **OpenCore**, öffne den Tab **Security** und schalte die SIP-Bits aus, die du deaktivieren möchtest (auf T2-Macs nicht verfügbar):
+Öffne BridgePatcher, klicke im Hauptmenü auf **OpenCore**, öffne den Tab **Security** und schalte die SIP-Bits aus, die du deaktivieren möchtest (auf T2-Macs ab `4.0.0 beta 9` steht SIP standardmäßig auf `0x803` für Tahoe-Updates und lässt sich hier ebenfalls anpassen):
 
 | SIP aktiviert | SIP gelockert (Root-Patching) | SIP deaktiviert |
 | :--- | :--- | :--- |
