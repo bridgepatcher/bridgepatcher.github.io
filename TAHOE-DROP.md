@@ -95,6 +95,11 @@ Create a new APFS volume in Disk Utility (inside your existing container) instea
 | `Macmini8,1` | Mac mini (Late 2018) | Intel UHD 630 (native) | `BCM4364` (native) | Verified on hardware (internal SSD + EFI, UHD 630, sleep/wake) |
 | `iMacPro1,1` | iMac Pro (2017) | Radeon Pro Vega 56/64/64X (native Metal 3 on Vega 56) | `BCM4364B2` (native) | Verified on hardware (5K Vega 56 Metal 3, Wi-Fi, 10GbE, FileVault, sealed SSV) |
 
+**T2 `bridgeOS` firmware requirement:**
+
+* Unsupported T2 Macs do **not** receive `bridgeOS` firmware updates while installing macOS Tahoe. If your Mac is coming from an older macOS release (such as macOS 10.15 Catalina through macOS 14 Sonoma), update natively to **macOS 15 Sequoia** first (or flash the latest `bridgeOS` via **DFU Revive** from a second Mac) before installing Tahoe.
+* Running Tahoe on an outdated `bridgeOS` causes GUI authorization prompts, System Settings, iCloud sign-in, and Touch ID to reject valid passwords (even when login and Terminal `sudo` still work). Check your firmware version with `system_profiler SPiBridgeDataType`, and see [Troubleshooting](TROUBLESHOOT-MISC.md#t2-mac-rejects-password-in-gui-prompts-or-icloud-on-tahoe).
+
 **Wi-Fi and root patching on T2 Macs:**
 
 * **`BCM4364` models (`MacBookPro15,1`, `MacBookPro15,2`, `MacBookPro15,3`, `Macmini8,1`, `iMacPro1,1`):** Wi-Fi, Bluetooth, T2 audio, and stock GPU drivers work natively on Tahoe (including Radeon Pro Vega 56 Metal 3 on `iMacPro1,1`; `MacBookPro15,3` Vega 16/20 remains untested). **Do not run Post-Install Root Patching** on these models so your Signed System Volume stays sealed.

@@ -8,6 +8,7 @@
 * [Hängt beim Booten nach dem Root-Patching](#hangt-beim-booten-nach-dem-root-patching)
 * [Recovery über BridgePatcher booten](#recovery-uber-bridgepatcher-booten)
 * [T2-Mac hängt bei AppleKeyStore-Timeout (`sks timeout strike`)](#t2-mac-hangt-bei-applekeystore-timeout-sks-timeout-strike)
+* [T2-Mac lehnt Passwort bei GUI-Abfragen oder iCloud unter Tahoe ab](#t2-mac-lehnt-passwort-bei-gui-abfragen-oder-icloud-unter-tahoe-ab)
 * [Schwarzer Bildschirm auf dem MacBookPro11,3 unter macOS Monterey](#schwarzer-bildschirm-auf-dem-macbookpro11-3-unter-macos-monterey)
 
 #### Installer
@@ -91,6 +92,21 @@ Auf einem T2-Mac unter macOS Tahoe kann ein unsauberes Ausschalten (erzwungenes 
 3. Startet OpenCore danach nicht automatisch, halte beim Einschalten `⌥` (Wahltaste) gedrückt, wähle **EFI Boot** und starte Tahoe.
 
 OpenCores eigene Einträge **Reset NVRAM** und **Shut Down** beheben diesen hängenden Zustand nicht. Nur wenn der Start in die native Wiederherstellung mit anschließendem Neustart das Problem nicht löst (z. B. durch alte NVRAM-Schlüssel einer früheren BridgePatcher-Version), starte erneut die native Wiederherstellung, sichere `nvram -p` unter **Dienstprogramme › Terminal** (vor dem Teilen iCloud-/Bluetooth-Token entfernen), führe `nvram -c` aus und starte neu. Falls ein nativ unterstütztes macOS (etwa Sequoia) installiert ist, setzt auch ein Start über Apples `⌥`-Bootmenü und **Ausschalten** am Anmeldebildschirm den T2-Zustand zurück.
+
+## T2-Mac lehnt Passwort bei GUI-Abfragen oder iCloud unter Tahoe ab
+
+Wenn du dich auf einem T2-Mac unter macOS Tahoe anmelden und `sudo` im Terminal nutzen kannst, grafische Passwortdialoge, Systemeinstellungen, iCloud-Anmeldungen oder Touch ID dein Passwort jedoch ablehnen (oder iPhone Mirroring meldet, dass kein Mac-Passwort festgelegt sei), läuft auf dem T2-Chip wahrscheinlich noch eine veraltete `bridgeOS`-Firmware einer älteren macOS-Version (z. B. nach einem direkten Wechsel von macOS 10.15 Catalina bis macOS 14 Sonoma ohne vorheriges Sequoia).
+
+1. Prüfe die aktuelle T2-Firmware-Version im Terminal:
+
+   ```sh
+   system_profiler SPiBridgeDataType
+   ```
+
+2. Aktualisiere die T2-`bridgeOS`-Firmware auf eine der beiden Arten:
+   * **Natives Update bzw. Installation von macOS 15 Sequoia:** Installiere oder aktualisiere zuerst nativ auf macOS 15 Sequoia (z. B. über die Internet-Wiederherstellung `⌥` + `⌘` + `R`), damit Apple `bridgeOS` auf den Sequoia-Stand (`22P...` oder neuer) bringt.
+   * **DFU-Revive / Wiederherstellung:** Spiele die neueste `bridgeOS`-Firmware im DFU-Modus über einen zweiten Mac mit Apple Configurator oder dem Finder auf den T2-Mac auf.
+3. Prüfe danach bei Bedarf erneut das **Startsicherheitsprogramm** (**Ohne Sicherheit** und externes Booten erlauben, falls eine Wiederherstellung es zurückgesetzt hat) und starte oder installiere macOS Tahoe wieder über BridgePatcher.
 
 ## Schwarzer Bildschirm auf dem MacBookPro11,3 unter macOS Monterey
 

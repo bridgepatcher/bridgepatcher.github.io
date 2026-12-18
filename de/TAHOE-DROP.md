@@ -95,6 +95,11 @@ Lege im Festplattendienstprogramm ein neues APFS-Volume (im bestehenden Containe
 | `Macmini8,1` | Mac mini (Ende 2018) | Intel UHD 630 (nativ) | `BCM4364` (nativ) | Auf Hardware bestätigt (interne SSD + EFI, UHD 630, Ruhezustand) |
 | `iMacPro1,1` | iMac Pro (2017) | Radeon Pro Vega 56/64/64X (natives Metal 3 auf Vega 56) | `BCM4364B2` (nativ) | Auf Hardware bestätigt (5K Vega 56 Metal 3, WLAN, 10GbE, FileVault, SSV versiegelt) |
 
+**Voraussetzung für die T2-`bridgeOS`-Firmware:**
+
+* Nicht unterstützte T2-Macs erhalten während einer Installation von macOS Tahoe **keine** `bridgeOS`-Firmware-Updates. Kommt dein Mac von einer älteren macOS-Version (z. B. macOS 10.15 Catalina bis macOS 14 Sonoma), aktualisiere zuerst nativ auf **macOS 15 Sequoia** (oder spiele das neueste `bridgeOS` per **DFU-Revive** über einen zweiten Mac ein), bevor du Tahoe installierst.
+* Ein veraltetes `bridgeOS` führt unter Tahoe dazu, dass grafische Passwortabfragen, Systemeinstellungen, iCloud-Anmeldungen und Touch ID gültige Passwörter ablehnen (selbst wenn Anmeldung und `sudo` im Terminal noch funktionieren). Prüfe deine Firmware-Version mit `system_profiler SPiBridgeDataType` und siehe [Fehlerbehebung](TROUBLESHOOT-MISC.md#t2-mac-lehnt-passwort-bei-gui-abfragen-oder-icloud-unter-tahoe-ab).
+
 **WLAN und Root-Patching auf T2-Macs:**
 
 * **`BCM4364`-Modelle (`MacBookPro15,1`, `MacBookPro15,2`, `MacBookPro15,3`, `Macmini8,1`, `iMacPro1,1`):** WLAN, Bluetooth, T2-Audio und die eingebauten Grafiktreiber funktionieren nativ unter Tahoe (einschließlich Radeon Pro Vega 56 Metal 3 auf `iMacPro1,1`; `MacBookPro15,3` Vega 16/20 ist noch ungetestet). **Führe auf diesen Modellen kein Post-Install-Root-Patching aus**, damit das signierte System-Volume (SSV) versiegelt bleibt.
