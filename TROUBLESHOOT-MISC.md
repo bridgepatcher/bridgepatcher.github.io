@@ -8,6 +8,7 @@
 * [Stuck on boot after root patching](#stuck-on-boot-after-root-patching)
 * [Booting Recovery through BridgePatcher](#booting-recovery-through-bridgepatcher)
 * [T2 Mac stuck on AppleKeyStore timeout (`sks timeout strike`)](#t2-mac-stuck-on-applekeystore-timeout-sks-timeout-strike)
+* [T2 Mac rejects password in GUI prompts or iCloud on Tahoe](#t2-mac-rejects-password-in-gui-prompts-or-icloud-on-tahoe)
 * [Black Screen on MacBookPro11,3 in macOS Monterey](#black-screen-on-macbookpro11-3-in-macos-monterey)
 
 #### Installer
@@ -91,6 +92,21 @@ On a T2 Mac running macOS Tahoe, an unclean shutdown (forced power-off, freeze, 
 3. If OpenCore does not start automatically afterward, hold `⌥` (Option) at power-on, select **EFI Boot**, and boot Tahoe.
 
 Note that OpenCore's own **Reset NVRAM** and **Shut Down** entries do not clear this wedged state. Only if booting native Recovery and restarting does not clear it (for example leftover NVRAM keys from an older BridgePatcher build), boot native Recovery again, save `nvram -p` in **Utilities › Terminal** (redacting iCloud/Bluetooth tokens if sharing), run `nvram -c`, and restart. If you have a natively supported macOS installed (such as Sequoia), booting it from Apple's `⌥` boot menu and choosing **Shut Down** at the login screen also resets the T2 state.
+
+## T2 Mac rejects password in GUI prompts or iCloud on Tahoe
+
+If you can log in and run `sudo` in Terminal on a T2 Mac running macOS Tahoe, but GUI authorization dialogs, System Settings, iCloud sign-in, or Touch ID reject your password (or iPhone Mirroring reports that no Mac password is set), your T2 chip is likely still running an outdated `bridgeOS` firmware from an older macOS version (for example upgrading directly from macOS 10.15 Catalina–macOS 14 Sonoma without ever running Sequoia).
+
+1. Check your current T2 firmware version in Terminal:
+
+   ```sh
+   system_profiler SPiBridgeDataType
+   ```
+
+2. Update the T2 `bridgeOS` firmware to the latest version using either method:
+   * **Native macOS 15 Sequoia update/install:** Install or update to macOS 15 Sequoia natively (for example via `⌥` + `⌘` + `R` Internet Recovery) so Apple updates `bridgeOS` to the Sequoia release (`22P...` or newer).
+   * **DFU Revive / Restore:** Flash the latest `bridgeOS` firmware onto the T2 Mac in DFU mode from a second Mac using Apple Configurator or Finder.
+3. Re-check **Startup Security Utility** (`No Security` and external boot enabled if reset by a restore) and boot or reinstall macOS Tahoe through BridgePatcher.
 
 ## Black Screen on MacBookPro11,3 in macOS Monterey
 
