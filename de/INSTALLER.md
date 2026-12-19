@@ -30,6 +30,10 @@ Sobald der Download abgeschlossen ist, kannst du den Installer auf einen USB-Sti
 
 * Hinweis: Der gesamte USB-Stick wird formatiert.
 
+::: info T2-Macs bei der Installation von macOS Tahoe
+Auf unter Tahoe weggefallenen T2-Macs muss der macOS-Tahoe-Installer immer über OpenCore (`EFI Boot`) von einem bootfähigen Installationsmedium gestartet werden. Öffne `Install macOS Tahoe.app` nicht direkt in macOS Sequoia oder Sonoma: `T2TahoeFixup` setzt absichtlich `MinKernel 25.0.0`, damit native Dual-Boot-Installationen von Sequoia oder Sonoma ihre echte Hardware-Identität behalten, weshalb die Installer-App unter Darwin 24 meldet, dass das Update nicht mit diesem Mac kompatibel ist. In der [Anleitung für T2-Macs](./T2.md) findest du die vollständigen Schritte, einschließlich einer optionalen Methode über eine temporäre interne HFS+-Partition, falls kein USB-Stick vorhanden ist.
+:::
+
 | Heruntergeladenen Installer wählen | Zu formatierendes Laufwerk wählen |
 | :--- | :--- |
 | <img src="../images/OCLP-GUI-Installer-Select-Local-Installer.png" alt="Lokalen Installer wählen" width="600" /> | <img src="../images/OCLP-GUI-Installer-Format-USB.png" alt="Zu formatierendes Laufwerk wählen" width="600" /> |

@@ -13,6 +13,7 @@
 
 #### Installer
 
+* [T2-Mac meldet bei `Install macOS Tahoe.app`: nicht mit diesem Mac kompatibel](#t2-mac-meldet-bei-install-macos-tahoe-app-nicht-mit-diesem-mac-kompatibel)
 * [Hängt bei der Laufwerksauswahl mit ausgegrauten Schaltflächen im Installer](#hangt-bei-der-laufwerksauswahl-mit-ausgegrauten-schaltflachen-im-installer)
 * [Installer schlägt mit „an error occurred preparing the software update“ fehl](#installer-schlagt-mit-„an-error-occurred-preparing-the-software-update-fehl)
 * [Hängt bei „Weniger als eine Minute verbleibend …“](#hangt-bei-„weniger-als-eine-minute-verbleibend)
@@ -85,7 +86,9 @@ Um die Recovery zu erreichen, musst du sie über OpenCore im Bootpicker starten.
 
 ## T2-Mac hängt bei AppleKeyStore-Timeout (`sks timeout strike`)
 
-Auf einem T2-Mac unter macOS Tahoe kann ein unsauberes Ausschalten (erzwungenes Ausschalten, Einfrieren, Kernel Panic oder leerer Akku) die Secure Enclave des T2 in einem hängenden Zustand zurücklassen, sodass der nächste Start `AppleKeyStore: sks timeout strike 1..20` ausgibt und in einer Panic oder einem Abschalten endet.
+Ab `4.0.0 beta 13` (`4.0.0.2013000`) behebt BridgePatcher dieses Problem auf T2-Macs dauerhaft, indem beim Erstellen von OpenCore eine 32 Byte große `BridgeVersion.bin` (Version `15.16.0.0`) neben OpenCore und `boot.efi` geschrieben wird. Erstelle und installiere OpenCore mit `4.0.0 beta 13` oder neuer.
+
+Auf `4.0.0 beta 12` und älter (oder bevor OpenCore neu erstellt wurde) kann ein unsauberes Ausschalten (erzwungenes Ausschalten, Einfrieren, Kernel Panic oder leerer Akku) den Keystore der T2 Secure Enclave gesperrt zurücklassen, sodass der nächste Start `AppleKeyStore: sks timeout strike 1..20` ausgibt und in einer Panic oder einem Abschalten endet:
 
 1. Schalte den Mac aus, schalte ihn wieder ein und halte sofort `⌘` + `R` gedrückt, um die **native macOS-Wiederherstellung** direkt ohne OpenCore zu starten.
 2. Sobald die Wiederherstellung geladen ist, wähle einfach **Apple-Menü › Neustart** – du musst **weder** `nvram -c` ausführen noch den NVRAM zurücksetzen (`⌥` + `⌘` + `P` + `R`), sodass deine WLAN-, Audio- und Boot-Einstellungen erhalten bleiben.
@@ -113,6 +116,12 @@ Wenn du dich auf einem T2-Mac unter macOS Tahoe anmelden und `sudo` im Terminal 
 Da Apple die Unterstützung für NVIDIA Kepler in macOS Monterey eingestellt hat, [hat der GMUX des MacBookPro11,3 Schwierigkeiten, zurück auf die iGPU zu wechseln, um macOS korrekt anzuzeigen.](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/522) Um das zu umgehen, boote das MacBookPro11,3 im sicheren Modus und führe nach der Installation von macOS die Post-Install-Root-Patches von BridgePatcher aus, um die GPU-Beschleunigung für die dedizierte NVIDIA-GPU zu aktivieren.
 
 * Den sicheren Modus startest du, indem du `Shift` + `Enter` gedrückt hältst, während du macOS Monterey im Bootmenü von BridgePatcher auswählst.
+
+## T2-Mac meldet bei `Install macOS Tahoe.app`: nicht mit diesem Mac kompatibel
+
+Das direkte Öffnen von `Install macOS Tahoe.app` aus macOS Sequoia oder Sonoma heraus schlägt auf unter Tahoe weggefallenen T2-Macs absichtlich mit der Meldung fehl, dass das Update nicht mit diesem Mac kompatibel ist. `T2TahoeFixup` setzt bewusst `MinKernel 25.0.0` (unterhalb von Darwin 25 / Tahoe inaktiv), damit native Dual-Boot-Installationen von Sequoia oder Sonoma ihre echte Hardware-Identität behalten.
+
+Erstelle stattdessen ein bootfähiges Installationsmedium (einen 32-GB-USB-Stick über BridgePatcher oder optional eine temporäre interne `JHFS+`-Partition mit mindestens 20 GB) und starte über OpenCore **EFI Boot** → **Install macOS Tahoe**. Die vollständigen Schritte stehen in der [Anleitung für T2-Macs](T2.md).
 
 ## Hängt bei der Laufwerksauswahl mit ausgegrauten Schaltflächen im Installer
 
