@@ -95,6 +95,10 @@ Create a new APFS volume in Disk Utility (inside your existing container) instea
 | `Macmini8,1` | Mac mini (Late 2018) | Intel UHD 630 (native) | `BCM4364` (native) | Verified on hardware (internal SSD + EFI, UHD 630, sleep/wake) |
 | `iMacPro1,1` | iMac Pro (2017) | Radeon Pro Vega 56/64/64X (native Metal 3 on Vega 56) | `BCM4364B2` (native) | Verified on hardware (5K Vega 56 Metal 3, Wi-Fi, 10GbE, FileVault, sealed SSV) |
 
+**Booting the macOS Tahoe installer on T2 Macs:**
+
+* Start the installer from **bootable install media** via OpenCore (`EFI Boot`), not by opening `Install macOS Tahoe.app` from inside macOS Sequoia or Sonoma. `T2TahoeFixup` intentionally uses `MinKernel 25.0.0` (dormant below Darwin 25 / Tahoe) so native Sequoia or Sonoma dual-boots keep authentic hardware identity; launching the installer app inside Darwin 24 reports *"not compatible with this Mac"* by design. See [Instructions for T2 Macs](T2.md) for USB and optional temporary internal HFS+ partition instructions.
+
 **T2 `bridgeOS` firmware requirement:**
 
 * Unsupported T2 Macs do **not** receive `bridgeOS` firmware updates while installing macOS Tahoe. If your Mac is coming from an older macOS release (such as macOS 10.15 Catalina through macOS 14 Sonoma), update natively to **macOS 15 Sequoia** first (or flash the latest `bridgeOS` via **DFU Revive** from a second Mac) before installing Tahoe.
@@ -112,8 +116,8 @@ Create a new APFS volume in Disk Utility (inside your existing container) instea
 
 **Recovering from `AppleKeyStore: sks timeout strike` after an unclean shutdown:**
 
-* If a T2 Mac shuts down uncleanly (forced power-off, freeze, kernel panic, or empty battery), the T2 Secure Enclave can stay wedged and the next Tahoe boot may panic with `sks timeout strike`.
-* **Just boot native macOS Recovery (`⌘` + `R`, without OpenCore) and choose Apple menu › Restart.** No `nvram -c` or NVRAM reset (`⌥` + `⌘` + `P` + `R`) is needed, so your Wi-Fi, audio, and boot settings stay intact. Hold `⌥` (Option) and select **EFI Boot** if OpenCore does not start automatically afterward. OpenCore's own **Reset NVRAM** and **Shut Down** entries do not clear this wedged state. Only fall back to `nvram -c` in Recovery Terminal if plain Recovery boot and restart does not clear it.
+* **Fixed in `4.0.0 beta 13` (`4.0.0.2013000`):** BridgePatcher now writes a 32-byte `BridgeVersion.bin` (version `15.16.0.0`) next to OpenCore and `boot.efi` when building OpenCore for T2 Macs, preventing the unclean-shutdown / dead-battery / SMC-reset `sks timeout strike` lockup. Rebuild and install OpenCore with `4.0.0 beta 13` or newer.
+* On `4.0.0 beta 12` and earlier (or before rebuilding OpenCore), **boot native macOS Recovery (`⌘` + `R`, without OpenCore) and choose Apple menu › Restart.** No `nvram -c` or NVRAM reset (`⌥` + `⌘` + `P` + `R`) is needed, so your Wi-Fi, audio, and boot settings stay intact. Hold `⌥` (Option) and select **EFI Boot** if OpenCore does not start automatically afterward. OpenCore's own **Reset NVRAM** and **Shut Down** entries do not clear this wedged state. Only fall back to `nvram -c` in Recovery Terminal if plain Recovery boot and restart does not clear it.
 * On some T2 MacBooks (such as `MacBookPro15,1`), deep sleep can occasionally trigger a BridgeOS power-state desync (`AppleSSM`) reboot on wake; investigation is ongoing.
 
 If you want to help test or share results, please use [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).

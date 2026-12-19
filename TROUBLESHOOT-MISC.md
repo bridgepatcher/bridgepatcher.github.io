@@ -13,6 +13,7 @@
 
 #### Installer
 
+* [T2 Mac says "not compatible with this Mac" when opening `Install macOS Tahoe.app`](#t2-mac-says-not-compatible-with-this-mac-when-opening-install-macos-tahoe-app)
 * [Stuck on hard disk selection with greyed out buttons in installer](#stuck-on-hard-disk-selection-with-greyed-out-buttons-in-installer)
 * [Installer fails with "an error occurred preparing the software update"](#installer-fails-with-an-error-occurred-preparing-the-software-update)
 * [Stuck on "Less than a minute remaining..."](#stuck-on-less-than-a-minute-remaining)
@@ -85,7 +86,9 @@ To access Recovery, you will have to boot it through OpenCore using the bootpick
 
 ## T2 Mac stuck on AppleKeyStore timeout (`sks timeout strike`)
 
-On a T2 Mac running macOS Tahoe, an unclean shutdown (forced power-off, freeze, kernel panic, or empty battery) can leave the T2 Secure Enclave wedged so the next boot logs `AppleKeyStore: sks timeout strike 1..20` and panics or shuts down.
+Starting in `4.0.0 beta 13` (`4.0.0.2013000`), BridgePatcher fixes this permanently on T2 Macs by writing a 32-byte `BridgeVersion.bin` (version `15.16.0.0`) next to OpenCore and `boot.efi` when building OpenCore. Rebuild and install OpenCore with `4.0.0 beta 13` or newer.
+
+On `4.0.0 beta 12` and earlier (or before rebuilding OpenCore), an unclean shutdown (forced power-off, freeze, kernel panic, or empty battery) can leave the T2 Secure Enclave keystore locked so the next boot logs `AppleKeyStore: sks timeout strike 1..20` and panics or shuts down:
 
 1. Shut down, power the Mac back on, and hold `⌘` + `R` to start **native macOS Recovery** directly (without OpenCore).
 2. Once Recovery finishes loading, simply choose **Apple menu › Restart**—you do **not** need to run `nvram -c` or reset NVRAM (`⌥` + `⌘` + `P` + `R`), so your Wi-Fi, audio, and boot settings stay intact.
@@ -113,6 +116,12 @@ If you can log in and run `sudo` in Terminal on a T2 Mac running macOS Tahoe, bu
 Due to Apple dropping NVIDIA Kepler support in macOS Monterey, [MacBookPro11,3's GMUX has difficulties switching back to the iGPU to display macOS correctly.](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/522) To work-around this issue, boot the MacBookPro11,3 in Safe Mode and once macOS is installed, run BridgePatcher's Post Install Root Patches to enable GPU Acceleration for the NVIDIA dGPU.
 
 * Safe Mode can be started by holding `Shift` + `Enter` when selecting macOS Monterey in BridgePatcher's Boot Menu.
+
+## T2 Mac says "not compatible with this Mac" when opening `Install macOS Tahoe.app`
+
+Launching `Install macOS Tahoe.app` directly from inside macOS Sequoia or Sonoma on a Tahoe-dropped T2 Mac fails with *"not compatible with this Mac"* by design. `T2TahoeFixup` intentionally sets `MinKernel 25.0.0` (dormant below Darwin 25 / Tahoe) so native Sequoia or Sonoma dual-boots keep authentic hardware identity.
+
+Create bootable install media (a 32 GB USB drive via BridgePatcher, or an optional temporary 20 GB+ `JHFS+` internal partition) and boot **EFI Boot** → **Install macOS Tahoe** through OpenCore instead. See [Instructions for T2 Macs](T2.md) for the full steps.
 
 ## Stuck on hard disk selection with greyed out buttons in installer
 
