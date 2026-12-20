@@ -60,8 +60,6 @@ Es gibt zwei Möglichkeiten, das zu beheben:
              <img src="../images/wipe-disk.png" alt="Laufwerk löschen" width="800" />
 </div>
 
-*Screenshot: Dokumentation von Dortanias OpenCore Legacy Patcher.*
-
 ## „Unable to resolve dependencies, error code 71“ beim Root-Patching
 
 Dieser Fehler bedeutet in der Regel, dass störende Kernel-Erweiterungen vorhanden sind. Um ihn zu beheben, musst du sie entfernen.

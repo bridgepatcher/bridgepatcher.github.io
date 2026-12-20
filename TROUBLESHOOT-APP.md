@@ -60,8 +60,6 @@ There are two ways to try to resolve this.
              <img src="./images/wipe-disk.png" alt="Wipe disk" width="800" />
 </div>
 
-*Screenshot: Dortania's OpenCore Legacy Patcher documentation.*
-
 ## "Unable to resolve dependencies, error code 71" when root patching
 
 If you're getting this error, it typically means you have some offending kernel extensions, to fix this you will have to clear them.
