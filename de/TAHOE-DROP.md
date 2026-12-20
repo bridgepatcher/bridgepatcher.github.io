@@ -95,6 +95,10 @@ Lege im Festplattendienstprogramm ein neues APFS-Volume (im bestehenden Containe
 | `Macmini8,1` | Mac mini (Ende 2018) | Intel UHD 630 (nativ) | `BCM4364` (nativ) | Auf Hardware bestätigt (interne SSD + EFI, UHD 630, Ruhezustand) |
 | `iMacPro1,1` | iMac Pro (2017) | Radeon Pro Vega 56/64/64X (natives Metal 3 auf Vega 56) | `BCM4364B2` (nativ) | Auf Hardware bestätigt (5K Vega 56 Metal 3, WLAN, 10GbE, FileVault, SSV versiegelt) |
 
+**macOS-Tahoe-Installer auf T2-Macs starten:**
+
+* Starte den Installer über OpenCore (`EFI Boot`) von einem **bootfähigen Installationsmedium**, nicht durch Öffnen von `Install macOS Tahoe.app` aus macOS Sequoia oder Sonoma heraus. `T2TahoeFixup` nutzt absichtlich `MinKernel 25.0.0` (unterhalb von Darwin 25 / Tahoe inaktiv), damit native Dual-Boot-Installationen von Sequoia oder Sonoma ihre echte Hardware-Identität behalten; beim Starten der Installer-App unter Darwin 24 meldet macOS daher beabsichtigt, dass das Update nicht mit diesem Mac kompatibel ist. In der [Anleitung für T2-Macs](T2.md) findest du die Schritte für USB-Sticks sowie eine optionale Methode mit temporärer interner HFS+-Partition.
+
 **Voraussetzung für die T2-`bridgeOS`-Firmware:**
 
 * Nicht unterstützte T2-Macs erhalten während einer Installation von macOS Tahoe **keine** `bridgeOS`-Firmware-Updates. Kommt dein Mac von einer älteren macOS-Version (z. B. macOS 10.15 Catalina bis macOS 14 Sonoma), aktualisiere zuerst nativ auf **macOS 15 Sequoia** (oder spiele das neueste `bridgeOS` per **DFU-Revive** über einen zweiten Mac ein), bevor du Tahoe installierst.
@@ -112,8 +116,8 @@ Lege im Festplattendienstprogramm ein neues APFS-Volume (im bestehenden Containe
 
 **Behebung von `AppleKeyStore: sks timeout strike` nach unsauberem Ausschalten:**
 
-* Wenn ein T2-Mac nicht sauber ausgeschaltet wird (erzwungenes Ausschalten, Einfrieren, Kernel Panic oder leerer Akku), kann die Secure Enclave des T2 hängen bleiben und der nächste Start von Tahoe endet mit `sks timeout strike`.
-* **Einfach die native macOS-Wiederherstellung starten (`⌘` + `R`, ohne OpenCore) und Apple-Menü › Neustart wählen.** Es ist weder `nvram -c` noch ein NVRAM-Reset (`⌥` + `⌘` + `P` + `R`) nötig, sodass WLAN-, Audio- und Boot-Einstellungen erhalten bleiben. Halte danach bei Bedarf `⌥` (Wahltaste) gedrückt und wähle **EFI Boot**, falls OpenCore nicht automatisch startet. OpenCores eigene Einträge **Reset NVRAM** und **Shut Down** beheben diesen hängenden Zustand nicht. Führe `nvram -c` im Terminal der Wiederherstellung nur dann aus, wenn der reine Start in die Wiederherstellung mit anschließendem Neustart nicht geholfen hat.
+* **Behoben ab `4.0.0 beta 13` (`4.0.0.2013000`):** BridgePatcher schreibt beim Erstellen von OpenCore für T2-Macs jetzt eine 32 Byte große `BridgeVersion.bin` (Version `15.16.0.0`) neben OpenCore und `boot.efi` und verhindert damit die `sks timeout strike`-Blockade nach erzwungenem Ausschalten, leerem Akku oder SMC-Reset. Erstelle und installiere OpenCore mit `4.0.0 beta 13` oder neuer.
+* Auf `4.0.0 beta 12` und älter (oder bevor OpenCore neu erstellt wurde): **Starte die native macOS-Wiederherstellung (`⌘` + `R`, ohne OpenCore) und wähle Apple-Menü › Neustart.** Es ist weder `nvram -c` noch ein NVRAM-Reset (`⌥` + `⌘` + `P` + `R`) nötig, sodass WLAN-, Audio- und Boot-Einstellungen erhalten bleiben. Halte danach bei Bedarf `⌥` (Wahltaste) gedrückt und wähle **EFI Boot**, falls OpenCore nicht automatisch startet. OpenCores eigene Einträge **Reset NVRAM** und **Shut Down** beheben diesen hängenden Zustand nicht. Führe `nvram -c` im Terminal der Wiederherstellung nur dann aus, wenn der reine Start in die Wiederherstellung mit anschließendem Neustart nicht geholfen hat.
 * Auf einigen T2-MacBooks (z. B. `MacBookPro15,1`) kann tiefer Ruhezustand gelegentlich zu einer BridgeOS-Power-State-Abweichung (`AppleSSM`) mit Neustart beim Aufwachen führen; dies wird weiter untersucht.
 
 Wenn du beim Testen helfen oder Ergebnisse teilen möchtest, nutze bitte die [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
