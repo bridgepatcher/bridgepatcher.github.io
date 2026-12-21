@@ -41,7 +41,7 @@
       "medium-zoom": "^1.1.2",
       "run-script-os": "^1.1.6",
       "vitepress": "^1.6.4",
-      "vue": "^3.5.47"
+      "vue": "^3.5.48"
    },
    "resolutions": {
       "vitepress/vite": "^6.4.3",
