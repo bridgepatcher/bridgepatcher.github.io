@@ -1,6 +1,6 @@
 # Debuggen mit OpenCore
 
-Wenn du auf einen seltsamen Fehler gestoßen bist und nicht sicher bist, ob es sich um einen Bedienfehler oder ein Problem im Patcher handelt, empfehlen wir, in unseren [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) um Hilfe zu bitten.
+Wenn du auf einen seltsamen Fehler gestoßen bist und nicht sicher bist, ob es sich um einen Bedienfehler oder ein Problem im Patcher handelt, empfehlen wir, in unseren [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) oder auf [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/) um Hilfe zu bitten.
 
 ## Selbst debuggen
 

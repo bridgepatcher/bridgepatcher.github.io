@@ -1,6 +1,6 @@
 # How to debug with OpenCore
 
-For those who've hit an odd bug and are unsure if it's user error or within the patcher, we recommend asking in our [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) for help.
+For those who've hit an odd bug and are unsure if it's user error or within the patcher, we recommend asking in our [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) or on [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/) for help.
 
 ## Debugging yourself
 

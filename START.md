@@ -15,7 +15,7 @@ Back up your data before starting, and make sure your Mac is updated to its late
 
 ## Need help?
 
-If any terms are unfamiliar, see [BridgePatcher Terminology](./TERMS.md). For troubleshooting, check the guides below or ask in [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions):
+If any terms are unfamiliar, see [BridgePatcher Terminology](./TERMS.md). For troubleshooting, check the guides below or ask in [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) or on [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/):
 
 * [Application issues](./TROUBLESHOOT-APP.md)
 * [Booting, installer and other issues](./TROUBLESHOOT-MISC.md)

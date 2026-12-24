@@ -6,7 +6,7 @@
 
 macOS 26 Tahoe is the last major macOS release that Apple ships for Intel Macs. It drops a large number of Intel Macs, most of them with a T2 security chip, which makes it the main focus of BridgePatcher.
 
-Support for macOS Tahoe in BridgePatcher is currently in **beta** (`4.0.0 beta 9` / `4.0.0.2009000`). Expect bugs, back up your data first, and please report issues on [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+Support for macOS Tahoe in BridgePatcher is currently in **beta** (`4.0.0 beta 9` / `4.0.0.2009000`). Expect bugs, back up your data first, and please report issues on [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) or [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/).
 
 
 ## Newly dropped hardware
@@ -120,7 +120,7 @@ Create a new APFS volume in Disk Utility (inside your existing container) instea
 * On `4.0.0 beta 12` and earlier (or before rebuilding OpenCore), **boot native macOS Recovery (`⌘` + `R`, without OpenCore) and choose Apple menu › Restart.** No `nvram -c` or NVRAM reset (`⌥` + `⌘` + `P` + `R`) is needed, so your Wi-Fi, audio, and boot settings stay intact. Hold `⌥` (Option) and select **EFI Boot** if OpenCore does not start automatically afterward. OpenCore's own **Reset NVRAM** and **Shut Down** entries do not clear this wedged state. Only fall back to `nvram -c` in Recovery Terminal if plain Recovery boot and restart does not clear it.
 * On some T2 MacBooks (such as `MacBookPro15,1`), deep sleep can occasionally trigger a BridgeOS power-state desync (`AppleSSM`) reboot on wake; investigation is ongoing.
 
-If you want to help test or share results, please use [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+If you want to help test or share results, please use [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) or [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/).
 
 ### T1 security chip (Touch Bar MacBook Pro 2016–2017)
 

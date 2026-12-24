@@ -391,6 +391,7 @@ export default defineConfig({
                 ],
                 socialLinks: [
                     { icon: 'github', link: 'https://github.com/bridgepatcher/BridgePatcher/' },
+                    { icon: 'reddit', link: 'https://www.reddit.com/r/BridgePatcher/', ariaLabel: 'r/BridgePatcher auf Reddit' },
                     { icon: { svg: RSS_ICON }, link: `${SITE_URL}announcements.xml`, ariaLabel: 'RSS-Feed der Ankündigungen' },
                 ],
                 editLink: {
@@ -483,6 +484,7 @@ export default defineConfig({
         ],
         socialLinks: [
             { icon: 'github', link: 'https://github.com/bridgepatcher/BridgePatcher/' },
+            { icon: 'reddit', link: 'https://www.reddit.com/r/BridgePatcher/', ariaLabel: 'r/BridgePatcher on Reddit' },
             { icon: { svg: RSS_ICON }, link: `${SITE_URL}announcements.xml`, ariaLabel: 'Announcements RSS feed' },
         ],
         editLink: {

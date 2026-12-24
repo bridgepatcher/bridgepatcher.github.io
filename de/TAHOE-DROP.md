@@ -6,7 +6,7 @@
 
 macOS 26 Tahoe ist das letzte große macOS-Release, das Apple für Intel-Macs ausliefert. Es lässt eine große Zahl von Intel-Macs fallen, die meisten davon mit T2-Sicherheitschip – deshalb ist es der Hauptfokus von BridgePatcher.
 
-Die Unterstützung für macOS Tahoe in BridgePatcher befindet sich derzeit im **Beta**-Stadium (`4.0.0 beta 9` / `4.0.0.2009000`). Rechne mit Fehlern, sichere vorher deine Daten und melde Probleme bitte in den [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+Die Unterstützung für macOS Tahoe in BridgePatcher befindet sich derzeit im **Beta**-Stadium (`4.0.0 beta 9` / `4.0.0.2009000`). Rechne mit Fehlern, sichere vorher deine Daten und melde Probleme bitte in den [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) oder auf [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/).
 
 
 ## Neu fallen gelassene Hardware
@@ -120,7 +120,7 @@ Lege im Festplattendienstprogramm ein neues APFS-Volume (im bestehenden Containe
 * Auf `4.0.0 beta 12` und älter (oder bevor OpenCore neu erstellt wurde): **Starte die native macOS-Wiederherstellung (`⌘` + `R`, ohne OpenCore) und wähle Apple-Menü › Neustart.** Es ist weder `nvram -c` noch ein NVRAM-Reset (`⌥` + `⌘` + `P` + `R`) nötig, sodass WLAN-, Audio- und Boot-Einstellungen erhalten bleiben. Halte danach bei Bedarf `⌥` (Wahltaste) gedrückt und wähle **EFI Boot**, falls OpenCore nicht automatisch startet. OpenCores eigene Einträge **Reset NVRAM** und **Shut Down** beheben diesen hängenden Zustand nicht. Führe `nvram -c` im Terminal der Wiederherstellung nur dann aus, wenn der reine Start in die Wiederherstellung mit anschließendem Neustart nicht geholfen hat.
 * Auf einigen T2-MacBooks (z. B. `MacBookPro15,1`) kann tiefer Ruhezustand gelegentlich zu einer BridgeOS-Power-State-Abweichung (`AppleSSM`) mit Neustart beim Aufwachen führen; dies wird weiter untersucht.
 
-Wenn du beim Testen helfen oder Ergebnisse teilen möchtest, nutze bitte die [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+Wenn du beim Testen helfen oder Ergebnisse teilen möchtest, nutze bitte die [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) oder [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/).
 
 ### T1-Sicherheitschip (Touch Bar MacBook Pro 2016–2017)
 
