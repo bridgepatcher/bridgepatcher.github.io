@@ -101,7 +101,7 @@ Create a new APFS volume in Disk Utility (inside your existing container) instea
 
 **T2 `bridgeOS` firmware requirement:**
 
-* Unsupported T2 Macs do **not** receive `bridgeOS` firmware updates while installing macOS Tahoe. If your Mac is coming from an older macOS release (such as macOS 10.15 Catalina through macOS 14 Sonoma), update natively to **macOS 15 Sequoia** first (or flash the latest `bridgeOS` via **DFU Revive** from a second Mac) before installing Tahoe.
+* Unsupported T2 Macs do **not** receive `bridgeOS` firmware updates while installing macOS Tahoe. If your Mac is coming from an older macOS release (such as macOS 10.15 Catalina through early macOS 14 Sonoma before `22P`), update natively to **macOS 15 Sequoia** first — or to the latest **macOS 14 Sonoma** (`14.7+` / `14.8+`, which includes `22P`/`23P` `bridgeOS`) on `MacBookAir8,1` and `MacBookAir8,2`, which cap at Sonoma — or flash the latest `bridgeOS` via **DFU Revive** from a second Mac before installing Tahoe.
 * Running Tahoe on an outdated `bridgeOS` causes GUI authorization prompts, System Settings, iCloud sign-in, and Touch ID to reject valid passwords (even when login and Terminal `sudo` still work). Check your firmware version with `system_profiler SPiBridgeDataType`, and see [Troubleshooting](TROUBLESHOOT-MISC.md#t2-mac-rejects-password-in-gui-prompts-or-icloud-on-tahoe).
 
 **Wi-Fi and root patching on T2 Macs:**

@@ -101,7 +101,7 @@ Lege im Festplattendienstprogramm ein neues APFS-Volume (im bestehenden Containe
 
 **Voraussetzung für die T2-`bridgeOS`-Firmware:**
 
-* Nicht unterstützte T2-Macs erhalten während einer Installation von macOS Tahoe **keine** `bridgeOS`-Firmware-Updates. Kommt dein Mac von einer älteren macOS-Version (z. B. macOS 10.15 Catalina bis macOS 14 Sonoma), aktualisiere zuerst nativ auf **macOS 15 Sequoia** (oder spiele das neueste `bridgeOS` per **DFU-Revive** über einen zweiten Mac ein), bevor du Tahoe installierst.
+* Nicht unterstützte T2-Macs erhalten während einer Installation von macOS Tahoe **keine** `bridgeOS`-Firmware-Updates. Kommt dein Mac von einer älteren macOS-Version (z. B. macOS 10.15 Catalina bis zu einem frühen macOS 14 Sonoma vor `22P`), aktualisiere zuerst nativ auf **macOS 15 Sequoia** – bzw. auf `MacBookAir8,1` und `MacBookAir8,2`, die maximal Sonoma unterstützen, auf das neueste **macOS 14 Sonoma** (`14.7+` / `14.8+`, das `22P`/`23P`-`bridgeOS` enthält) – oder spiele das neueste `bridgeOS` per **DFU-Revive** über einen zweiten Mac ein, bevor du Tahoe installierst.
 * Ein veraltetes `bridgeOS` führt unter Tahoe dazu, dass grafische Passwortabfragen, Systemeinstellungen, iCloud-Anmeldungen und Touch ID gültige Passwörter ablehnen (selbst wenn Anmeldung und `sudo` im Terminal noch funktionieren). Prüfe deine Firmware-Version mit `system_profiler SPiBridgeDataType` und siehe [Fehlerbehebung](TROUBLESHOOT-MISC.md#t2-mac-lehnt-passwort-bei-gui-abfragen-oder-icloud-unter-tahoe-ab).
 
 **WLAN und Root-Patching auf T2-Macs:**

@@ -98,7 +98,7 @@ Note that OpenCore's own **Reset NVRAM** and **Shut Down** entries do not clear 
 
 ## T2 Mac rejects password in GUI prompts or iCloud on Tahoe
 
-If you can log in and run `sudo` in Terminal on a T2 Mac running macOS Tahoe, but GUI authorization dialogs, System Settings, iCloud sign-in, or Touch ID reject your password (or iPhone Mirroring reports that no Mac password is set), your T2 chip is likely still running an outdated `bridgeOS` firmware from an older macOS version (for example upgrading directly from macOS 10.15 Catalina–macOS 14 Sonoma without ever running Sequoia).
+If you can log in and run `sudo` in Terminal on a T2 Mac running macOS Tahoe, but GUI authorization dialogs, System Settings, iCloud sign-in, or Touch ID reject your password (or iPhone Mirroring reports that no Mac password is set), your T2 chip is likely still running an outdated `bridgeOS` firmware (older than `22P` / `22.16`) from an older macOS version (for example upgrading directly from macOS 10.15 Catalina through early macOS 14 Sonoma).
 
 1. Check your current T2 firmware version in Terminal:
 
@@ -107,8 +107,8 @@ If you can log in and run `sudo` in Terminal on a T2 Mac running macOS Tahoe, bu
    ```
 
 2. Update the T2 `bridgeOS` firmware to the latest version using either method:
-   * **Native macOS 15 Sequoia update/install:** Install or update to macOS 15 Sequoia natively (for example via `⌥` + `⌘` + `R` Internet Recovery) so Apple updates `bridgeOS` to the Sequoia release (`22P...` or newer).
-   * **DFU Revive / Restore:** Flash the latest `bridgeOS` firmware onto the T2 Mac in DFU mode from a second Mac using Apple Configurator or Finder.
+   * **Native macOS update/install:** Install or update natively to **macOS 15 Sequoia** (or to the latest **macOS 14 Sonoma** `14.7+` / `14.8+` security update on `MacBookAir8,1` and `MacBookAir8,2`, which cap at Sonoma) — for example via System Settings › Software Update, the Mac App Store, or `⌥` + `⌘` + `R` Internet Recovery — so Apple updates `bridgeOS` to `22P...` or newer.
+   * **DFU Revive:** Flash the latest `bridgeOS` firmware onto the T2 Mac in DFU mode from a second Mac using Apple Configurator or Finder without erasing the internal SSD (avoid DFU Restore unless you intentionally want to wipe the Mac).
 3. Re-check **Startup Security Utility** (`No Security` and external boot enabled if reset by a restore) and boot or reinstall macOS Tahoe through BridgePatcher.
 
 ## Black Screen on MacBookPro11,3 in macOS Monterey
