@@ -98,7 +98,7 @@ OpenCores eigene Einträge **Reset NVRAM** und **Shut Down** beheben diesen hän
 
 ## T2-Mac lehnt Passwort bei GUI-Abfragen oder iCloud unter Tahoe ab
 
-Wenn du dich auf einem T2-Mac unter macOS Tahoe anmelden und `sudo` im Terminal nutzen kannst, grafische Passwortdialoge, Systemeinstellungen, iCloud-Anmeldungen oder Touch ID dein Passwort jedoch ablehnen (oder iPhone Mirroring meldet, dass kein Mac-Passwort festgelegt sei), läuft auf dem T2-Chip wahrscheinlich noch eine veraltete `bridgeOS`-Firmware einer älteren macOS-Version (z. B. nach einem direkten Wechsel von macOS 10.15 Catalina bis macOS 14 Sonoma ohne vorheriges Sequoia).
+Wenn du dich auf einem T2-Mac unter macOS Tahoe anmelden und `sudo` im Terminal nutzen kannst, grafische Passwortdialoge, Systemeinstellungen, iCloud-Anmeldungen oder Touch ID dein Passwort jedoch ablehnen (oder iPhone Mirroring meldet, dass kein Mac-Passwort festgelegt sei), läuft auf dem T2-Chip wahrscheinlich noch eine veraltete `bridgeOS`-Firmware (älter als `22P` / `22.16`) einer älteren macOS-Version (z. B. nach einem direkten Wechsel von macOS 10.15 Catalina bis zu einem frühen macOS 14 Sonoma).
 
 1. Prüfe die aktuelle T2-Firmware-Version im Terminal:
 
@@ -107,8 +107,8 @@ Wenn du dich auf einem T2-Mac unter macOS Tahoe anmelden und `sudo` im Terminal 
    ```
 
 2. Aktualisiere die T2-`bridgeOS`-Firmware auf eine der beiden Arten:
-   * **Natives Update bzw. Installation von macOS 15 Sequoia:** Installiere oder aktualisiere zuerst nativ auf macOS 15 Sequoia (z. B. über die Internet-Wiederherstellung `⌥` + `⌘` + `R`), damit Apple `bridgeOS` auf den Sequoia-Stand (`22P...` oder neuer) bringt.
-   * **DFU-Revive / Wiederherstellung:** Spiele die neueste `bridgeOS`-Firmware im DFU-Modus über einen zweiten Mac mit Apple Configurator oder dem Finder auf den T2-Mac auf.
+   * **Natives macOS-Update bzw. -Installation:** Installiere oder aktualisiere zuerst nativ auf **macOS 15 Sequoia** (auf `MacBookAir8,1` und `MacBookAir8,2`, die maximal Sonoma unterstützen, auf das neueste Sicherheitsupdate für **macOS 14 Sonoma** `14.7+` / `14.8+`) – z. B. über Systemeinstellungen › Softwareupdate, den Mac App Store oder die Internet-Wiederherstellung `⌥` + `⌘` + `R` –, damit Apple `bridgeOS` auf `22P...` oder neuer bringt.
+   * **DFU-Revive:** Spiele die neueste `bridgeOS`-Firmware im DFU-Modus über einen zweiten Mac mit Apple Configurator oder dem Finder auf den T2-Mac auf, ohne die interne SSD zu löschen (vermeide eine DFU-Wiederherstellung, sofern du den Mac nicht absichtlich löschen willst).
 3. Prüfe danach bei Bedarf erneut das **Startsicherheitsprogramm** (**Ohne Sicherheit** und externes Booten erlauben, falls eine Wiederherstellung es zurückgesetzt hat) und starte oder installiere macOS Tahoe wieder über BridgePatcher.
 
 ## Schwarzer Bildschirm auf dem MacBookPro11,3 unter macOS Monterey
