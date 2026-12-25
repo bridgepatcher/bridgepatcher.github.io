@@ -65,7 +65,7 @@ panic(cpu 0 caller 0xffffff801cd12509): "AppleSEPManager panic for "AppleKeyStor
 
 BridgePatcher hat diese Panic behoben, allerdings nur für macOS Tahoe. **MacBookAir8,1 und MacBookAir8,2 werden von BridgePatcher unter Sequoia nicht unterstützt**: Nicht unterstützte T2-Macs werden nur unter Tahoe unterstützt, wo sich die T2-Unterstützung noch im **Alpha**-Stadium befindet. Den aktuellen Stand findest du auf der [Seite zu macOS Tahoe](TAHOE-DROP.md#t2-sicherheitschip).
 
-Wenn du beim Testen helfen oder Ergebnisse teilen möchtest, nutze bitte die [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions).
+Wenn du beim Testen helfen oder Ergebnisse teilen möchtest, nutze bitte die [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) oder [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/).
 
 ### Unterstützung für USB 1.1 (OHCI/UHCI)
 

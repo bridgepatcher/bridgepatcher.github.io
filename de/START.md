@@ -15,7 +15,7 @@ Sichere vor dem Start deine Daten und stelle sicher, dass dein Mac auf seiner ne
 
 ## Hilfe benötigt?
 
-Falls dir Begriffe unbekannt sind, hilft die Seite [BridgePatcher-Terminologie](./TERMS.md). Zur Fehlerbehebung sieh dir die folgenden Seiten an oder frag in den [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions):
+Falls dir Begriffe unbekannt sind, hilft die Seite [BridgePatcher-Terminologie](./TERMS.md). Zur Fehlerbehebung sieh dir die folgenden Seiten an oder frag in den [GitHub Discussions](https://github.com/bridgepatcher/BridgePatcher/discussions) oder auf [r/BridgePatcher](https://www.reddit.com/r/BridgePatcher/):
 
 * [Probleme mit der Anwendung](./TROUBLESHOOT-APP.md)
 * [Booten, Installer und Sonstiges](./TROUBLESHOOT-MISC.md)
