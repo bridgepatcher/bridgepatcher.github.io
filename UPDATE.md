@@ -17,6 +17,15 @@ After the app updates, BridgePatcher updates OpenCore automatically by default a
   * If you do not need to change any settings, click "Yes" and follow the prompt to update OpenCore and root patches.
   * If you want to change settings first, select "No", adjust your settings, then manually rebuild OpenCore (**OpenCore → Install OpenCore**) and install root patches (**macOS Configuration → Root Patching**). Some updates are security-only fixes where rebuilding OpenCore may not change anything.
 
+### Automatic OpenCore EFI backups
+
+Before BridgePatcher overwrites an existing OpenCore installation on an EFI partition (on both T2 and non-T2 Macs), it automatically archives the previous `EFI/OC`, `System`, `boot.efi`, and `BridgeVersion.bin` files to:
+
+```text
+~/Library/Application Support/albert-mueller/BridgePatcher/EFI-Backups/
+```
+
+Each backup is saved as `EFI-Backup_<disk>_<model>_v<version>_<timestamp>.zip`, and BridgePatcher keeps the 5 most recent archives automatically. If a newly installed OpenCore build fails to boot, extract your previous backup ZIP and copy `EFI` and `System` (plus `boot.efi` and `BridgeVersion.bin` if present) onto a FAT32 USB flash drive, then hold `⌥` (Option) at startup and choose **EFI Boot** for the USB drive to boot with your prior working EFI. On the 10 Tahoe-dropped T2 Macs, you can also boot a [per-model USB recovery EFI](./T2.md#usb-recovery-efis-for-existing-tahoe-installs) from the BridgePatcher Releases page.
 
 | Update available (with auto updates turned off) | App update success, patch update question |
 | :--- | :--- |
