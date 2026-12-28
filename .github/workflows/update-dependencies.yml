@@ -62,7 +62,7 @@ jobs:
           {
             echo "## Available updates (incl. major)"
             echo '```'
-            npx --yes npm-check-updates@17 --target latest || true
+            npx --yes npm-check-updates@17.1.18 --target latest || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -74,7 +74,7 @@ jobs:
           # Keep the original package.json for the downgrade check below
           cp package.json "$RUNNER_TEMP/package.before.json"
           # Raise the version ranges in package.json
-          npx --yes npm-check-updates@17 --target "$TARGET" --upgrade
+          npx --yes npm-check-updates@17.1.18 --target "$TARGET" --upgrade
           yarn install --ignore-scripts --non-interactive
           # Also refresh indirect dependencies to the newest versions their
           # ranges (and the "resolutions" in package.json) allow.

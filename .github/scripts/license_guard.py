@@ -163,6 +163,10 @@ ICON_THRESHOLDS = {"dortania-ssd-drive-icon": (0.80, 0.88)}
 ART_CACHE = os.environ.get("ART_CACHE", ".license-guard-art-cache.json")
 ART_MAX_BYTES = 20_000_000
 IMAGE_EXT = (".png", ".icns", ".jpg", ".jpeg", ".gif", ".webp", ".tif", ".tiff", ".bmp", ".ico")
+# Pull requests from strangers are scanned too, and Pillow goes by a file's content, not its
+# name. Only decode the types above, so a "x.png" can't reach Pillow's rarely used decoders (PSD,
+# FITS, FlashPix, EPS, ...), which have had memory-safety bugs.
+IMAGE_FORMATS = ("PNG", "ICNS", "JPEG", "GIF", "WEBP", "TIFF", "BMP", "DIB", "ICO")
 TEXT_EXT = (".md", ".markdown", ".html", ".htm", ".js", ".mjs", ".jsx", ".ts", ".mts", ".tsx", ".vue", ".css",
             ".scss", ".py", ".plist", ".json", ".yml", ".yaml", ".txt", ".rst")
 # The project's former name. "OpenCore Legacy Patcher T2" / "OpenCore Patcher T2" / "OCLP-T2"
@@ -325,7 +329,7 @@ HOTLINK_RE = re.compile(
 
 def dhash256(data, bg):
     from PIL import Image
-    with Image.open(io.BytesIO(data)) as im:
+    with Image.open(io.BytesIO(data), formats=IMAGE_FORMATS) as im:
         im.load()
         im = im.convert("RGBA")
     base = Image.new("RGBA", im.size, bg + (255,))
@@ -342,7 +346,7 @@ def icon_template(data):
     """Greyscale template of an icon, cropped to its visible part, plus a mask of its opaque pixels."""
     import numpy as np
     from PIL import Image
-    with Image.open(io.BytesIO(data)) as im:
+    with Image.open(io.BytesIO(data), formats=IMAGE_FORMATS) as im:
         im.load()
         im = im.convert("RGBA")
     ys, xs = np.where(np.array(im)[..., 3] > 10)
@@ -359,7 +363,7 @@ def icon_scores(data, templates):
     import cv2
     import numpy as np
     from PIL import Image
-    with Image.open(io.BytesIO(data)) as im:
+    with Image.open(io.BytesIO(data), formats=IMAGE_FORMATS) as im:
         im.load()
         im = im.convert("RGBA")
     base = Image.new("RGBA", im.size, (128, 128, 128, 255))
@@ -376,6 +380,13 @@ def icon_scores(data, templates):
                                    interpolation=cv2.INTER_AREA if f < 1 else cv2.INTER_LINEAR)
                 r = cv2.matchTemplate(small, tpl, cv2.TM_CCOEFF_NORMED, mask=mask)
                 r[~np.isfinite(r)] = -1
+                # Flat areas (e.g. a black screen) can't contain an icon, but rounding errors there
+                # give random scores, even above 1. Ignore windows with almost no contrast.
+                h, w = tpl.shape
+                s64 = small.astype(np.float64)
+                box = dict(ksize=(w, h), anchor=(0, 0), borderType=cv2.BORDER_CONSTANT)
+                var = cv2.blur(s64 * s64, **box) - cv2.blur(s64, **box) ** 2
+                r[var[:r.shape[0], :r.shape[1]] < 1.0] = -1
                 _, v, _, loc = cv2.minMaxLoc(r)
                 if v > best[0]:
                     best = [round(float(v), 3), round(d), round(loc[0] / f), round(loc[1] / f)]
@@ -420,7 +431,7 @@ def find_embedded(data, known_bits):
     import numpy as np
     from numpy.lib.stride_tricks import sliding_window_view
     from PIL import Image
-    with Image.open(io.BytesIO(data)) as im:
+    with Image.open(io.BytesIO(data), formats=IMAGE_FORMATS) as im:
         im.load()
         im = im.convert("RGBA")
     scale = 1.0
@@ -489,7 +500,7 @@ def ocr_lines(data):
     binarized pass for dim text such as a dark-mode window title: grey ~80 on ~33 is too faint
     for tesseract otherwise)."""
     from PIL import Image, ImageOps
-    with Image.open(io.BytesIO(data)) as im:
+    with Image.open(io.BytesIO(data), formats=IMAGE_FORMATS) as im:
         im.load()
         im = im.convert("RGBA")
     base = Image.new("RGBA", im.size, (255, 255, 255, 255))
@@ -628,7 +639,7 @@ def dhash256_trimmed(data):
     a background band) cut off, so a copy that was cropped to the window, or padded, still matches.
     None when there is no border to cut or the content is too small."""
     from PIL import Image, ImageChops
-    with Image.open(io.BytesIO(data)) as im:
+    with Image.open(io.BytesIO(data), formats=IMAGE_FORMATS) as im:
         im.load()
         im = im.convert("RGBA")
     base = Image.new("RGBA", im.size, (128, 128, 128, 255))
