@@ -2,5 +2,5 @@
 # Checked every day by security-scan.yml. After raising a version, check that the
 # License Guard still finds the same: real findings take the website offline.
 pillow==13.0.0
-numpy==2.2.6
-opencv-python-headless==4.11.0.86
+numpy==2.5.5
+opencv-python-headless==5.1.0.95

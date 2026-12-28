@@ -101,9 +101,9 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/license-guard-art-cache.json
-          key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py') }}-${{ github.run_id }}
+          key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py', '.github/scripts/requirements.txt') }}-${{ github.run_id }}
           restore-keys: |
-            license-guard-art-${{ hashFiles('.github/scripts/license_guard.py') }}-
+            license-guard-art-${{ hashFiles('.github/scripts/license_guard.py', '.github/scripts/requirements.txt') }}-
 
       - name: Scan fork against upstream
         id: scan
@@ -120,7 +120,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/license-guard-art-cache.json
-          key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py') }}-${{ github.run_id }}
+          key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py', '.github/scripts/requirements.txt') }}-${{ github.run_id }}
 
       # PRs: also scan the base branch itself, so violations that are already in main
       # (and show up in every PR) are never blamed on the PR.

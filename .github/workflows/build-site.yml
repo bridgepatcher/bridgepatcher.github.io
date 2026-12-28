@@ -70,9 +70,9 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/license-guard-art-cache.json
-          key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py') }}-site-${{ github.run_id }}
+          key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py', '.github/scripts/requirements.txt') }}-site-${{ github.run_id }}
           restore-keys: |
-            license-guard-art-${{ hashFiles('.github/scripts/license_guard.py') }}-
+            license-guard-art-${{ hashFiles('.github/scripts/license_guard.py', '.github/scripts/requirements.txt') }}-
 
       - name: License Guard
         id: license
