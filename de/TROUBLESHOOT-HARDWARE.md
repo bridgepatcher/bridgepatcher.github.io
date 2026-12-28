@@ -235,7 +235,7 @@ Da `hidd` gezwungen wird, im Fallback-Modus zu starten, erkennt das Betriebssyst
 
 ::: details Für Big Sur (zum Aufklappen klicken)
 
-Wegen des Metal-Backends scheint die erweiterte Farbausgabe dieser Apps die Bedienoberfläche stark zu beeinträchtigen. Als Abhilfe hat es laut [Nutzerberichten](https://forums.macrumors.com/threads/macos-11-big-sur-on-unsupported-macs-thread.2242172/post-29870324) sehr geholfen, die Farbausgabe des Monitors von „Milliarden“ auf „Millionen“ Farben umzustellen. Apps, mit denen sich das leicht einstellen lässt, sind [SwitchResX](https://www.madrau.com) und [ResXreme](https://macdownload.informer.com/resxtreme/).
+Wegen des Metal-Backends scheint die erweiterte Farbausgabe dieser Apps die Bedienoberfläche stark zu beeinträchtigen. Als Abhilfe hat es laut [Nutzerberichten](https://forums.macrumors.com/threads/macos-11-big-sur-on-unsupported-macs-thread.2242172/post-29870324) sehr geholfen, die Farbausgabe des Monitors von „Milliarden“ auf „Millionen“ Farben umzustellen. Eine App, mit der sich das leicht einstellen lässt, ist [SwitchResX](https://www.madrau.com).
 
 :::
 
