@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 import multimdTable from 'markdown-it-multimd-table'
 import { loadAnnouncements, loadDiscussions, loadIssues } from './announcements.mjs'
 import { filterAnnouncementsForLocale } from './announcementFilter.mjs'
+import { addCsp } from './csp.mjs'
 
 const titles = {
     "START": "Getting Started",
@@ -309,6 +310,8 @@ export default defineConfig({
         ['meta', { property: 'og:image', content: `${SITE_URL}homepage.png` }],
         ['meta', { name: 'twitter:card', content: 'summary' }],
     ],
+    // Content Security Policy for every page, see csp.mjs.
+    transformHtml: (html) => addCsp(html),
     // Per-page SEO tags: canonical URL plus Open Graph title/description/url,
     // so every guide page is indexed under exactly one address. Translated
     // guide pages also link to each other via hreflang.
