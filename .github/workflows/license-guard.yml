@@ -78,7 +78,7 @@ jobs:
       # finds Dortania's app/button and drive (EFI Boot volume) icons even when small or
       # dimmed (UPSTREAM_ICONS).
       - name: Install Pillow, numpy and OpenCV
-        run: python -m pip install --disable-pip-version-check "pillow==13.0.0" "numpy==2.2.6" "opencv-python-headless==4.11.0.86"
+        run: python -m pip install --disable-pip-version-check -r .github/scripts/requirements.txt
 
       # tesseract reads the text in screenshots/banners, so Dortania's app name
       # ("OpenCore Legacy Patcher"), folders/volumes named after it ("Opencore-Legacy-Pat...",

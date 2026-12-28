@@ -7,6 +7,10 @@ name: CI - Security Scan
 #   (GitHub Advisories, npm, ...). Vulnerable packages are raised to the
 #   nearest fixed version (scripts/security_fix.py), the site is test-built,
 #   and only if that build succeeds the fix is pushed to main and deployed.
+# - python-packages: OSV-Scanner checks .github/scripts/requirements.txt (License
+#   Guard). Only reported, not raised automatically: another version can change
+#   what the guard finds, and its findings take the website offline. The run
+#   fails if a fixed version exists; bugs without a fix are only listed.
 # - code-alerts: CodeQL itself runs through GitHub's default setup
 #   (Settings > Code security > CodeQL analysis), which scans every push to
 #   main and runs weekly. A second CodeQL setup in a workflow is rejected by
@@ -32,6 +36,7 @@ on:
       - "scripts/**"
       - "public/**"
       - ".github/workflows/**"
+      - ".github/scripts/**"
 
 permissions:
   contents: read
@@ -185,6 +190,43 @@ jobs:
           echo "::error::Some vulnerable dependencies could not be fixed automatically, see the run summary."
           exit 1
 
+  python-packages:
+    name: Python package vulnerabilities
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'bridgepatcher'
+    permissions:
+      contents: read
+    env:
+      OSV_SCANNER_VERSION: v2.7.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Install OSV-Scanner
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install "github.com/google/osv-scanner/v2/cmd/osv-scanner@${OSV_SCANNER_VERSION}"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Scan
+        run: |
+          rc=0
+          osv-scanner scan source --lockfile .github/scripts/requirements.txt --format json > "$RUNNER_TEMP/osv.json" || rc=$?
+          # 0 = clean, 1 = vulnerabilities found, anything else = error
+          if [ "$rc" -gt 1 ]; then
+            echo "::error::OSV-Scanner failed (exit code $rc)"
+            exit "$rc"
+          fi
+          rc=0
+          python3 scripts/python_vulns.py "$RUNNER_TEMP/osv.json" > "$RUNNER_TEMP/python.md" || rc=$?
+          cat "$RUNNER_TEMP/python.md"
+          cat "$RUNNER_TEMP/python.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -eq 2 ]; then
+            echo "::error::A fixed version of a vulnerable Python package is available, raise it in .github/scripts/requirements.txt (see the run summary)."
+          fi
+          exit "$rc"
 
   code-alerts:
     name: Open code scanning alerts

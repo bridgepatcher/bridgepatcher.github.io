@@ -1,0 +1,6 @@
+# Python packages of the License Guard (license-guard.yml and build-site.yml).
+# Checked every day by security-scan.yml. After raising a version, check that the
+# License Guard still finds the same: real findings take the website offline.
+pillow==13.0.0
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
