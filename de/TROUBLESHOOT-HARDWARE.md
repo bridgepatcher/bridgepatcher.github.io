@@ -274,10 +274,7 @@ Behoben mit Dortanias OpenCore Legacy Patcher v0.4.2.
 
 Wegen eines merkwürdigen Fehlers bei ATIs TeraScale-2-GPUs sehen viele Nutzer nach der Installation der Beschleunigungs-Patches und dem Neustart in macOS fehlerhafte bzw. flackernde Farben. Ursache ist eine falsche Annahme in den GPU-Treibern, die dem Bildschirm den Farbraum „Milliarden Farben“ aufzwingt. Zur Behebung stellst du deinen Bildschirm einfach auf eine geringere Farbtiefe wie „Millionen Farben“ um.
 
-Apps, mit denen sich die Farbtiefe einstellen lässt:
-
-* [SwitchResX](https://www.madrau.com)
-* [ResXtreme](https://macdownload.informer.com/resxtreme/)
+Mit [SwitchResX](https://www.madrau.com) lässt sich die Farbtiefe einstellen.
 
 :::
 

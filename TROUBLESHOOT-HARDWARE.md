@@ -274,10 +274,7 @@ Resolved with Dortania's OpenCore Legacy Patcher v0.4.2
 
 Due to an odd bug with ATI's TeraScale 2 GPUs, many users will experience erratic/strobing colours once finished installing accelerated patches and rebooting into macOS. The issue stems from an incorrect assumption in the GPU drivers where it will enforce the Billion Colour space on your display. To fix, simply force your Display into a lower color depth such as Million Colours.
 
-Applications that can set color depth are:
-
-* [SwitchResX](https://www.madrau.com)
-* [ResXtreme](https://macdownload.informer.com/resxtreme/)
+[SwitchResX](https://www.madrau.com) can set the color depth.
 
 :::
 
