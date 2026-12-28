@@ -25,8 +25,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  pull-requests: write
 
 # One run per PR (a newer push to the PR supersedes the older run); pushes to
 # main queue behind each other instead of running in parallel, so the
@@ -37,7 +35,12 @@ concurrency:
 
 jobs:
   guard:
+    name: Attribution guard
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write         # open the violation issue, comment on PRs
+      pull-requests: write  # close PRs
     steps:
       - name: Check for removed Dortania attribution and credits
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0

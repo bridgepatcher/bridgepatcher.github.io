@@ -51,9 +51,12 @@ jobs:
     runs-on: ubuntu-latest
     if: github.repository_owner == 'bridgepatcher'
     permissions:
-      contents: write    # push the fix to main
-      actions: write     # start build-site.yml afterwards
+      contents: read
       discussions: read  # fetch_announcements.py during the test build
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      remaining: ${{ steps.fix.outputs.remaining }}
+      base: ${{ steps.base.outputs.sha }}
     env:
       OSV_SCANNER_VERSION: v2.7.0
     steps:
@@ -61,17 +64,32 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
-          # The write token is only handed to git in the push step, not
-          # while dependency code runs during the test build.
+          # This job runs third-party dependency code, so it has no write
+          # access; the push job below commits the result.
           persist-credentials: false
           fetch-depth: 0
+
+      - name: Remember the tested commit
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # Same as in build-site.yml, so the test build sees the real content. Runs before
+      # any third-party code, which therefore never gets near ANNOUNCEMENTS_TOKEN.
+      - name: Fetch announcements from GitHub Discussions
+        id: announcements
+        # A failure here must not stop the vulnerability scan (see the test build)
+        continue-on-error: true
+        run: python3 scripts/fetch_announcements.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.ANNOUNCEMENTS_TOKEN || github.token }}
+          ANNOUNCEMENTS_CATEGORY: announcements
 
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-          cache: "yarn"
-          cache-dependency-path: yarn.lock
+          # No shared yarn cache here: new packages must not be able to put
+          # anything into the cache that build-site.yml uses.
 
       # Built from source with a pinned version; Go verifies the module
       # against the public checksum database (sum.golang.org).
@@ -150,42 +168,102 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # Same as in build-site.yml, so the test build sees the real content
-      - name: Fetch announcements from GitHub Discussions
+      # Saved before the test build runs any dependency code, so that code can't
+      # change what gets committed.
+      - name: Save the updated dependency files
         if: steps.diff.outputs.changed == 'true'
-        run: python3 scripts/fetch_announcements.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.ANNOUNCEMENTS_TOKEN || github.token }}
-          ANNOUNCEMENTS_CATEGORY: announcements
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-files
+          path: |
+            package.json
+            yarn.lock
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Stop if the announcements are missing
+        if: steps.diff.outputs.changed == 'true' && steps.announcements.outcome != 'success'
+        run: |
+          echo "::error::Could not fetch the announcements, so the fix can't be test-built."
+          exit 1
 
       - name: Test build with the fixed dependencies
         if: steps.diff.outputs.changed == 'true'
         run: yarn run build
 
-      - name: Commit and push to main
-        if: steps.diff.outputs.changed == 'true'
+  # The only job with write access. It never installs or runs dependencies, it
+  # only commits the two files prepared (and test-built) by the job above.
+  push:
+    name: Commit and deploy
+    needs: dependencies
+    if: needs.dependencies.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write    # push the commit to main
+      actions: write     # start build-site.yml afterwards
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Download the updated dependency files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dependency-files
+          path: ${{ runner.temp }}/deps
+
+      - name: Check and commit
+        env:
+          BASE: ${{ needs.dependencies.outputs.base }}
+          NEW: ${{ runner.temp }}/deps
+        run: |
+          set -euo pipefail
+          # Commit on top of the exact version of main that was tested
+          git merge-base --is-ancestor "$BASE" origin/main
+          git checkout --quiet --detach "$BASE"
+          # Only versions may change, never scripts or other fields
+          strip='del(.dependencies, .devDependencies, .resolutions)'
+          if ! diff <(jq -S "$strip" package.json) <(jq -S "$strip" "$NEW/package.json"); then
+            echo "::error::package.json was changed outside of the dependency fields"
+            exit 1
+          fi
+          # Packages may only come from the official registry
+          if grep -E '^  resolved ' "$NEW/yarn.lock" | grep -vE '^  resolved "https://registry\.(yarnpkg\.com|npmjs\.org)/'; then
+            echo "::error::yarn.lock contains packages from another source"
+            exit 1
+          fi
+          cp "$NEW/package.json" "$NEW/yarn.lock" .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add package.json yarn.lock
+          git commit -m "fix(security): update vulnerable website dependencies"
+
+      - name: Push to main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          # Only the dependency files, never the generated build/feed files
-          git add package.json yarn.lock
-          git commit -m "fix(security): update vulnerable website dependencies"
-          git stash --include-untracked --quiet || true
-          git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git pull --rebase "$URL" main
+          git push "$URL" HEAD:main
 
       # Pushes made with the job token don't trigger other workflows, so the
       # deploy is started explicitly (workflow_dispatch is allowed).
       - name: Rebuild and deploy the website
-        if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run build-site.yml --ref main
+        run: gh workflow run build-site.yml --repo "$GITHUB_REPOSITORY" --ref main
 
+  remaining:
+    name: Unfixed vulnerabilities
+    needs: dependencies
+    if: needs.dependencies.outputs.remaining == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
       - name: Fail if vulnerabilities remain
-        if: steps.fix.outputs.remaining == 'true'
         run: |
           echo "::error::Some vulnerable dependencies could not be fixed automatically, see the run summary."
           exit 1

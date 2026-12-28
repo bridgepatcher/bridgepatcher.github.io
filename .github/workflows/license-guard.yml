@@ -16,8 +16,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  issues: write
 
 # Runs from other branches (manual dispatches) share ONE group instead of one per
 # branch, so starting this on many branches at once can't fan out into parallel runs.
@@ -30,9 +28,16 @@ env:
   UPSTREAM_REPO: dortania/OpenCore-Legacy-Patcher
 
 jobs:
+  # Decodes images from pull requests (Pillow, OpenCV, tesseract), so it only
+  # has read access. The report job below comments and closes.
   license-guard:
+    name: Scan
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      violations: ${{ steps.scan.outputs.violations }}
+      warnings: ${{ steps.scan.outputs.warnings }}
+      new_count: ${{ steps.new.outputs.count }}
     steps:
       - name: Checkout (trusted base code)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -93,7 +98,7 @@ jobs:
       # OCR and the embedded-artwork search are cached per image blob, so only new or
       # changed images are scanned again on the next run.
       - name: Restore artwork/OCR cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/license-guard-art-cache.json
           key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py') }}-${{ github.run_id }}
@@ -108,6 +113,14 @@ jobs:
           # Shared with the base-branch scan below, so unchanged images are only searched once.
           ART_CACHE: ${{ runner.temp }}/license-guard-art-cache.json
         run: python3 .github/scripts/license_guard.py "$RANGE"
+
+      # Never saved for pull requests: build-site.yml trusts this cache.
+      - name: Save artwork/OCR cache
+        if: github.event_name != 'pull_request_target'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/license-guard-art-cache.json
+          key: license-guard-art-${{ hashFiles('.github/scripts/license_guard.py') }}-${{ github.run_id }}
 
       # PRs: also scan the base branch itself, so violations that are already in main
       # (and show up in every PR) are never blamed on the PR.
@@ -136,12 +149,36 @@ jobs:
           echo "count=$(wc -l < new-violations.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
           echo "Violations added by this PR:"; cat new-violations.txt
 
+      - name: Save the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: license-guard-report
+          path: |
+            license-report.md
+            new-violations.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  # Has write access, but never checks out or decodes anything from the PR.
+  report:
+    name: Report
+    needs: license-guard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write         # license-guard issue, PR comments
+      pull-requests: write  # comment on and close PRs
+    steps:
+      - name: Download the report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: license-guard-report
+
       - name: Comment on PR / update issue
-        if: steps.scan.outcome == 'success'
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         env:
-          VIOLATIONS: ${{ steps.scan.outputs.violations }}
-          WARNINGS: ${{ steps.scan.outputs.warnings }}
+          VIOLATIONS: ${{ needs.license-guard.outputs.violations }}
+          WARNINGS: ${{ needs.license-guard.outputs.warnings }}
         with:
           script: |
             const fs = require('fs');
@@ -202,7 +239,8 @@ jobs:
       # violations (or come from branches in this repo) are never closed.
       - name: Close fork PR that adds violations
         if: >-
-          steps.new.outcome == 'success' && steps.new.outputs.count != '0' &&
+          github.event_name == 'pull_request_target' &&
+          needs.license-guard.outputs.new_count != '' && needs.license-guard.outputs.new_count != '0' &&
           github.event.pull_request.head.repo.full_name != github.repository
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
@@ -220,7 +258,7 @@ jobs:
             await github.rest.pulls.update({ owner, repo, pull_number: pr.number, state: 'closed' });
 
       - name: Fail on violations
-        if: steps.scan.outputs.violations != '0'
+        if: needs.license-guard.outputs.violations != '0'
         run: |
           echo "::error::License Guard found license violation(s) – see the PR comment / issue."
           exit 1
