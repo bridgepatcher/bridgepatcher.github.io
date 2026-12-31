@@ -238,7 +238,20 @@ Diese GPUs finden sich typischerweise in Systemen von 2012 bis 2015.
 
 ## Warum funktioniert iPhone-Synchronisierung nicht?
 
-iPhone-Synchronisierung (iPhone Mirroring) erfordert einen T2-Chip und ist daher auf mit BridgePatcher gepatchten Systemen nicht verfügbar. Die Verbindung schlägt fehl, weil die T2-Attestierung nicht hergestellt werden kann. Auf nicht unterstützten T2-Macs ist iPhone-Synchronisierung möglicherweise ebenfalls nicht verfügbar, das muss aber noch getestet werden.
+Für die iPhone-Synchronisierung (iPhone Mirroring) braucht der Mac einen T2-Chip oder Apple-Chips, weil er dem iPhone beweisen muss, dass er echt ist (T2-Attestierung).
+
+**Macs ohne T2-Chip:** Sie ist nicht verfügbar, und BridgePatcher kann das nicht ändern.
+
+**T2-Macs:** Sie kann funktionieren, auch auf solchen, die Apple nicht mehr unterstützt. Ein Nutzer hat das auf einem MacBook Air von 2019 mit macOS Tahoe [bestätigt](https://github.com/bridgepatcher/BridgePatcher/issues/1008). Falls es bei dir nicht geht:
+
+1. Prüfe [Apples Voraussetzungen](https://support.apple.com/de-de/120421). Beide Geräte brauchen denselben Apple Account, Bluetooth und WLAN, und das iPhone muss gesperrt und in der Nähe deines Mac sein. In der EU bietet Apple die iPhone-Synchronisierung nicht an.
+2. Kopple sie neu. Das hilft auch, falls die Seriennummer deines Mac geändert wurde, zum Beispiel mit **SMBIOS Spoof Level**.
+   * Öffne auf dem iPhone **Einstellungen > Allgemein > AirPlay & Continuity > iPhone-Synchronisierung** und entferne deinen Mac, falls er dort steht.
+   * Öffne auf dem Mac die iPhone-Synchronisierung und dann ihre **Einstellungen**, und setze den Zugriff auf dein iPhone zurück.
+   * Starte beide Geräte neu, öffne die iPhone-Synchronisierung wieder und richte sie ein.
+3. Falls gemeldet wird, dass kein Mac-Passwort festgelegt ist, braucht dein T2-Chip wahrscheinlich [neuere Firmware](./TROUBLESHOOT-MISC.md#t2-mac-lehnt-passwort-bei-gui-abfragen-oder-icloud-unter-tahoe-ab).
+
+Auch eine Beta-Version von iOS oder macOS auf einem der Geräte kann die Ursache sein.
 
 ## Wo ist Apple Intelligence?
 

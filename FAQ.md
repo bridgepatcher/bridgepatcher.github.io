@@ -238,7 +238,20 @@ These GPUs are typically met in systems from 2012-2015.
 
 ## Why isn't iPhone Mirroring working?
 
-iPhone Mirroring requires a T2 chip, which means it will not be available on BridgePatcher patched systems. The connection fails due to failure to establish T2 attestation. iPhone Mirroring may not be available on unsupported T2 Macs, but that remains to be tested.
+iPhone Mirroring needs a Mac with a T2 chip or Apple silicon, because the Mac has to prove to the iPhone that it's genuine (T2 attestation).
+
+**Macs without a T2 chip:** it isn't available, and BridgePatcher can't change that.
+
+**T2 Macs:** it can work, also on ones that Apple doesn't support anymore. A user [confirmed it](https://github.com/bridgepatcher/BridgePatcher/issues/1008) on a MacBook Air from 2019 with macOS Tahoe. If it doesn't work on yours:
+
+1. Check [Apple's requirements](https://support.apple.com/120421). Both devices need the same Apple Account, Bluetooth and Wi-Fi, and the iPhone has to be locked and near your Mac. Apple doesn't offer iPhone Mirroring in the EU.
+2. Pair them again. This also helps if your Mac's serial number was changed, for example with **SMBIOS Spoof Level**.
+   * On your iPhone, open **Settings > General > AirPlay & Continuity > iPhone Mirroring** and remove your Mac, if it's listed.
+   * On your Mac, open iPhone Mirroring, then its **Settings**, and reset or revoke the access to your iPhone.
+   * Restart both devices, open iPhone Mirroring again and set it up.
+3. If it says that no Mac password is set, your T2 chip probably needs [newer firmware](./TROUBLESHOOT-MISC.md#t2-mac-rejects-password-in-gui-prompts-or-icloud-on-tahoe).
+
+A beta version of iOS or macOS on one of the devices can also be the cause.
 
 ## Where is Apple Intelligence?
 
